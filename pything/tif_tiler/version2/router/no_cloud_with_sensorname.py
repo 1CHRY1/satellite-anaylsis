@@ -8,6 +8,7 @@ import os
 import requests
 import math
 from config import minio_config, TRANSPARENT_CONTENT
+import time
 
 ####### Helper ########################################################################################
 # MINIO_ENDPOINT = f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}"
@@ -67,13 +68,18 @@ async def get_tile(
     startTime: str = Query(...),
     endTime: str = Query(...),
 ):
-    
+    start_time = time.time()
+
     try:
+        t1 = time.time()
+
         # 计算tile的边界
         tile_bound = calc_tile_bounds(x, y, z)
         points = tile_bound['bbox']
+        print(f"[⏱] 计算 tile 边界耗时: {time.time() - t1:.3f} 秒")
 
         # spring boot 接口
+        t2 = time.time()
         url = "http://192.168.1.127:8999/api/v1/modeling/example/noCloud/createNoCloudConfig"  # 测试使用，记得修改~~~~~~~~~~~~~~~
         data = {
         "sensorName": sensorName,
@@ -82,6 +88,9 @@ async def get_tile(
         "points": points
         }
         json_response = requests.post(url, json=data).json()
+        print(f"[⏱] SpringBoot 请求耗时: {time.time() - t2:.3f} 秒")
+
+        t3 = time.time()
         # 获取bandMapper
         mapper = json_response.get('data', {}).get('bandMapper', {})
         # 获取scenesConfig数组
@@ -89,6 +98,7 @@ async def get_tile(
         
         # 按分辨率排序
         sorted_scene = sorted(json_data, key = lambda obj: float(obj["resolution"].replace("m", "")), reverse=False)
+        print(len(sorted_scene))
 
         # 处理bandMapper
         scene_band_paths = {}
@@ -126,18 +136,24 @@ async def get_tile(
             
             scene_band_paths[scene['sceneId']] = bands
 
+        print(f"[⏱] 处理 bandMapper 耗时: {time.time() - t3:.3f} 秒")
 
+        t4 = time.time()
         # 格网 target_H, target_W 固定为256x256
         target_H, target_W = 256, 256
         img_r = np.full((target_H, target_W), 0, dtype=np.uint8)
         img_g = np.full((target_H, target_W), 0, dtype=np.uint8)
         img_b = np.full((target_H, target_W), 0, dtype=np.uint8)
         need_fill_mask = np.ones((target_H, target_W), dtype=bool) # all true，待填充
+        print(f"[⏱] 初始化图像数组耗时: {time.time() - t4:.3f} 秒")
 
 
         processed_scenes = 0
         filled_ratio = 0.0
+
+        t5 = time.time()
         for scene in sorted_scene:
+            scene_start = time.time()
             if 'SAR' in scene.get('sensorName'):
                 continue
 
@@ -203,7 +219,7 @@ async def get_tile(
                             cloud_state = (img_data & 0b11)
                             cloud_mask = (cloud_state == 0) | (cloud_state == 1)
 
-                        elif "GF" in sensorName:
+                        elif "GF" in sensorName:    
                             cloud_mask = (img_data == 2)
 
                         else:
@@ -218,7 +234,7 @@ async def get_tile(
             
             # 待填充的区域 & 该景有效区域 <--> 该景应填充的区域
             fill_mask = need_fill_mask & valid_mask
-
+            print(f"[⏱] 处理场景 {scene.get('sceneId')} 耗时: {time.time() - scene_start:.3f} 秒")
             if np.any(fill_mask):
                 
                 def read_band(band_path):
@@ -231,7 +247,7 @@ async def get_tile(
                             original_data = band_data.data[0]
                             original_dtype = original_data.dtype
 
-                            # 【新增】自动转换为uint8
+                            # 自动转换为uint8
                             converted_data = convert_to_uint8(original_data, original_dtype)
 
                             return converted_data
@@ -259,12 +275,17 @@ async def get_tile(
                 
             if not np.any(need_fill_mask):
                 break
+        print(f"[⏱] 所有场景处理耗时: {time.time() - t5:.3f} 秒")
         
+        t6 = time.time()
         img = np.stack([img_r, img_g, img_b])
 
         alpha_mask = (~need_fill_mask).astype(np.uint8) * 255
 
         content = render(img, mask=alpha_mask, img_format="png", **img_profiles.get("png"))
+        print(f"[⏱] 图像渲染耗时: {time.time() - t6:.3f} 秒")
+
+        print(f"[⏱] 总耗时: {time.time() - start_time:.3f} 秒")
         
         return Response(content=content, media_type="image/png")
 
