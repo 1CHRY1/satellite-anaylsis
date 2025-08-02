@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Query, Response, Request
-from rio_tiler.io import COGReader
+from rio_tiler.io import Reader
 from rio_tiler.utils import render
 from rio_tiler.colormap import cmap
 from rio_tiler.profiles import img_profiles
@@ -112,7 +112,7 @@ def read_band(x, y, z, bucket_path, band_path, nodata_int):
     full_path = MINIO_ENDPOINT + "/" + bucket_path + "/" + band_path
 
     try:
-        with COGReader(full_path, options={'nodata': int(nodata_int)}) as reader:
+        with Reader(full_path, options={'nodata': int(nodata_int)}) as reader:
             band_data = reader.tile(x, y, z, tilesize=256)
             original_data = band_data.data[0]
             original_dtype = original_data.dtype
@@ -308,7 +308,7 @@ def get_tile(
                 continue
             full_red_path = MINIO_ENDPOINT + "/" + scene['bucket'] + "/" + red_band_path
             try:
-                with COGReader(full_red_path, options={'nodata': int(nodata_int)}) as reader:
+                with Reader(full_red_path, options={'nodata': int(nodata_int)}) as reader:
                     temp_img_data = reader.tile(x, y, z, tilesize=256)
                     nodata_mask = temp_img_data.mask.astype(bool)
             except Exception as e:
@@ -322,7 +322,7 @@ def get_tile(
             if cloud_band_path:
                 cloud_full_path = MINIO_ENDPOINT + "/" + scene['bucket'] + "/" + scene['cloudPath']
                 try:
-                    with COGReader(cloud_full_path, options={'nodata': int(nodata_int)}) as reader:
+                    with Reader(cloud_full_path, options={'nodata': int(nodata_int)}) as reader:
                         cloud_img_data = reader.tile(x, y, z, tilesize=256)
                         img_data = cloud_img_data.data[0]  # 存储了QA波段的数据
 
