@@ -1,6 +1,6 @@
 <template>
     <div class="p-4">
-      <section class="mb-4">
+      <!-- <section class="mb-4">
         <h2 class="text-xl font-semibold mb-4">
           {{ t("userpage.userFunction.recent") }}
         </h2>
@@ -35,7 +35,7 @@
                     class="relative top-0 pl-2 text-xs"
                     :icon="['fas', 'code-compare']"
                   />
-                  <!-- <h1 class="text-xs">{{ project.memberList.length }}</h1> -->
+                  <h1 class="text-xs">{{ project.memberList.length }}</h1> 
                 </div>
               </div>
             </div>
@@ -46,10 +46,10 @@
             </h3>
           </div>
         </div>
-      </section>
+      </section> -->
   
       <section>
-        <h2 class="text-xl font-semibold mb-4">
+        <h2 class="text-xl font-semibold mb-4 text-black">
           {{ t("userpage.userFunction.dynamic") }}
         </h2>
         <div class="block">
@@ -128,34 +128,24 @@ type Project = {
 
 const projectList = ref<Project[]>([])
 
-  // // 项目数据
-  // const topProjects = ref<projectSet[]>([
-  //   {
-  //     projectId: projectList.value.projectId,
-  //     name: "示例项目A",
-  //     description: "这是一个示例项目描述",
-  //     viewTimes: 10,
-  //     memberList:[]
-  //   },
-  //   {
-  //     projectId: 2,
-  //     name: "示例项目B", 
-  //     description: "另一个示例项目描述",
-  //     viewTimes: 5,
-  //     memberList:[]
-  //   }
-  // ]);
-  
-  // 历史数据
+ 
+  // 历史数据demo
   const historyData = ref([
-
+  {
+      id: 1,
+      type:'项目创建',
+      content:"创建了一个新的测试项目",
+      createTime:"2025-08-05 16:27:00",
+      STATE:"已读"
+    },
     {
       id: 2,
       type: "数据上传",
       content: "成功上传了新的卫星数据",
       createTime: "2024-05-30 15:30:00",
       state: "已读"
-    }
+    },
+    
   ]);
   
   // 已处理的项目ID列表
