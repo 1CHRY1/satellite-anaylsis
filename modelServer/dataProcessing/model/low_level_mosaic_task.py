@@ -1,5 +1,4 @@
 # dataProcessing/model/low_level_mosaic_task.py
-# 针对zzwConfig环境进行适配
 
 import ray
 import time
@@ -15,7 +14,7 @@ from rasterio.crs import CRS
 
 
 class LowLevelMosaicTask(Task):
-    """低层级镶嵌任务类 - 适配zzwConfig环境"""
+    """低层级镶嵌任务类"""
     
     def __init__(self, task_id, *args, **kwargs):
         super().__init__(task_id, *args, **kwargs)
