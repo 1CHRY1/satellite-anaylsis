@@ -298,7 +298,7 @@ const RoleTable: React.FC = () => {
 			}}
 			scroll={{ x: 1300 }}
 			dateFormatter="string"
-			headerTitle="用户列表"
+			headerTitle="角色列表"
 			toolBarRender={() => [
 				<CreateRoleButton
 					onSuccess={() => {
