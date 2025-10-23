@@ -20,7 +20,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CreateSensorButton } from "./insert-form";
 import { EditSensorButton } from "./edit-form";
 import type { Sensor } from "~/types/sensor";
-import { batchDelSensor, getSensorPage } from "~/apis/https/sensor/sensor.admin";
+import {
+	batchDelSensor,
+	getSensorPage,
+} from "~/apis/https/sensor/sensor.admin";
+import { getProductPage } from "~/apis/https/product/product.admin";
 
 // import request from 'umi-request';
 export const waitTimePromise = async (time: number = 100) => {
@@ -61,12 +65,27 @@ const getAllSensor = async (
 };
 
 const delSensor = async (sensorIds: string[]) => {
-	const res = await batchDelSensor({ sensorIds });
-	if (res.status === 1) {
-		message.success("删除成功");
-		return true;
-	} else message.warning(res.message);
-	return false;
+	const productRes = await getProductPage({
+		page: 1,
+		pageSize: 999,
+		sensorIds,
+	});
+	if (productRes.status === 1 && productRes.data.total === 0) {
+		const res = await batchDelSensor({ sensorIds });
+		if (res.status === 1) {
+			message.success("删除成功");
+			return true;
+		} else {
+			message.warning(res.message);
+			return false;
+		}
+	} else if (productRes.status === 1 && productRes.data.total !== 0) {
+        message.warning("请先删除传感器所关联的产品");
+        return false;
+    } else {
+        message.warning("查询传感器关联产品失败");
+        return false;
+    }
 };
 
 const RoleTable: React.FC = () => {
@@ -115,13 +134,13 @@ const RoleTable: React.FC = () => {
 			dataIndex: "dataType",
 			valueType: "text", // 告诉 ProTable 用选择型字段
 			valueEnum: {
-                "3d": { text: "红绿立体影像", status: "Default" },
-                satellite: { text: "遥感影像", status: "Processing" },
-                svr: { text: "形变速率产品", status: "Success" },
-                dem: { text: "DEM产品", status: "Warning" },
-                dsm: { text: "DSM产品", status: "Warning" },
-                ndvi: { text: "NDVI产品", status: "Success" },
-              },
+				"3d": { text: "红绿立体影像", status: "Default" },
+				satellite: { text: "遥感影像", status: "Processing" },
+				svr: { text: "形变速率产品", status: "Success" },
+				dem: { text: "DEM产品", status: "Warning" },
+				dsm: { text: "DSM产品", status: "Warning" },
+				ndvi: { text: "NDVI产品", status: "Success" },
+			},
 			hideInSearch: true,
 		},
 		{
@@ -139,7 +158,9 @@ const RoleTable: React.FC = () => {
 				></EditSensorButton>,
 				<Popconfirm
 					title="提示"
-					description={"确定删除传感器" + record.platformName + "吗？"}
+					description={
+						"确定删除传感器" + record.platformName + "吗？"
+					}
 					onConfirm={async () => {
 						const result = await delSensor([record.sensorId]);
 						if (result) actionRef.current?.reload();
