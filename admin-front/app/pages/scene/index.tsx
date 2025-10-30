@@ -57,42 +57,6 @@ export const waitTime = async (time: number = 100) => {
 	await waitTimePromise(time);
 };
 
-const getAllScene = async (
-	params: ParamsType & {
-		pageSize?: number;
-		current?: number;
-		keyword?: string;
-	},
-	sort: Record<string, SortOrder>,
-	filter: Record<string, (string | number)[] | null>,
-): Promise<Partial<RequestData<Scene>>> => {
-	console.log(sort, filter);
-	console.log(params);
-	// await waitTime(2000);
-	const res = await getScenePage({
-		page: params.current as number,
-		pageSize: params.pageSize as number,
-		searchText: params.sceneName,
-		sensorIds:
-			typeof params.sensorId === "string"
-				? [params.sensorId]
-				: params.sensorId,
-		productId: params.productId,
-		...(params.startTime && {
-			startTime: dayjs(params.startTime).format("YYYY-MM-DDTHH:mm:ss"),
-		}),
-		...(params.endTime && {
-			endTime: dayjs(params.endTime).format("YYYY-MM-DDTHH:mm:ss"),
-		}),
-	});
-	console.log(params);
-	return {
-		data: res.data.records,
-		success: true,
-		total: res.data.total,
-	};
-};
-
 const delScene = async (sceneIds: string[]) => {
 	const res = await batchDelScene({ sceneIds });
 	if (res.status === 1) {
@@ -157,6 +121,7 @@ const SceneTable: React.FC = () => {
 			const res = await getSensorPage({
 				page: 1,
 				pageSize: 999,
+				dataTypes: ["satellite"]
 			});
 			if (res.status === 1) {
 				setSensorOpts(
@@ -173,6 +138,46 @@ const SceneTable: React.FC = () => {
 		const sensorIds = searchParams.getAll("sensorId");
 		getAllProduct(sensorIds);
 	}, []); // 去掉中括号请求爆炸
+
+	const getAllScene = async (
+		params: ParamsType & {
+			pageSize?: number;
+			current?: number;
+			keyword?: string;
+		},
+		sort: Record<string, SortOrder>,
+		filter: Record<string, (string | number)[] | null>,
+	): Promise<Partial<RequestData<Scene>>> => {
+		console.log(sort, filter);
+		console.log(params);
+		// await waitTime(2000);
+		const idList = params.sensorId
+			? Array.isArray(params.sensorId)
+				? params.sensorId
+				: [params.sensorId]
+			: [];
+		const sensorIds = idList.length > 0 ? idList : sensorOpts.map(sensor => sensor.value);
+
+		const res = await getScenePage({
+			page: params.current as number,
+			pageSize: params.pageSize as number,
+			searchText: params.sceneName,
+			sensorIds,
+			productId: params.productId,
+			...(params.startTime && {
+				startTime: dayjs(params.startTime).format("YYYY-MM-DDTHH:mm:ss"),
+			}),
+			...(params.endTime && {
+				endTime: dayjs(params.endTime).format("YYYY-MM-DDTHH:mm:ss"),
+			}),
+		});
+		console.log(params);
+		return {
+			data: res.data.records,
+			success: true,
+			total: res.data.total,
+		};
+	};
 
 	const getAllProduct = async (sensorIds: string[]) => {
 		const res = await getProductPage({
