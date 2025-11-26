@@ -205,6 +205,11 @@ const isEmptyValue = (value: unknown, type: DynamicToolParamSchema['type']) => {
 const resolveTemplate = (template: unknown, context: Record<string, any>): any => {
     if (template === null || template === undefined) return template
     if (typeof template === 'string') {
+        const fullMatch = template.match(/^{{\s*([^{}]+)\s*}}$/)
+        if (fullMatch) {
+            const directValue = getValueByPath(context, fullMatch[1].trim())
+            return directValue === undefined || directValue === null ? '' : directValue
+        }
         return template.replace(/{{\s*([^{}]+)\s*}}/g, (_, key) => {
             const value = getValueByPath(context, key.trim())
             return value === undefined || value === null ? '' : String(value)
