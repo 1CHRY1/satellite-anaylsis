@@ -101,25 +101,85 @@ class superresolutionV2(Task):
 
     def _cleanup_old_tasks(self):
         """
-        【新增功能】清理缓存目录中除了当前任务以外的所有旧数据
+        1. 优先保证当前磁盘/内存有足够的剩余空间。
+        2. 只有当空间不足时，才按时间顺序删除最旧的任务。
+        3. 永远不删除当前任务。
         """
+        # ================= 配置区 =================
+        # 设定最小剩余空间 (单位: 字节)，例如预留 2GB
+        # 如果你使用的是 /dev/shm (内存)，这个值要根据你的物理内存大小谨慎设置
+        MIN_FREE_BYTES = CONFIG.MIN_FREE_BYTES
+        
+        # 设定任务的“绝对过期时间” (秒)，例如 1 小时前的任务无论空间够不够都删
+        MAX_TTL_SECONDS = 3600
+        # =========================================
+
         try:
-            logger.info(f"Cleaning up old tasks in {CONFIG.CACHE_ROOT}...")
-            count = 0
-            # 遍历 /dev/shm 下的所有文件/文件夹
+            logger.info("Starting cleanup...")
+            
+            # 1. 获取所有任务文件夹的信息
+            tasks_info = []
+            now = time.time()
+            
             for item in os.listdir(CONFIG.CACHE_ROOT):
                 item_path = os.path.join(CONFIG.CACHE_ROOT, item)
                 
-                # 这里的 item 就是 task_id
-                # 如果是文件夹，并且 ID 不等于当前任务 ID，则删除
-                if os.path.isdir(item_path) and item != self.task_id:
+                # 跳过非文件夹
+                if not os.path.isdir(item_path):
+                    continue
+                
+                # 绝对不能删除当前正在运行的任务
+                if item == self.task_id:
+                    continue
+                    
+                try:
+                    # 获取文件夹的创建/修改时间
+                    mtime = os.path.getmtime(item_path)
+                    tasks_info.append({
+                        "path": item_path,
+                        "id": item,
+                        "time": mtime,
+                        "age": now - mtime
+                    })
+                except OSError:
+                    continue
+
+            # 2. 按时间排序：最旧的在前面 (升序)
+            tasks_info.sort(key=lambda x: x["time"])
+
+            # 3. 阶段一：强制删除超时的任务 (TTL)
+            remaining_tasks = []
+            for task in tasks_info:
+                if task["age"] > MAX_TTL_SECONDS:
                     try:
-                        shutil.rmtree(item_path, ignore_errors=True)
-                        count += 1
+                        shutil.rmtree(task["path"], ignore_errors=True)
+                        logger.info(f"Removed expired task (Age: {int(task['age'])}s): {task['id']}")
                     except Exception as e:
-                        logger.warning(f"Failed to remove {item}: {e}")
+                        logger.warning(f"Failed to remove {task['id']}: {e}")
+                else:
+                    remaining_tasks.append(task)
+
+            # 4. 阶段二：空间不足时，LRU 淘汰 (删最旧的)
+            # 检查所在磁盘的剩余空间
+            total, used, free = shutil.disk_usage(CONFIG.CACHE_ROOT)
             
-            logger.info(f"Cleanup complete. Removed {count} old tasks.")
+            # 如果剩余空间 < 设定阈值，开始循环删除，直到空间足够 或 删无可删
+            deleted_count = 0
+            while free < MIN_FREE_BYTES and remaining_tasks:
+                # 取出最旧的一个
+                task_to_remove = remaining_tasks.pop(0)
+                try:
+                    shutil.rmtree(task_to_remove["path"], ignore_errors=True)
+                    logger.info(f"Low Space ({free//1024//1024}MB free). Removed old task: {task_to_remove['id']}")
+                    deleted_count += 1
+                    
+                    # 重新检查空间 (虽然频繁IO，但在清理阶段是安全的)
+                    total, used, free = shutil.disk_usage(CONFIG.CACHE_ROOT)
+                except Exception as e:
+                    logger.warning(f"Failed to remove {task_to_remove['id']}: {e}")
+            
+            logger.info(f"Cleanup done. Free Space: {free//1024//1024} MB")
+
         except Exception as e:
             logger.error(f"Cleanup process failed: {e}")
 
@@ -243,7 +303,7 @@ class superresolutionV2(Task):
             import requests
             res = requests.post(CONFIG.SR_MODEL_URL, data=mem_bytes, timeout=6000)
             if res.status_code != 200:
-                logger.error(f"Algo API Error: {res.text}")
+                logger.error(f"SRV2 API Error: {res.text}")
                 return None
             processed_bytes = res.content
 
