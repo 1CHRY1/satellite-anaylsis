@@ -11,5 +11,6 @@ public class VisualizationLowLevelTile {
     private LocalDateTime endTime;
     private Integer regionId;
     private String locationId;
+    private String polygonId;
     private Integer resolution;
 }
