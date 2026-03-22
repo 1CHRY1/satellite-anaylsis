@@ -120,4 +120,4 @@ def generate_and_store_webp_pyramid(scene_id: str):
         cursor.close()
         conn.close()
 
-generate_and_store_webp_pyramid('SC424olsuk1')
+generate_and_store_webp_pyramid('SC21805mdgs')
