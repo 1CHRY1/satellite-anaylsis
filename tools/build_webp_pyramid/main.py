@@ -14,7 +14,9 @@ def convert_to_uint8(data, original_dtype):
     if original_dtype == np.uint8:
         return data.astype(np.uint8)
     elif original_dtype == np.uint16:
-        return (data / 65535.0 * 255.0).astype(np.uint8)
+
+        # return (data / 65535.0 * 255.0).astype(np.uint8)
+        return (data / 20000.0 * 255.0).astype(np.uint8)
     else:
         return np.uint8(np.floor(data.clip(0, 255)))
 

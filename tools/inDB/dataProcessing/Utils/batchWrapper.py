@@ -27,6 +27,19 @@ def load_db_config(db_config_path):
     print("[INFO] ----------------------------------------\r\n\r\n")
     return DB_CONFIG
 
+def load_band_config(band_config_path):
+    BAND_CONFIG = {}
+    print("[INFO] ------------ Load Band Config ------------\r\n")
+    print("[INFO] Loading band_config.json...\r\n")
+    if not os.path.exists(band_config_path):
+        exit_with_error(f"[ERROR] Band config file not found: {band_config_path}\r\n")
+    json_band_config = json.load(open(band_config_path, 'r',encoding="UTF-8"))
+    for key, value in json_band_config.items():
+        BAND_CONFIG[key] = value
+    print("[INFO] band_config.json loaded\r\n")
+    print("[INFO] ----------------------------------------\r\n\r\n")
+    return BAND_CONFIG
+
 def verify_db_config(DB_CONFIG):
     print("[INFO] ------------ DB Config Verify ------------\r\n")
     print("[INFO] Verifying dbConfig...\r\n")
