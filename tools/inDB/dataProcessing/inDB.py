@@ -2,7 +2,9 @@ import sys, os
 from pathlib import Path
 import ssl
 
-## 环境变量和文件模块 ##################################################################################
+
+
+####################################### 环境变量和文件模块 #############################################
 # nuitka 获取程序所在路径（对于打包的 .exe 文件）
 if getattr(sys, 'frozen', False):
     base_path = os.path.dirname(sys.argv[0])
@@ -16,7 +18,7 @@ project_root = Path(__file__).parent.parent  # 假设 inDB.py 在 dataProcessing
 sys.path.append(str(project_root))  # 添加进 Python 路径
 
 
-## 潜在依赖显式引入 ###################################################################################
+############################################ 潜在依赖显式引入 #########################################
 import rasterio.sample
 import rasterio._features
 import morecantile
@@ -30,6 +32,9 @@ from dataProcessing.Utils.tifUtils import *
 from dataProcessing.Utils.minioUtil import *
 from dataProcessing.Utils.extractor import main, set_initial_config
 from dataProcessing.Utils.batchWrapper import *
+from dataProcessing.Utils.checkBboxUtil import check_scene_bbox
+from dataProcessing.Utils.buildWebpPyramid import generate_and_store_webp_pyramid
+
 import argparse
 import json
 import sys
@@ -43,26 +48,26 @@ def insert_to_db(scene_info, scene_conf, db_conf):
     if get_sensor_byName(sensor_name) is None:
         result_flag = insert_sensor(sensor_name, sensor_name, None)
         if result_flag is False:
-            return False
+            return False, None
     resolution = scene_info["resolution"]
     period = scene_info["period"]
     # insert product
     if get_product_byName(sensor_name, product_name) is None:
         result_flag = insert_product(sensor_name, product_name, None, resolution, period)
         if result_flag is False:
-            return False
+            return False, None
     # insert scene
     sceneId = insert_scene(sensor_name, product_name, scene_info["scene_name"], scene_info["image_time"], scene_info["tile_level_num"], scene_info["tile_levels"], scene_info["cloud_path"],
                             scene_info["crs"], scene_info["bbox"], None, scene_info["bands"], scene_info["band_num"], db_conf["MINIO_IMAGES_BUCKET"], scene_info["cloud"], scene_info["tags"], scene_info["no_data"])
     if sceneId is None:
-        return False
+        return False, None
     image_info_list = scene_info["image_info_list"]
     for info in image_info_list:
         # insert image
         image_id = insert_image(sceneId, info["tif_path"], info["band"], db_conf["MINIO_IMAGES_BUCKET"], info["cloud"])
         if image_id is None:
-            return False
-    return True
+            return False, sceneId
+    return True, sceneId
 
 def check_if_scene_exists(scene_name):
     scene_id = get_scene_byName(scene_name)
@@ -73,7 +78,7 @@ def check_if_scene_exists(scene_name):
     
     
 
-def batch_insert(PRODUCT_CONFIGS, DB_CONFIG):
+def batch_insert(PRODUCT_CONFIGS, DB_CONFIG, BAND_CONFIG):
     for i, PRODUCT_CONFIG in enumerate(PRODUCT_CONFIGS):
         print(f"========== [{PRODUCT_CONFIG['CUR_SENSOR_NAME']}] Insert Start ==========")
         append_to_log(args.output_log, f"========== [{PRODUCT_CONFIG['CUR_SENSOR_NAME']}] ==========\n")
@@ -126,13 +131,23 @@ def batch_insert(PRODUCT_CONFIGS, DB_CONFIG):
 
                 print(f"    [INFO] Writing to database...")
                 try:
-                    flag = insert_to_db(scene_info, SCENE_CONFIG, DB_CONFIG)
+                    flag, sceneId = insert_to_db(scene_info, SCENE_CONFIG, DB_CONFIG)
                     if flag is False:
                         status = 'Error'
                         err_info += "[ERROR] insert_to_db() failed\n[WARNING] Data may have been partially written, please check manually.\n"
                         continue
                     else:
-                        status = 'Success'
+                        # 校验Bbox
+                        check_scene_bbox(sceneId, DB_CONFIG)
+                        # 做WebP金字塔
+                        flag, msg = generate_and_store_webp_pyramid(sceneId, DB_CONFIG, BAND_CONFIG)
+                        if flag is False:
+                            status = 'Error'
+                            err_info += f"[ERROR] generate_and_store_webp_pyramid() failed; {msg}\n"
+                            continue
+                        else:
+                            status = 'Success'
+
                 except Exception as e:
                     status = 'Error'
                     print(f"    \033[91m[ERROR] insert_to_db() failed: {e}\033[0m")
@@ -169,6 +184,7 @@ def batch_insert(PRODUCT_CONFIGS, DB_CONFIG):
 # 命令行参数
 parser = argparse.ArgumentParser(description='Process and insert remote sensing image data into the database')
 parser.add_argument('--db_config', type=str, required=True, help='dbConfig.json file path')
+parser.add_argument('--band_config', type=str, required=True, help='band_config.json file path')
 parser.add_argument('--product_config', type=str, required=True, nargs='+', help='multiple productConfig.json file path')
 parser.add_argument('--scenes_dir', type=str, required=True, help='scenes directory path')
 parser.add_argument('--output_log', type=str, required=True, help='log file path')
@@ -195,6 +211,9 @@ if __name__ == "__main__":
 
         # --3 加载Product配置
         PRODUCT_CONFIGS = load_product_configs(args.product_config)
+
+        # --4 加载Band配置
+        BAND_CONFIG = load_band_config(args.band_config)
     except Exception as e:
         append_to_log(args.output_log, f"[Warning] Error happened in loading or verifying config, the data has not been written to the database.\n")
         append_to_log(args.output_log, f"[ERROR] {e}\n")
@@ -211,4 +230,4 @@ if __name__ == "__main__":
         append_to_log(args.output_log, f"[Traceback]\n{traceback.format_exc()}\n")
         exit_with_error(f"\033[91m[ERROR] {e}\n Error details: {traceback.format_exc()}\n --------- !!!!!!!!!!!!!!!!!!!!!!!!!!! -------------\033[0m\n\n")
     #################### 3. 批量入库，适时反馈 ######################################
-    batch_insert(PRODUCT_CONFIGS, DB_CONFIG)
+    batch_insert(PRODUCT_CONFIGS, DB_CONFIG, BAND_CONFIG)
