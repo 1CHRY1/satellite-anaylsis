@@ -664,6 +664,106 @@ def get_scene_byName(sceneName):
         cursor.close()
         connection.close()
 
+def get_scene_by_sceneId(sceneId):
+    global DB_CONFIG
+    connection, cursor = connect_postgres(
+        DB_CONFIG["PG_HOST"], DB_CONFIG["PG_RESOURCE_PORT"],
+        DB_CONFIG["PG_RESOURCE_DB"], DB_CONFIG["PG_USER"],
+        DB_CONFIG["PG_PWD"]
+    )
+    if not connection: return None
+
+    try:
+        select_query = """
+            SELECT *
+            FROM scene_table s
+            WHERE s.scene_id = %s
+        """
+        cursor.execute(select_query, (sceneId, ))
+        result = cursor.fetchone()
+        if result:
+            return result
+        else:
+            return None
+    finally:
+        cursor.close()
+        connection.close()
+
+def get_images_by_scene_id(scene_id):
+    global DB_CONFIG
+    connection, cursor = connect_postgres(
+        DB_CONFIG["PG_HOST"], DB_CONFIG["PG_RESOURCE_PORT"],
+        DB_CONFIG["PG_RESOURCE_DB"], DB_CONFIG["PG_USER"],
+        DB_CONFIG["PG_PWD"]
+    )
+    if not connection: return []
+
+    try:
+        select_query = "SELECT image_id, bucket, tif_path FROM image_table WHERE scene_id = %s"
+        cursor.execute(select_query, (scene_id,))
+        result = cursor.fetchall()
+        return result
+    finally:
+        cursor.close()
+        connection.close()
+
+def delete_image_by_id(image_id):
+    global DB_CONFIG
+    connection, cursor = connect_postgres(
+        DB_CONFIG["PG_HOST"], DB_CONFIG["PG_RESOURCE_PORT"],
+        DB_CONFIG["PG_RESOURCE_DB"], DB_CONFIG["PG_USER"],
+        DB_CONFIG["PG_PWD"]
+    )
+    if not connection: return
+
+    try:
+        delete_query = "DELETE FROM image_table WHERE image_id = %s"
+        cursor.execute(delete_query, (image_id,))
+        connection.commit()
+    finally:
+        cursor.close()
+        connection.close()
+
+def delete_scene_by_id(scene_id):
+    global DB_CONFIG
+    connection, cursor = connect_postgres(
+        DB_CONFIG["PG_HOST"], DB_CONFIG["PG_RESOURCE_PORT"],
+        DB_CONFIG["PG_RESOURCE_DB"], DB_CONFIG["PG_USER"],
+        DB_CONFIG["PG_PWD"]
+    )
+    if not connection: return
+
+    try:
+        delete_query = "DELETE FROM scene_table WHERE scene_id = %s"
+        cursor.execute(delete_query, (scene_id,))
+        connection.commit()
+    finally:
+        cursor.close()
+        connection.close()
+
+def update_scene_by_id(scene_id, new_wkt):
+    global DB_CONFIG
+    connection, cursor = connect_postgres(
+        DB_CONFIG["PG_HOST"], DB_CONFIG["PG_RESOURCE_PORT"],
+        DB_CONFIG["PG_RESOURCE_DB"], DB_CONFIG["PG_USER"],
+        DB_CONFIG["PG_PWD"]
+    )
+    if not connection: return
+
+    try:
+        # PostGIS: ST_GeomFromText(wkt, srid) 
+        # 注意：PostGIS 严格区分 geometry 类型，如果你的 new_wkt 是 MULTIPOLYGON 但表里是 POLYGON，可能会报错
+        sql = """
+            UPDATE scene_table
+            SET bounding_box = ST_GeomFromText(%s, 4326)
+            WHERE scene_id = %s
+        """
+        cursor.execute(sql, (new_wkt, scene_id))
+        connection.commit()
+    finally:
+        cursor.close()
+        connection.close()
+
 def insert_scene(sensorName, productName, sceneName, sceneTime, tileLevelNum, tileLevels, cloudPath, crs, bbox,
                  description, bands, band_num, bucket, cloud, tags, no_data):
     global DB_CONFIG

@@ -399,6 +399,34 @@ export function map_addSceneLayer(url: string) {
     })
 }
 
+export function map_addRasterLayer(url: string) {
+    console.log('影像可视化Url：', url)
+    const id = 'scene-layer'
+    const srcId = id + '-source'
+    mapManager.withMap((m) => {
+        m.getLayer(id) && m.removeLayer(id)
+        m.getSource(srcId) && m.removeSource(srcId)
+
+        m.addSource(srcId, {
+            type: 'raster',
+            tiles: [url],
+            tileSize: 256,
+            minzoom: 1,
+            maxzoom: 22,
+        })
+
+        m.addLayer({
+            id,
+            type: 'raster',
+            metadata: {
+                'user-label': '实时可视化图层',
+            },
+            source: srcId,
+            paint: {},
+        })
+    })
+}
+
 export function map_destroySceneLayer() {
     const id = 'scene-layer'
     const srcId = id + '-source'

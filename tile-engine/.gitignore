@@ -1,0 +1,52 @@
+# 1. Go 编译输出（二进制文件）
+# 直接编译生成的可执行文件，通常和项目同名
+/[Bb]in/
+/[Cc]md/*/[Bb]in/
+!/cmd/**/main.go
+# 项目根目录下的二进制文件
+/*
+!/*.go
+!/*.mod
+!/*.sum
+!/*.yml
+!/*.yaml
+!/*.json
+!/*.md
+!/*.gitignore
+!/*.env.example
+
+# 2. Go 模块、缓存、依赖
+# 本地 vendor 目录（可选，一般不提交）
+/vendor/
+# Go 模块缓存（自动生成，无需提交）
+~/.go
+/pkg/
+
+# 3. 临时/测试文件
+# 测试覆盖率文件
+*.out
+*.test
+*.prof
+# 系统/编辑器临时文件
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# 4. 环境配置（敏感信息，绝对不提交）
+.env
+.env.local
+.env.*.local
+config.local.yaml
+config.local.json
+
+# 5. 日志、数据文件
+*.log
+logs/
+log/
+data/
+temp/
+tmp/
