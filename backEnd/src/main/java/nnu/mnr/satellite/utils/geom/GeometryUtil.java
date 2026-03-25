@@ -11,6 +11,8 @@ import nnu.mnr.satellite.utils.common.ConcurrentUtil;
 import org.geotools.geojson.geom.GeometryJSON;
 import org.locationtech.jts.geom.*;
 import org.locationtech.jts.geom.impl.CoordinateArraySequence;
+import org.locationtech.jts.operation.union.CascadedPolygonUnion;
+import org.locationtech.jts.simplify.DouglasPeuckerSimplifier;
 
 import java.io.IOException;
 import java.io.StringWriter;
@@ -19,6 +21,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.*;
 import java.util.stream.Collectors;
+
+import static nnu.mnr.satellite.utils.geom.TileCalculateUtil.getTileGeomByIdsAndResolution;
 
 /**
  * Created with IntelliJ IDEA.
@@ -32,8 +36,8 @@ public class GeometryUtil {
     /**
      * 解析 LinearRing
      *
-     * @param ringCoordinates  GeoJSON 中的环坐标数组
-     * @param geometryFactory  JTS GeometryFactory
+     * @param ringCoordinates GeoJSON 中的环坐标数组
+     * @param geometryFactory JTS GeometryFactory
      * @return JTS LinearRing 对象
      */
     public static LinearRing parseLinearRing(JSONArray ringCoordinates, GeometryFactory geometryFactory) {
@@ -130,6 +134,7 @@ public class GeometryUtil {
     public static JSONObject geometry2ResourceGeojson(Geometry jtsGeometry, String id) throws IOException {
         return geometry2ResourceGeojson(jtsGeometry, id, -1, -1);
     }
+
     public static JSONObject geometry2ResourceGeojson(Geometry jtsGeometry, String id, int columnId, int rowId) throws IOException {
         if (jtsGeometry == null || id == null) {
             return null;
@@ -219,5 +224,100 @@ public class GeometryUtil {
                 envelope.getMaxX(), // 右上角X
                 envelope.getMaxY()  // 右上角Y
         );
+    }
+
+    // 获取格网边界，采用级联并简化格网
+    public static Geometry getGridsBoundaryByTilesAndResolution(List<Integer[]> tileIds, Integer resolution) {
+        if (tileIds == null || tileIds.isEmpty()) {
+            throw new IllegalArgumentException("tileIds cannot be null or empty");
+        }
+
+        GeometryFactory geometryFactory = new GeometryFactory();
+        List<Polygon> polygons = new ArrayList<>();
+
+        // 1. 收集所有 Polygon（包括从 MultiPolygon 拆解的）
+        for (Integer[] tileId : tileIds) {
+            Geometry gridGeom = getTileGeomByIdsAndResolution(tileId[1], tileId[0], resolution);
+            if (gridGeom == null || gridGeom.isEmpty()) {
+                throw new IllegalArgumentException("Invalid tile bounding box for tileId: [" + tileId[0] + ", " + tileId[1] + "]");
+            }
+
+            if (gridGeom instanceof Polygon) {
+                polygons.add((Polygon) gridGeom);
+            } else if (gridGeom instanceof MultiPolygon) {
+                for (int i = 0; i < gridGeom.getNumGeometries(); i++) {
+                    polygons.add((Polygon) gridGeom.getGeometryN(i));
+                }
+            } else {
+                throw new IllegalArgumentException("Unsupported geometry type: " + gridGeom.getClass().getName());
+            }
+        }
+
+        // 2. 处理单元素情况
+        Geometry unionResult;
+        if (polygons.size() == 1) {
+            unionResult = polygons.get(0);
+        } else {
+            unionResult = CascadedPolygonUnion.union(polygons);
+        }
+
+        // 3. 确保返回 MultiPolygon（可选）
+        Geometry result;
+        if (unionResult instanceof Polygon) {
+            result = geometryFactory.createMultiPolygon(new Polygon[]{(Polygon) unionResult});
+        } else if (unionResult instanceof MultiPolygon) {
+            result = unionResult;
+        } else {
+            throw new IllegalStateException("Unexpected union result type: " + unionResult.getClass().getName());
+        }
+
+        // 4. 对合并后的几何图形进行 Douglas-Peucker 简化
+        double tolerance = 0.001; // 可调整的简化容差
+        Geometry simplifiedResult = DouglasPeuckerSimplifier.simplify(result, tolerance);
+
+        // 5. 确保简化后仍然是 MultiPolygon（可选）
+        if (simplifiedResult instanceof Polygon) {
+            return geometryFactory.createMultiPolygon(new Polygon[]{(Polygon) simplifiedResult});
+        } else {
+            return simplifiedResult;
+        }
+    }
+
+    public static Polygon pointsConvertToPolygon(List<Float> points) {
+        GeometryFactory geometryFactory = new GeometryFactory();
+        // 左下
+        Float minLon = points.get(0);
+        Float minLat = points.get(1);
+        // 右上
+        Float maxLon = points.get(2);
+        Float maxLat = points.get(3);
+        // 按顺时针或逆时针顺序定义多边形顶点（闭合环）
+        Coordinate[] coordinates = new Coordinate[]{
+                new Coordinate(minLon, minLat), // 左下角
+                new Coordinate(minLon, maxLat), // 左上角
+                new Coordinate(maxLon, maxLat), // 右上角
+                new Coordinate(maxLon, minLat), // 右下角
+                new Coordinate(minLon, minLat)  // 闭合回起点
+        };
+
+        return geometryFactory.createPolygon(coordinates);
+    }
+
+    public static MultiPolygon GeometryToMutiPolygon(Geometry geometry) {
+        GeometryFactory geometryFactory = new GeometryFactory();
+        MultiPolygon multiPolygon;
+        if (geometry != null && !geometry.isEmpty()) {
+            // 强制转换为 MultiPolygon（如果是 Polygon，会自动包装）
+            if (geometry instanceof MultiPolygon) {
+                multiPolygon = (MultiPolygon) geometry;
+            } else if (geometry instanceof Polygon) {
+                multiPolygon = geometryFactory.createMultiPolygon(new Polygon[]{(Polygon) geometry});
+            } else {
+                throw new IllegalArgumentException("Unsupported geometry type: " + geometry.getGeometryType());
+            }
+        }else {
+            multiPolygon = geometryFactory.createMultiPolygon(new Polygon[0]);
+        }
+        return multiPolygon;
     }
 }

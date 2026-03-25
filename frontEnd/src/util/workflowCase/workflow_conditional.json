@@ -1,0 +1,72 @@
+{
+    "workflowId": "workflow-condition-demo",
+    "workflowName": "条件分支计算案例",
+    "workflowDescription": "展现工作流基于前序节点输出结果（如云量、质量得分）进行逻辑分支选择的能力",
+    "dagJson": {
+        "nodes": [
+            {
+                "id": "node-quality-check",
+                "name": "影像质量预检",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": { "id": "${workflow.input.request.id}" }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-ops/check",
+                    "httpMethod": "POST"
+                }
+            },
+            {
+                "id": "node-branch-high",
+                "name": "高精度精加工流程",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": { "data": "${node-quality-check.result.data}" }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-ops/high-res",
+                    "httpMethod": "POST"
+                }
+            },
+            {
+                "id": "node-branch-low",
+                "name": "低功耗快速处理流程",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": { "data": "${node-quality-check.result.data}" }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-ops/low-res",
+                    "httpMethod": "POST"
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "c-e1",
+                "source": "node-quality-check",
+                "target": "node-branch-high",
+                "type": "CONDITION"
+            },
+            {
+                "id": "c-e2",
+                "source": "node-quality-check",
+                "target": "node-branch-low",
+                "type": "CONDITION"
+            }
+        ]
+    },
+    "inputs": {
+        "node-quality-check": [
+            {
+                "name": "request",
+                "type": "Check",
+                "description": "检查参数",
+                "fields": [
+                    {"fieldName": "id", "fieldSimpleType": "String", "description": "影像ID", "required": true, "example": "GF-1-2026"}
+                ]
+            }
+        ]
+    },
+    "outputs": []
+}

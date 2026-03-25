@@ -1,6 +1,37 @@
 import type { polygonGeometry } from '@/util/share.type'
 
-///// Sensor API /////////////////////////
+/**
+ * Common API
+ */
+export namespace Common {
+    export interface CommonResult<T> {
+        status: number
+        message: string
+        data: T
+    }
+
+    export interface PageRequest {
+        page: number
+        pageSize: number,
+        asc?: boolean,
+        searchText?: string,
+        sortField?: string
+    }
+
+    export interface Page<T> {
+        records: Array<T>,
+        total: number,
+        size: number,
+        current: number,
+        pages: number
+    }
+
+    export interface PageResponse<T> extends CommonResult<Page<T>> { }
+}
+
+/**
+ * Sensor API
+ */
 export namespace Sensor {
     export interface SensorResponse {
         sensorId: string
@@ -15,7 +46,9 @@ export namespace Sensor {
     }
 }
 
-///// Product API /////////////////////////
+/**
+ * Product API
+ */
 export namespace Product {
     export interface ProductResponse {
         productId: string
@@ -33,7 +66,9 @@ export namespace Product {
 
 export namespace Scene { }
 
-///// Sensor Image API /////////////////////////
+/**
+ * SensorImage API
+ */
 export namespace SensorImage {
     export interface SensorImageSearchRequest {
         sensorId: string
@@ -75,8 +110,11 @@ export namespace SensorImage {
     export interface SensorImageBandListResponse extends Array<SensorImageBandResponse> { }
 }
 
-type ModelStatus = 'COMPLETE' | 'RUNNING' | 'PENDING' | 'NONE' | 'ERROR'
-///// Tile API /////////////////////////
+export type ModelStatus = 'COMPLETE' | 'RUNNING' | 'PENDING' | 'NONE' | 'ERROR'
+
+/**
+ * ImageTile API
+ */
 export namespace ImageTile {
     export interface ImageTileItemResponse {
         id: string
@@ -140,7 +178,9 @@ export namespace ImageTile {
     export interface ImageTileQueryResponse extends Array<ImageTileQueryResponseItem> { }
 }
 
-///// Project API /////////////////////////
+/**
+ * Project API
+ */
 export namespace Project {
     export interface ProjectActionRequest {
         projectId: string
@@ -156,5 +196,45 @@ export namespace Project {
         userId: string
         projectId: string
         object: string
+    }
+}
+
+/**
+ * Region API
+ */
+export namespace Region {
+    
+}
+
+/**
+ * Case API
+ */
+export namespace Case {
+    export interface CasePageRequest extends Common.PageRequest {
+        regionId: number | null,
+        // address: string,
+        startTime: string | null,
+        endTime: string | null,
+        resolution: number | null,
+        status: ModelStatus
+    }
+
+    export interface Case {
+        bandList: string,
+        caseId: string,
+        address: string,
+        regionId: number,
+        resolution: string,
+        sceneList: Array<string>,
+        dataSet: string,
+        status: string,
+        result: any,
+        type: string,
+        createTime: string
+    }
+
+    export interface CaseResponse extends Common.CommonResult<Case> { }
+
+    export interface CasePageResponse extends Common.PageResponse<Case> {
     }
 }

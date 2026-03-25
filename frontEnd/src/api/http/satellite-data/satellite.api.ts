@@ -1,6 +1,7 @@
-import http from '../clientHttp'
-import type { Sensor, Product, SensorImage, ImageTile, Project } from './satellite.type'
+import http from '../../axiosClient/clientHttp'
+import type { Sensor, Product, SensorImage, ImageTile, Project, Case, Common } from './satellite.type'
 import { blobDownload } from '../../util'
+import type { AttrSymbology } from '@/type/interactive-explore/visualize'
 
 export async function getSensorList(): Promise<Sensor.SensorListResponse> {
     return http.get<Sensor.SensorListResponse>(`/data/sensor`)
@@ -120,6 +121,169 @@ export async function uploadImageTilesToProject(
 }
 
 /// 基于产品和行列号查询一个瓦片的信息
-export async function queryTileByXY(params: ImageTile.ImageTileQueryRequest): Promise<ImageTile.ImageTileQueryResponse> {
+export async function queryTileByXY(
+    params: ImageTile.ImageTileQueryRequest,
+): Promise<ImageTile.ImageTileQueryResponse> {
     return http.post<ImageTile.ImageTileQueryResponse>(`/data/tile/tiler/tiles`, params)
+}
+
+//----------------------------- v2版本 API -----------------------------//
+export async function getGridByRegionAndResolution(
+    region: number | string,
+    resolution: number,
+): Promise<any> {
+    return http.get<any>(`data/grid/grids/region/${region}/resolution/${resolution}`)
+}
+export async function getGridByPOIAndResolution(poiId: string, resolution: number): Promise<any> {
+    return http.get<any>(`data/grid/grids/location/${poiId}/resolution/${resolution}`)
+}
+
+export async function getGridByPolygonAndResolution(polygonId: string, resolution: number): Promise<any> {
+    return http.get<any>(`data/grid/grids/polygon/${polygonId}/resolution/${resolution}`)
+}
+
+export async function addPolygonCache(polygonObj: any): Promise<any> {
+    return http.post<any>(`data/polygon/add`, polygonObj)
+}
+
+export async function getBoundary(region: number | string): Promise<any> {
+    return http.get<any>(`data/region/boundary/${region}`)
+}
+
+export async function getAddress(region: number | string): Promise<Common.CommonResult<string>> {
+    return http.get<Common.CommonResult<string>>(`data/region/address/${region}`)
+}
+
+export async function getRegionPosition(region: number | string): Promise<any> {
+    return http.get<any>(`data/region/window/region/${region}`)
+}
+export async function getPOIPosition(region: number | string, resolution: number): Promise<any> {
+    return http.get<any>(`data/location/window/location/${region}/resolution/${resolution}`)
+}
+
+export async function getSceneGrids(param: any): Promise<any> {
+    return http.post<any>(`data/grid/scene/grids`, param)
+}
+
+export async function getVectorGrids(param: any): Promise<any> {
+    return http.post<any>(`data/grid/vector/grids`, param)
+}
+
+export async function getNoCloud(param: any): Promise<any> {
+    return http.post<any>(`modeling/example/noCloud`, param)
+}
+
+export async function getNdviPoint(param: any): Promise<any> {
+    return http.post<any>(`modeling/example/ndvi/point`, param)
+}
+
+export async function getSpectrum(param: any): Promise<any> {
+    return http.post<any>(`modeling/example/spectrum/point`, param)
+}
+
+export async function getCaseStatus(taskId: string): Promise<any> {
+    return http.get<any>(`modeling/case/status/caseId/${taskId}`)
+}
+
+export async function cancelCase(taskId: string): Promise<any> {
+    return http.get<any>(`modeling/case/cancel/caseId/${taskId}`)
+}
+
+export async function getCaseTifResult(taskId: string): Promise<any> {
+    return http.get<any>(`modeling/case/result/tif/caseId/${taskId}`)
+}
+
+export async function getCaseBandsResult(taskId: string): Promise<any> {
+    return http.get<any>(`modeling/case/result/SRbands/caseId/${taskId}`)
+}
+
+export async function getCaseResult(taskId: string): Promise<any> {
+    return http.get<any>(`modeling/case/result/caseId/${taskId}`)
+}
+
+
+export const pollStatus = async (taskId: string) => {
+    const interval = 1000 // 每秒轮询一次
+    return new Promise<void>((resolve, reject) => {
+        const timer = setInterval(async () => {
+            try {
+                const res = await getCaseStatus(taskId)!
+                console.log('状态:', res.data)
+
+                if (res.data === 'COMPLETE') {
+                    clearInterval(timer)
+                    resolve()
+                }
+                if (res.data === 'FAILED' || res.data === 'ERROR') {
+                    console.log(res, res.data)
+                    clearInterval(timer)
+                    reject(new Error('任务失败'))
+                }
+            } catch (err) {
+                clearInterval(timer)
+                console.log('错误', err)
+                reject(err)
+            }
+        }, interval)
+    })
+}
+
+export async function getRasterPoints(param: any): Promise<any> {
+    return http.post<any>(`modeling/example/raster/point`, param)
+}
+
+export async function getRasterLine(param: any): Promise<any> {
+    return http.post<any>(`modeling/example/raster/line`, param)
+}
+
+export async function getPoiInfo(query: string): Promise<any> {
+    return http.get<any>(`data/location/name/${query}`)
+}
+
+/**
+ * Case历史记录
+ */
+export async function getCasePage(param: Case.CasePageRequest): Promise<Case.CasePageResponse> {
+    return http.post<Case.CasePageResponse>(`data/case/page`, param)
+}
+
+export async function getCurrentTime(): Promise<any> {
+    return http.get<any>(`time/current`)
+}
+
+export async function getCaseById(caseId: string): Promise<Case.CaseResponse> {
+    return http.get<Case.CaseResponse>(`data/case/${caseId}`)
+}
+// 注意与getCaseResult的区别
+export async function getResultByCaseId(caseId: string): Promise<any> {
+    return http.get<any>(`data/case/result/${caseId}`)
+}
+
+export async function getAllInfoByCaseId(caseId: string): Promise<any>{
+    return http.get<any>(`data/case/allInfo/${caseId}`)
+}
+
+// 获取矢量数据
+export async function getVectorsByRegionFilter(param: any): Promise<any> {
+    return http.post<any>(`data/vector/time/region`, param)
+}
+export async function getVectorsByPOIFilter(param: any): Promise<any> {
+    return http.post<any>(`data/vector/time/location`, param)
+}
+export async function getVectorsByPolygonFilter(param: any): Promise<any> {
+    return http.post<any>(`data/vector/time/polygon`, param)
+}
+export async function getVectorAttr(source_layer: string): Promise<Array<AttrSymbology>> {
+    return http.get<Array<AttrSymbology>>(`data/vector/${source_layer}/type`)
+}
+// export async function getVectorCustomAttr(source_layer: string, field: string): Promise<Array<string>> {
+//     return http.get<Array<string>>(`data/vector/${source_layer}/${field}`)
+// }
+
+export async function getVectorContinuousAttr(source_layer: string, field: string, count: number): Promise<Array<any>> {
+    return http.get<Array<string>>(`data/vector/${source_layer}/continuous/${field}?count=${count}`)
+}
+
+export async function getVectorDiscreteAttr(source_layer: string, field: string): Promise<Array<string>> {
+    return http.get<Array<string>>(`data/vector/${source_layer}/discrete/${field}`)
 }

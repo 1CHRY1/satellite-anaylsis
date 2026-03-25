@@ -1,0 +1,287 @@
+{
+    "workflowId": "workflow-nocloud-synthesis",
+    "workflowName": "无云影像合成流程",
+    "workflowDescription": "基于国内外卫星数据的多源无云影像合成工作流",
+    "dagJson": {
+        "nodes": [
+            {
+                "id": "node-intl-query",
+                "name": "国际卫星数据查询",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "query": "${workflow.input.request.intlQuery}",
+                    "limit": "${workflow.input.request.limit}"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31584/api/v1/data/service",
+                    "httpMethod": "GET",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "node-dom-query",
+                "name": "国内卫星数据查询",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "query": "${workflow.input.request.domQuery}",
+                    "limit": "${workflow.input.request.limit}"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31584/api/v1/data/service",
+                    "httpMethod": "GET",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "node-cloud-filter-1",
+                "name": "云量筛选",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "maxCloudCover": 20
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31584/api/v1/tools/run",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "node-cloud-filter-2",
+                "name": "云量筛选",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "maxCloudCover": 20
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31584/api/v1/tools/run",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "node-data-merge",
+                "name": "数据合并",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "mergeMethod": "mosaic"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31584/api/v1/tools/run",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "node-preprocess",
+                "name": "数据预处理",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "preprocessType": "radiometric_calibration"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31584/api/v1/tools/run",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "node-data-sort",
+                "name": "数据排序",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "sortBy": "acquisitionTime",
+                    "order": "desc"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31584/api/v1/tools/run",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "node-nocloud-synthesis",
+                "name": "无云影像合成",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "algorithm": "median_pixel"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.47.44:8999/api/v1/modeling/example/nocloud",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                },
+                "metadata": {
+                    "isAsyncPolling": true,
+                    "statusUrl": "http://223.2.47.44:8999/api/v1/modeling/case/status/caseId/{caseId}",
+                    "resultUrl": "http://223.2.47.44:8999/api/v1/modeling/case/result/caseId/{caseId}"
+                }
+            },
+            {
+                "id": "node-vis-raster",
+                "name": "无云一版图可视化",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "bucket": "${node-nocloud-synthesis.result.data.bucket}",
+                    "path": "${node-nocloud-synthesis.result.data.path}",
+                    "layerType": "raster"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31800/api/v1/vis/raster",
+                    "httpMethod": "GET",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                },
+                "metadata": {
+                    "isVisualization": true
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "edge-intl-cloud1",
+                "source": "node-intl-query",
+                "target": "node-cloud-filter-1",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-dom-cloud2",
+                "source": "node-dom-query",
+                "target": "node-cloud-filter-2",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-cloud1-merge",
+                "source": "node-cloud-filter-1",
+                "target": "node-data-merge",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-cloud2-merge",
+                "source": "node-cloud-filter-2",
+                "target": "node-data-merge",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-merge-preprocess",
+                "source": "node-data-merge",
+                "target": "node-preprocess",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-preprocess-sort",
+                "source": "node-preprocess",
+                "target": "node-data-sort",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-sort-synthesis",
+                "source": "node-data-sort",
+                "target": "node-nocloud-synthesis",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-synthesis-vis",
+                "source": "node-nocloud-synthesis",
+                "target": "node-vis-raster",
+                "type": "SEQUENCE"
+            }
+        ]
+    },
+    "inputs": {
+        "node-intl-query": [
+            {
+                "name": "request",
+                "type": "DataQueryDTO",
+                "description": "国际卫星数据查询参数",
+                "defaultValue": null,
+                "fields": [
+                    {
+                        "fieldName": "intlQuery",
+                        "fieldSimpleType": "String",
+                        "description": "检索条件",
+                        "required": true,
+                        "example": "Landsat/Sentinel"
+                    },
+                    {
+                        "fieldName": "limit",
+                        "fieldSimpleType": "int",
+                        "description": "返回数量限制",
+                        "required": false,
+                        "example": 100
+                    }
+                ]
+            }
+        ],
+        "node-dom-query": [
+            {
+                "name": "request",
+                "type": "DataQueryDTO",
+                "description": "国内卫星数据查询参数",
+                "defaultValue": null,
+                "fields": [
+                    {
+                        "fieldName": "domQuery",
+                        "fieldSimpleType": "String",
+                        "description": "检索条件",
+                        "required": true,
+                        "example": "GF"
+                    },
+                    {
+                        "fieldName": "limit",
+                        "fieldSimpleType": "int",
+                        "description": "返回数量限制",
+                        "required": false,
+                        "example": 100
+                    }
+                ]
+            }
+        ]
+    },
+    "outputs": [
+        {
+            "name": "response",
+            "type": "CommonResultVO",
+            "description": "流程返回结果",
+            "fields": [
+                {
+                    "fieldName": "status",
+                    "fieldSimpleType": "int",
+                    "description": "状态码",
+                    "required": true,
+                    "example": 1
+                },
+                {
+                    "fieldName": "message",
+                    "fieldSimpleType": "String",
+                    "description": "状态信息",
+                    "required": false,
+                    "example": "success"
+                },
+                {
+                    "fieldName": "data",
+                    "fieldSimpleType": "Object",
+                    "description": "结果数据",
+                    "required": true,
+                    "example": "{}"
+                }
+            ]
+        }
+    ]
+}

@@ -7,18 +7,18 @@ import nnu.mnr.satellite.model.dto.resources.ScenesFetchDTO;
 import nnu.mnr.satellite.model.vo.common.GeoJsonVO;
 import nnu.mnr.satellite.model.vo.resources.SceneDesVO;
 import nnu.mnr.satellite.model.po.resources.Scene;
-import nnu.mnr.satellite.repository.resources.ISceneRepo;
+import nnu.mnr.satellite.mapper.resources.ISceneRepo;
 import nnu.mnr.satellite.utils.geom.GeometryUtil;
-import nnu.mnr.satellite.utils.data.MinioUtil;
+import nnu.mnr.satellite.utils.dt.MinioUtil;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.PrecisionModel;
 import org.modelmapper.ModelMapper;
-import org.opengis.referencing.FactoryException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -48,6 +48,12 @@ public class SceneDataService {
         return sceneRepo.getScenesDesById(sceneId);
     }
 
+    public List<Scene> getScenesByIds(List<String> sceneIds) {
+        QueryWrapper<Scene> queryWrapper = new QueryWrapper<>();
+        queryWrapper.in("scene_id", sceneIds);
+        return sceneRepo.selectList(queryWrapper);
+    }
+
     public List<Scene> getScenesByProductId(String productId) {
         QueryWrapper<Scene> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("product_id", productId);
@@ -57,8 +63,8 @@ public class SceneDataService {
     public GeoJsonVO getScenesByIdsTimeAndBBox(ScenesFetchDTO scenesFetchDTO) throws IOException {
         String sensorId = scenesFetchDTO.getSensorId();
         String productId = scenesFetchDTO.getProductId();
-        String start = scenesFetchDTO.getStartTime();
-        String end = scenesFetchDTO.getEndTime();
+        LocalDateTime startTime = scenesFetchDTO.getStartTime();
+        LocalDateTime endTime = scenesFetchDTO.getEndTime();
         JSONObject geometry = scenesFetchDTO.getGeometry();
         String type = geometry.getString("type");
         JSONArray coordinates = geometry.getJSONArray("coordinates");
@@ -68,7 +74,7 @@ public class SceneDataService {
             QueryWrapper<Scene> queryWrapper = new QueryWrapper<>();
             queryWrapper.eq("sensor_id", sensorId);
             queryWrapper.eq("product_id", productId);
-            queryWrapper.between("scene_time", start, end);
+            queryWrapper.between("scene_time", startTime, endTime);
 
             String wkt = bbox.toText(); // 转换为 WKT 格式
 

@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -20,7 +21,9 @@ public class NoCloudFetchDTO {
 
     private Integer regionId;
     private Integer resolution;
-    private Integer cloud;
+    private float cloud;
     private List<String> sceneIds;
+    private String dataSet;
+    private List<String> bandList;
 
 }

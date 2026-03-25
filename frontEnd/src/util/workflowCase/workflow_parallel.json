@@ -1,0 +1,98 @@
+{
+    "workflowId": "workflow-parallel-demo",
+    "workflowName": "分布式并行计算案例",
+    "workflowDescription": "展现工作流在大比例尺影像处理中的并行切片与计算能力，同时调用多个算子节点",
+    "dagJson": {
+        "nodes": [
+            {
+                "id": "node-data-query",
+                "name": "影像区域采集",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": {
+                        "region": "${workflow.input.request.region}",
+                        "zoom": 12
+                    }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-data/query",
+                    "httpMethod": "POST"
+                }
+            },
+            {
+                "id": "node-parallel-1",
+                "name": "并行算子A (切片1)",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": {
+                        "data": "${node-data-query.result.tile1}",
+                        "algorithm": "Classification"
+                    }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-worker-1/exec",
+                    "httpMethod": "POST"
+                }
+            },
+            {
+                "id": "node-parallel-2",
+                "name": "并行算子B (切片2)",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": {
+                        "data": "${node-data-query.result.tile2}",
+                        "algorithm": "Classification"
+                    }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-worker-2/exec",
+                    "httpMethod": "POST"
+                }
+            },
+            {
+                "id": "node-merge",
+                "name": "结果联合汇聚",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": {
+                        "parts": ["${node-parallel-1.result.data}", "${node-parallel-2.result.data}"]
+                    }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-master/merge",
+                    "httpMethod": "POST"
+                }
+            }
+        ],
+        "edges": [
+            { "id": "p-e1", "source": "node-data-query", "target": "node-parallel-1", "type": "SEQUENCE" },
+            { "id": "p-e2", "source": "node-data-query", "target": "node-parallel-2", "type": "SEQUENCE" },
+            { "id": "p-e3", "source": "node-parallel-1", "target": "node-merge", "type": "SEQUENCE" },
+            { "id": "p-e4", "source": "node-parallel-2", "target": "node-merge", "type": "SEQUENCE" }
+        ]
+    },
+    "inputs": {
+        "node-data-query": [
+            {
+                "name": "request",
+                "type": "Query",
+                "description": "采集参数",
+                "fields": [
+                    {"fieldName": "region", "fieldSimpleType": "String", "description": "区域", "required": true, "example": "四川省"},
+                    {"fieldName": "zoom", "fieldSimpleType": "Number", "description": "缩放级别", "required": true, "example": 12}
+                ]
+            }
+        ],
+        "node-parallel-1": [
+            {
+                "name": "request",
+                "type": "Task",
+                "description": "分类参数",
+                "fields": [
+                    {"fieldName": "algorithm", "fieldSimpleType": "String", "description": "算法", "required": true, "example": "RandomForest"}
+                ]
+            }
+        ]
+    },
+    "outputs": []
+}

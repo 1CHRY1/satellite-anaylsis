@@ -1,0 +1,58 @@
+[
+  {
+    "sensorId": "SE15303",
+    "sensorName": "Landset8"
+  },
+  {
+    "sensorId": "SE77476",
+    "sensorName": "GF-1_PMS"
+  },
+  {
+    "sensorId": "SE80866",
+    "sensorName": "GF-2_PMS"
+  },
+  {
+    "sensorId": "SE82503",
+    "sensorName": "Landsat8_OLI"
+  },
+  {
+    "sensorId": "SE94084",
+    "sensorName": "Sentinel-2B_MSI"
+  },
+  {
+    "sensorId": "SEdgu34",
+    "sensorName": "MODIS_MOD02"
+  },
+  {
+    "sensorId": "SEdryfk",
+    "sensorName": "LT-1_SAR"
+  },
+  {
+    "sensorId": "SEe10c1",
+    "sensorName": "Landsat9_OLI"
+  },
+  {
+    "sensorId": "SEj8oui",
+    "sensorName": "ZY1_AHSI"
+  },
+  {
+    "sensorId": "SEmy2s1",
+    "sensorName": "Sentinel-1A_SAR"
+  },
+  {
+    "sensorId": "SEndvi",
+    "sensorName": "NDVI_LANDSAT_OLI"
+  },
+  {
+    "sensorId": "SErq9h9",
+    "sensorName": "FVC"
+  },
+  {
+    "sensorId": "SEDEM",
+    "sensorName": "DEM"
+  },
+  {
+    "sensorId": "SEzim23",
+    "sensorName": "Landsat8_OL"
+  }
+]

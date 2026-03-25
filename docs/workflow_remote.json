@@ -1,0 +1,135 @@
+{
+    "workflowId": "workflow-rs-ndvi-demo",
+    "workflowName": "遥感业务流程示例",
+    "workflowDescription": "演示遥感业务流程，包括数据查询、NDVI计算与结果可视化输出",
+    "dagJson": {
+        "nodes": [
+            {
+                "id": "rsi-data.queryRasterData",
+                "name": "影像数据查询",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": {
+                        "region": "${workflow.input.request.region}",
+                        "startDate": "${workflow.input.request.startDate}",
+                        "endDate": "${workflow.input.request.endDate}",
+                        "sensorType": "${workflow.input.request.sensorType}"
+                    }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-data-service/api/v1/query",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "loadBalance": "ROUND_ROBIN"
+                }
+            },
+            {
+                "id": "rsi-compute.calculateNDVI",
+                "name": "植被指数计算",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": {
+                        "rasterData": "${rsi-data.queryRasterData.result.data}",
+                        "calculationMethod": "NDVI"
+                    }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-compute-service/api/v1/calculate",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "loadBalance": "ROUND_ROBIN"
+                }
+            },
+            {
+                "id": "rsi-visual.generateMap",
+                "name": "结果可视化",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "request": {
+                        "ndviData": "${rsi-compute.calculateNDVI.result.data}",
+                        "outputFormat": "GeoJSON"
+                    }
+                },
+                "serviceInvocation": {
+                    "url": "http://rsi-visual-service/api/v1/render",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    },
+                    "loadBalance": "ROUND_ROBIN"
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "edge-1",
+                "source": "rsi-data.queryRasterData",
+                "target": "rsi-compute.calculateNDVI",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-2",
+                "source": "rsi-compute.calculateNDVI",
+                "target": "rsi-visual.generateMap",
+                "type": "SEQUENCE"
+            }
+        ]
+    },
+    "inputs": {
+        "rsi-data.queryRasterData": [
+            {
+                "name": "request",
+                "type": "RasterQueryRequest",
+                "description": "影像数据查询请求",
+                "defaultValue": null,
+                "fields": [
+                    {"fieldName": "region", "fieldSimpleType": "String", "description": "查询区域", "required": true, "example": "四川省九龙县"},
+                    {"fieldName": "startDate", "fieldSimpleType": "String", "description": "开始时间", "required": true, "example": "2026-01-01"},
+                    {"fieldName": "endDate", "fieldSimpleType": "String", "description": "结束时间", "required": true, "example": "2026-01-10"},
+                    {"fieldName": "sensorType", "fieldSimpleType": "String", "description": "传感器类型", "required": true, "example": "Sentinel-2"}
+                ]
+            }
+        ],
+        "rsi-compute.calculateNDVI": [
+            {
+                "name": "request",
+                "type": "ComputeRequest",
+                "description": "计算NDVI请求",
+                "defaultValue": null,
+                "fields": [
+                    {"fieldName": "rasterData", "fieldSimpleType": "List", "description": "输入影像数据", "required": true, "example": "从查询节点返回的影像数据"},
+                    {"fieldName": "calculationMethod", "fieldSimpleType": "String", "description": "计算方法", "required": true, "example": "NDVI"}
+                ]
+            }
+        ],
+        "rsi-visual.generateMap": [
+            {
+                "name": "request",
+                "type": "VisualizationRequest",
+                "description": "结果可视化请求",
+                "defaultValue": null,
+                "fields": [
+                    {"fieldName": "ndviData", "fieldSimpleType": "List", "description": "输入NDVI计算结果", "required": true, "example": "从计算节点返回的NDVI数据"},
+                    {"fieldName": "outputFormat", "fieldSimpleType": "String", "description": "输出格式", "required": true, "example": "GeoJSON"}
+                ]
+            }
+        ]
+    },
+    "outputs": [
+        {
+            "name": "response",
+            "type": "VisualizationResponse",
+            "description": "返回可视化结果",
+            "fields": [
+                {"fieldName": "success", "fieldSimpleType": "boolean", "description": "执行是否成功", "required": true, "example": true},
+                {"fieldName": "message", "fieldSimpleType": "String", "description": "状态信息", "required": false, "example": "NDVI渲染完成"},
+                {"fieldName": "mapData", "fieldSimpleType": "GeoJSON", "description": "渲染后的GeoJSON数据", "required": true, "example": "GeoJSON对象"},
+                {"fieldName": "timestamp", "fieldSimpleType": "String", "description": "生成时间", "required": true, "example": "2026-02-28T14:00:00Z"}
+            ]
+        }
+    ]
+}

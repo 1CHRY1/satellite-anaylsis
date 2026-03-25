@@ -1,9 +1,10 @@
 package nnu.mnr.satellite.config.security;
 
+import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import lombok.extern.slf4j.Slf4j;
 import nnu.mnr.satellite.model.po.user.User;
-import nnu.mnr.satellite.repository.modeling.IUserRepo;
+import nnu.mnr.satellite.mapper.user.IUserRepo;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -22,6 +23,7 @@ import java.util.Collections;
 
 @Component
 @Slf4j
+@DS("mysql-ard-iam")
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final IUserRepo userRepo;

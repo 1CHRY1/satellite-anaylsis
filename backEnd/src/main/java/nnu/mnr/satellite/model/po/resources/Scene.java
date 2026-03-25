@@ -8,9 +8,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import nnu.mnr.satellite.utils.typeHandler.FastJson2TypeHandler;
-import nnu.mnr.satellite.utils.typeHandler.GeometryTypeHandler;
-import nnu.mnr.satellite.utils.typeHandler.SetTypeHandler;
+import nnu.mnr.satellite.utils.typeHandler.*;
+import nnu.mnr.satellite.utils.typeHandlerEx.PostgreJsonbTypeHandler;
 import org.locationtech.jts.geom.Geometry;
 
 import java.time.LocalDateTime;
@@ -43,7 +42,7 @@ public class Scene {
 
     private String coordinateSystem;
 
-    @TableField(value="bounding_box", typeHandler = GeometryTypeHandler.class)
+    @TableField(value="bounding_box", typeHandler = PostgisGeometryTypeHandler.class)
     private Geometry bbox;
     private String description;
 
@@ -52,10 +51,11 @@ public class Scene {
     @TableField(value = "bands", typeHandler = SetTypeHandler.class)
     private HashSet<String> bands;
 
-    private Integer cloud;
+    private float cloud;
     private String cloudPath;
     private String bucket;
 
-    @TableField(typeHandler = FastJson2TypeHandler.class)
+    @TableField(typeHandler = PostgreJsonbTypeHandler.class)
     private JSONObject tags;
+    private Double noData;
 }

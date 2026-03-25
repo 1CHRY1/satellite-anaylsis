@@ -9,23 +9,34 @@ import lombok.extern.slf4j.Slf4j;
 import nnu.mnr.satellite.config.web.JSchConnectionManager;
 import nnu.mnr.satellite.constants.DockerContants;
 import nnu.mnr.satellite.constants.UserConstants;
-import nnu.mnr.satellite.model.po.resources.Tile;
 import nnu.mnr.satellite.model.po.user.User;
 import nnu.mnr.satellite.model.pojo.modeling.MinioProperties;
 import nnu.mnr.satellite.model.dto.modeling.*;
 import nnu.mnr.satellite.model.po.modeling.Project;
 import nnu.mnr.satellite.model.pojo.common.DFileInfo;
 import nnu.mnr.satellite.model.pojo.modeling.DockerServerProperties;
+import nnu.mnr.satellite.model.vo.common.CommonResultVO;
 import nnu.mnr.satellite.model.vo.modeling.CodingProjectVO;
-import nnu.mnr.satellite.model.vo.user.UserVO;
-import nnu.mnr.satellite.repository.modeling.IProjectRepo;
-import nnu.mnr.satellite.repository.resources.ITileRepo;
+import nnu.mnr.satellite.model.vo.modeling.ServicePublishVO;
+import nnu.mnr.satellite.model.vo.modeling.ServiceStatusVO;
+import nnu.mnr.satellite.mapper.modeling.IProjectRepo;
+import nnu.mnr.satellite.mapper.resources.ITileRepo;
 import nnu.mnr.satellite.service.common.DockerService;
 import nnu.mnr.satellite.service.common.SftpDataService;
+//import nnu.mnr.satellite.service.common.UnifiedDockerService;
 import nnu.mnr.satellite.service.user.UserService;
+import nnu.mnr.satellite.service.websocket.ModelSocketService;
+// 临时注释掉Ray优化相关的imports
+/*
+import nnu.mnr.satellite.service.optimization.CodeOptimizationFacade;
+import nnu.mnr.satellite.service.optimization.OptimizationRequest;
+import nnu.mnr.satellite.service.optimization.CodeOptimizationOutcome;
+import nnu.mnr.satellite.service.optimization.ExecutionPlan;
+*/
 import nnu.mnr.satellite.utils.common.FileUtil;
 import nnu.mnr.satellite.utils.common.IdUtil;
-import nnu.mnr.satellite.utils.data.MinioUtil;
+import nnu.mnr.satellite.utils.common.ProjectLevelUtil;
+import nnu.mnr.satellite.utils.dt.MinioUtil;
 import nnu.mnr.satellite.utils.docker.DockerFileUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -35,8 +46,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -68,12 +77,15 @@ public class ModelCodingService {
     @Autowired
     DockerService dockerService;
 
+//    @Autowired
+//    UnifiedDockerService unifiedDockerService;
+
     @Autowired
     UserService userService;
 
     @Autowired
     ProjectDataService projectDataService;
-    
+
     @Autowired
     IProjectRepo projectRepo;
 
@@ -83,6 +95,15 @@ public class ModelCodingService {
     @Autowired
     MinioUtil minioUtil;
 
+    @Autowired
+    ModelSocketService modelSocketService;
+
+    // 临时注释掉Ray优化相关的字段
+    /*
+    @Autowired
+    CodeOptimizationFacade codeOptimizationFacade;
+    */
+
     // config info
     @Autowired
     private DynamicDataSourceProperties dynamicDataSourceProperties;
@@ -90,7 +111,7 @@ public class ModelCodingService {
     @Autowired
     private MinioProperties minioProperties;
 
-    private final String projectDataBucket = "project-data-bucket";
+    private final String projectDataBucket = "user";
 
     public String getRemoteConfig(Project project) {
         JSONObject projectConfig = JSONObject.of(
@@ -104,14 +125,17 @@ public class ModelCodingService {
                 "secret_key", minioProperties.getSecretKey(),
                 "secure", false);
         Map<String, DataSourceProperty> datasources = dynamicDataSourceProperties.getDatasource();
-        DataSourceProperty satelliteDs = datasources.get("mysql_satellite");
-        DataSourceProperty tileDs = datasources.get("mysql_tile");
+        DataSourceProperty satelliteDs = datasources.get("pg-ard-satellite");
+//        DataSourceProperty tileDs = datasources.get("mysql_tile");
         JSONObject databaseConfig = JSONObject.of(
                 "endpoint", satelliteDs.getUrl().split("://")[1].split("/")[0],
                 "user", satelliteDs.getUsername(),
                 "password", satelliteDs.getPassword(),
-                "satellite_database", satelliteDs.getUrl().split("://")[1].split("/", 2)[1],
-                "tile_database", tileDs.getUrl().split("://")[1].split("/", 2)[1]);
+//                "satellite_database", satelliteDs.getUrl().split("://")[1].split("/", 2)[1],
+                "satellite_database", "ard_satellite",
+                "dev_database", "ard_dev"
+//                "tile_database", tileDs.getUrl().split("://")[1].split("/", 2)[1]
+        );
         JSONObject remoteConfig = JSONObject.of("minio", minioConfig, "database", databaseConfig, "project_info", projectConfig);
         return  remoteConfig.toString();
     }
@@ -120,18 +144,22 @@ public class ModelCodingService {
     public CodingProjectVO createCodingProject(CreateProjectDTO createProjectDTO) throws JSchException, SftpException, IOException {
         String userId = createProjectDTO.getUserId();
         String responseInfo = "";
+        // 获取用户基本信息
         if ( !userService.ifUserExist(userId)) {
             responseInfo = String.format(UserConstants.USER_NOT_FOUND, userId);
             return CodingProjectVO.builder().status(-1).info(responseInfo).build();
         }
         User user = userService.getUserById(userId);
+
         String projectName = createProjectDTO.getProjectName();
+        // 获取镜像名称
         String env = createProjectDTO.getEnvironment();
         String imageEnv = DockerFileUtil.getImageByName(env);
         if (imageEnv.equals(DockerContants.NO_IMAGE)) {
             responseInfo = "No Such Image";
             return CodingProjectVO.builder().status(-1).info(responseInfo).build();
         }
+        // 设置项目ID和路径配置
         String projectId = IdUtil.generateProjectId();
         String serverDir = dockerServerProperties.getServerDir() + projectId + "/";
         String workDir = dockerServerProperties.getWorkDir();
@@ -140,11 +168,15 @@ public class ModelCodingService {
         String outputPath = workDir + "output";
         String dataPath = workDir + "data";
         String serverPyPath = serverDir + "main.py";
+        // 检查项目名称是否重复
         Project formerProject = projectDataService.getProjectByUserAndName(userId, projectName);
         if ( formerProject != null){
             responseInfo = "Project " + formerProject.getProjectName() + " has been Registered";
             return CodingProjectVO.builder().status(-1).info(responseInfo).build();
         }
+
+        String normalizedLevel = ProjectLevelUtil.normalize(createProjectDTO.getLevel());
+
         Project project = Project.builder()
                 .projectId(projectId).projectName(projectName)
                 .environment(env).createTime(LocalDateTime.now()).dataBucket(projectDataBucket)
@@ -152,8 +184,38 @@ public class ModelCodingService {
                 .createUser(userId).createUserEmail(user.getEmail()).createUserName(user.getUserName())
                 .pyPath(pyPath).serverPyPath(serverPyPath)
                 .watchPath(watchPath).outputPath(outputPath).dataPath(dataPath)
+                .isTool(createProjectDTO.isTool())
+                .level(normalizedLevel)
                 .build();
         dockerService.initEnv(serverDir);
+
+        // Overwrite remote main.py strictly from backend classpath templates
+        try {
+            String templateDir = "/modelDockerVolume/devCli/";
+            String resName;
+            if (createProjectDTO.isTool()) {
+                if (ProjectLevelUtil.LEVEL_SCENE.equals(normalizedLevel)) {
+                    resName = templateDir + "main_tool_scene.py";
+                } else {
+                    // Cube 级暂时共用默认模板
+                    resName = templateDir + "main_tool.py";
+                }
+            } else {
+                resName = templateDir + "main_nontool.py";
+            }
+            java.io.InputStream res = ModelCodingService.class.getResourceAsStream(resName);
+            if (res == null) {
+                // fallback to default template if specific one missing
+                res = ModelCodingService.class.getResourceAsStream("/modelDockerVolume/devCli/main.py");
+            }
+            if (res != null) {
+                try (java.io.InputStream autoClose = res) {
+                    sftpDataService.uploadFileFromStream(autoClose, serverPyPath);
+                }
+            }
+        } catch (Exception e) {
+            // best-effort override; ignore failure and keep default main.py
+        }
 
         // Load Config
         String configPath = serverDir + "config.json";
@@ -641,5 +703,4 @@ public class ModelCodingService {
         responseInfo = "Package " + name + version + " has been " + conditionStr;
         return CodingProjectVO.builder().status(1).info(responseInfo).projectId(projectId).build();
     }
-
 }

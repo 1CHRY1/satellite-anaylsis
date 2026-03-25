@@ -1,5 +1,71 @@
 @import 'tailwindcss';
 
+@font-face {
+    font-family: 'LongCang';
+    src: url('./assets/fonts/LongCang-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.page-heading-script {
+    font-family: 'LongCang', 'STXingkai', 'KaiTi', 'STKaiti', 'FangSong', cursive;
+    font-size: 56px;
+    fill: #ffffff;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+}
+
+.ndviSelect{
+    background-color: #040f17 !important;
+}
+.el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected:after{
+    background-color: #fff !important;
+	height: 16px !important;
+	width: 16px !important;
+}
+/* el-color-picker */
+.el-popper.is-light, .el-popper.is-light>.el-popper__arrow:before {
+    background: #192031 !important;
+    border: 1px solid #19212f !important;
+}
+.el-input__wrapper {
+    background-color: rgb(13, 21, 35) !important;
+	box-shadow: 0 0 0 1px rgb(81, 112, 127) inset !important;
+}
+.el-input__inner {
+    color: #e0f2fe !important;
+}
+.el-button {
+    background-color: rgb(13, 21, 35) !important;
+    border: 1px solid rgb(97, 143, 167) !important;
+    color: #e0f2fe !important;
+}
+
+/* region-picker */
+.dd-trigger-container .dd-default-trigger {
+    background-color: #0d1526 !important;
+    border: 1px solid #19212f !important;
+    color: #d6f1ff !important;
+	font-weight: 600 !important;
+}
+.dd-content {
+    background-color: #10192a !important;
+    border: 1px solid #0b2639 !important;
+    box-shadow: 0 9px 24px #0000002e, 0 3px 6px #00000014 !important;
+}
+.rg-select__list li {
+    color: white !important;
+}
+.rg-select__list li:hover {
+    background-color: #0b2639 !important;
+    color: #d6f1ff !important;
+}
+.rg-select__list li.selected {
+    background-color: #0b2639 !important;
+    color: #d6f1ff !important;
+}
+
 html {
     font-size: 16px;
 }
@@ -49,33 +115,18 @@ div {
 /* Ant Modal */
 .dataset-modal {
 	overflow-y: auto !important;
-}
-
-.dataset-modal .ant-modal-content {
     border-radius: 8px;
     overflow: hidden;
     transition: 0.3s linear ease-in-out;
     user-select: none;
     background-color: hsl(234, 100%, 6%);
     border: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-.dataset-modal .ant-modal-header {
     padding: 16px 24px;
     border-bottom: 1px solid rgba(56, 189, 248, 0.2);
     background: linear-gradient(to right, rgba(56, 189, 248, 0.1), transparent);
-}
-
-.dataset-modal .ant-modal-title{
     color: #e0f2fe;
     font-weight: 600;
 }
-
-.dataset-modal .ant-modal-body{
-    padding: 24px;
-    background-color: rgba(15, 23, 42, 0.6);
-}
-
 
 /* Ant DatePicker */
 .ant-picker-panel-container {
@@ -87,6 +138,10 @@ div {
 
 .ant-picker-panel {
     background-color: transparent !important;
+}
+
+.ant-picker-presets {
+	color: #e0f2fe;
 }
 
 .ant-picker-header {
@@ -119,6 +174,7 @@ div {
 .ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-in-range::before{
 	background-color: rgba(56, 189, 248, 0.1) !important;
 }
+
 
 table.ant-picker-content > thead > tr > th{
 	color: #38bdf8 !important;

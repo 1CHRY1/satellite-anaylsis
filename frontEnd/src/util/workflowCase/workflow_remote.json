@@ -1,0 +1,122 @@
+{
+    "workflowId": "workflow-rs-ndvi-demo",
+    "workflowName": "遥感业务流程示例",
+    "workflowDescription": "演示遥感业务流程，包括数据查询、NDVI计算与结果可视化输出",
+    "dagJson": {
+        "nodes": [
+            {
+                "id": "rsi-data.queryRasterData",
+                "name": "影像数据查询",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "startTime": "${workflow.input.request.startTime}",
+                    "endTime": "${workflow.input.request.endTime}",
+                    "regionId": "${workflow.input.request.regionId}",
+                    "resolution": "${workflow.input.request.resolution}"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.47.44:8999/api/v3/data/scene/time/region",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                }
+            },
+            {
+                "id": "rsi-compute.calculateNDVI",
+                "name": "植被指数计算",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "sceneIds": ["SC153032082", "SC155541969"],
+                    "point": [121.5, 31.5]
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.47.44:8999/api/v1/modeling/example/ndvi/point",
+                    "httpMethod": "POST",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                },
+                "metadata": {
+                    "isAsyncPolling": true,
+                    "statusUrl": "http://223.2.47.44:8999/api/v1/modeling/case/status/caseId/{caseId}",
+                    "resultUrl": "http://223.2.47.44:8999/api/v1/modeling/case/result/caseId/{caseId}"
+                }
+            },
+            {
+                "id": "rsi-visual.generateMap",
+                "name": "结果可视化",
+                "type": "REST_CALL",
+                "inputParams": {
+                    "bucket": "${rsi-compute.calculateNDVI.result.data.bucket}",
+                    "path": "${rsi-compute.calculateNDVI.result.data.path}",
+                    "point": "${rsi-compute.calculateNDVI.result.data.point}"
+                },
+                "serviceInvocation": {
+                    "url": "http://223.2.34.8:31800/openapi.json",
+                    "httpMethod": "GET",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                },
+                "metadata": {
+                    "isVisualization": true
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "edge-1",
+                "source": "rsi-data.queryRasterData",
+                "target": "rsi-compute.calculateNDVI",
+                "type": "SEQUENCE"
+            },
+            {
+                "id": "edge-2",
+                "source": "rsi-compute.calculateNDVI",
+                "target": "rsi-visual.generateMap",
+                "type": "SEQUENCE"
+            }
+        ]
+    },
+    "inputs": {
+        "rsi-data.queryRasterData": [
+            {
+                "name": "request",
+                "type": "ScenesFetchDTOV3",
+                "description": "影像数据查询请求 (V3)",
+                "defaultValue": null,
+                "fields": [
+                    {"fieldName": "startTime", "fieldSimpleType": "String", "description": "开始时间", "required": true, "example": "2020-01-01T00:00:00"},
+                    {"fieldName": "endTime", "fieldSimpleType": "String", "description": "结束时间", "required": true, "example": "2025-12-31T23:59:59"},
+                    {"fieldName": "regionId", "fieldSimpleType": "int", "description": "区域ID (adcode)", "required": true, "example": 370102},
+                    {"fieldName": "resolution", "fieldSimpleType": "int", "description": "分辨率 (m)", "required": true, "example": 10}
+                ]
+            }
+        ],
+        "rsi-compute.calculateNDVI": [
+            {
+                "name": "request",
+                "type": "NdviFetchDTO",
+                "description": "计算NDVI请求",
+                "defaultValue": null,
+                "fields": [
+                    {"fieldName": "sceneIds", "fieldSimpleType": "List", "description": "输入影像ID列表", "required": true, "example": "[\"SCndvi1\", \"SCndvi2\"]"},
+                    {"fieldName": "point", "fieldSimpleType": "List", "description": "计算点 [lon, lat]", "required": true, "example": "[117.038, 36.664]"}
+                ]
+            }
+        ]
+    },
+    "outputs": [
+        {
+            "name": "response",
+            "type": "CommonResultVO",
+            "description": "返回计算结果",
+            "fields": [
+                {"fieldName": "status", "fieldSimpleType": "int", "description": "状态码", "required": true, "example": 1},
+                {"fieldName": "message", "fieldSimpleType": "String", "description": "状态信息", "required": false, "example": "success"},
+                {"fieldName": "data", "fieldSimpleType": "Object", "description": "计算结果数据", "required": true, "example": "{}"}
+            ]
+        }
+    ]
+}

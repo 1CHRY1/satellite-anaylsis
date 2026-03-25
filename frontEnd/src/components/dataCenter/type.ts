@@ -21,3 +21,15 @@ export interface Project {
     joinedUsers: string[]
     description: string
 }
+
+export interface interactiveExplore {
+    searchtab:string,
+    regionCode: number
+    dataRange: string[]
+    cloud: number
+    space: number
+    coverage: string
+    images: any
+    grids: any
+    boundary: any
+}

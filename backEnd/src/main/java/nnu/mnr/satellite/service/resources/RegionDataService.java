@@ -1,21 +1,29 @@
 package nnu.mnr.satellite.service.resources;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.dynamic.datasource.annotation.DS;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import nnu.mnr.satellite.model.vo.resources.GridBoundaryVO;
 import nnu.mnr.satellite.model.po.resources.Region;
+import nnu.mnr.satellite.model.vo.resources.GridsAndGridsBoundary;
 import nnu.mnr.satellite.model.vo.resources.RegionInfoVO;
-import nnu.mnr.satellite.model.vo.resources.RegionWindowVO;
-import nnu.mnr.satellite.repository.resources.IRegionRepo;
+import nnu.mnr.satellite.model.vo.resources.ViewWindowVO;
+import nnu.mnr.satellite.mapper.resources.IRegionRepo;
 import nnu.mnr.satellite.utils.geom.GeometryUtil;
 import nnu.mnr.satellite.utils.geom.TileCalculateUtil;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.simplify.DouglasPeuckerSimplifier;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.aggregation.ArrayOperators;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Created with IntelliJ IDEA.
@@ -25,6 +33,7 @@ import java.util.List;
  * @Description:
  */
 
+@DS("pg-ard-satellite")
 @Service("RegionDataService")
 public class RegionDataService {
 
@@ -54,6 +63,21 @@ public class RegionDataService {
         return regionModelMapper.map(regions, new TypeToken<List<RegionInfoVO>>() {}.getType());
     }
 
+    public List<Integer> getAllRegionIdsByParent(Integer parent, List<Integer> allRegionIds) {
+        allRegionIds.add(parent);
+        if (parent % 100 != 0) {
+            return allRegionIds;
+        } else {
+            LambdaQueryWrapper<Region> queryWrapper = new LambdaQueryWrapper<>();
+            queryWrapper.eq(Region::getParent, parent);
+            List<Integer> subRegionIds = regionRepo.selectList(queryWrapper).stream().map(Region::getAdcode).toList();
+            for (Integer id : subRegionIds) {
+                getAllRegionIdsByParent(id, allRegionIds);
+            }
+            return allRegionIds;
+        }
+    }
+
     public JSONObject getRegionBoundaryById(Integer regionId) throws IOException {
         Region region = getRegionById(regionId);
         return GeometryUtil.geometry2Geojson(region.getBoundary());
@@ -65,15 +89,41 @@ public class RegionDataService {
         return regionRepo.selectOne(queryWrapper);
     }
 
-    public RegionWindowVO getRegionWindowById(Integer regionId) {
+    public ViewWindowVO getRegionWindowById(Integer regionId) {
         Region region = getRegionById(regionId);
-        return RegionWindowVO.builder()
+        return ViewWindowVO.builder()
                 .center(region.getCenter()).bounds(GeometryUtil.getGeometryBounds(region.getBoundary())).build();
     }
 
-    public List<GridBoundaryVO> getGridsByRegionAndResolution(Integer regionId, Integer resolution) throws IOException {
+    public GridsAndGridsBoundary getGridsByRegionAndResolution(Integer regionId, Integer resolution) throws IOException {
         Region region = getRegionById(regionId);
-        return TileCalculateUtil.getStrictlyCoveredRowColByRegionAndResolution(region.getBoundary(), resolution);
+        List<GridBoundaryVO> grids = TileCalculateUtil.getStrictlyCoveredRowColByRegionAndResolution(region.getBoundary(), resolution);
+        List<Integer[]> tileIds = new ArrayList<>();
+        for (GridBoundaryVO grid : grids) {
+            tileIds.add(new Integer[]{grid.getColumnId(), grid.getRowId()});
+        }
+        Geometry gridsBoundary = GeometryUtil.getGridsBoundaryByTilesAndResolution(tileIds, resolution);
+        JSONObject geoJson = GeometryUtil.geometry2Geojson(gridsBoundary);
+
+        return GridsAndGridsBoundary.builder()
+                .grids(grids)
+                .geoJson(geoJson)
+                .build();
+    }
+
+    public String getAddressById(Integer regionId) {
+        Region region = getRegionById(regionId);
+        List<Integer> acroutes = region.getAcroutes();
+        StringBuilder fullName = new StringBuilder();
+        for (int i = 0; i < acroutes.size(); i++) {
+            // 跳过 i=0; 中国(adcode: 100000)
+            if (i == 0)
+                continue;
+            Region subRegion = getRegionById(acroutes.get(i));
+            fullName.append(subRegion.getRegionName());
+        }
+        fullName.append(region.getRegionName());
+        return fullName.toString();
     }
 
 }

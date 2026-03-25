@@ -1,17 +1,19 @@
 package nnu.mnr.satellite.service.modeling;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import nnu.mnr.satellite.model.dto.common.FileData;
 import nnu.mnr.satellite.model.dto.modeling.ProjectBasicDTO;
 import nnu.mnr.satellite.model.dto.modeling.ProjectResultDTO;
 import nnu.mnr.satellite.model.po.modeling.ProjectResult;
+import nnu.mnr.satellite.model.pojo.modeling.MinioProperties;
 import nnu.mnr.satellite.model.pojo.modeling.TilerProperties;
 import nnu.mnr.satellite.model.vo.modeling.JsonResultVO;
 import nnu.mnr.satellite.model.vo.modeling.ProjectResultVO;
 import nnu.mnr.satellite.model.vo.modeling.TilerResultVO;
-import nnu.mnr.satellite.repository.modeling.IProjectResultRepo;
-import nnu.mnr.satellite.utils.data.MinioUtil;
+import nnu.mnr.satellite.mapper.modeling.IProjectResultRepo;
+import nnu.mnr.satellite.utils.dt.MinioUtil;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +31,7 @@ import java.util.Objects;
  */
 
 @Service
+@DS("mysql-ard-iam")
 public class ProjectResultDataService {
 
     @Autowired
@@ -41,6 +44,8 @@ public class ProjectResultDataService {
     TilerProperties tilerProperties;
 
     private final IProjectResultRepo projectResultRepo;
+    @Autowired
+    private MinioProperties minioProperties;
 
     public ProjectResultDataService(IProjectResultRepo iProjectResultRepo) {
         this.projectResultRepo = iProjectResultRepo;
@@ -66,6 +71,7 @@ public class ProjectResultDataService {
         return TilerResultVO.tilerBuilder()
                 .tilerUrl(tilerProperties.getEndPoint())
                 .object(projectResult.getBucket() + projectResult.getPath())
+                .minioEndpoint(minioProperties.getUrl())
                 .build();
     }
 

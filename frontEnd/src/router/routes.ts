@@ -7,8 +7,8 @@ export const routes = [
         path: '/',
         redirect: '/home',
     },
-    {
-        path: '/home',
+    {   
+        path:'/home',
         // component: () => import('@/views/HomeView.vue'),
         // @ts-ignore
         component: () => import('@/views/home.vue'),
@@ -21,8 +21,36 @@ export const routes = [
         },
     },
     {
-        path: '/data',
-        component: () => import('@/views/DataView.vue'),
+        path: '/tool',
+        component: () => import('@/views/tool.vue'),
+        meta: {
+            requiresAuth: true,
+        },
+    },
+    {
+        path: '/explore',
+        component: () => import('@/components/dataCenter/interactiveExplore/interactiveExplore.vue'),
+        meta: {
+            requiresAuth: true,
+        },
+    },
+    {
+        path: '/nocloud',
+        component: () => import('@/components/dataCenter/noCloud/pictureOfNoCloud.vue'),
+        meta: {
+            requiresAuth: true,
+        },
+    },
+    {
+        path: '/analysis',
+        component: () => import('@/components/dataCenter/dynamicAnalysis/dynamicAnalysis.vue'),
+        meta: {
+            requiresAuth: true,
+        },
+    },
+    {
+        path: '/orchestration',
+        component: () => import('@/components/dataCenter/orchestration/orchestration.vue'),
         meta: {
             requiresAuth: true,
         },
@@ -42,6 +70,13 @@ export const routes = [
         },
     },
     {
+        path: '/tools',
+        component: () => import('@/views/tools.vue'),
+        meta: {
+            requiresAuth: true,
+        },
+    },
+    {
         path: '/analysis',
         component: () => import('@/views/Analysis.vue'),
         meta: {
@@ -55,17 +90,52 @@ export const routes = [
     {
         path: '/login',
         // @ts-ignore
-        component: () => import('@/components/login/login.vue'),
+        component: () => import('@/components/login/login_window.vue'),
         meta: {
             requiresGuest: true,
         },
     },
     {
-        path: '/register',
-        // @ts-ignore
-        component: () => import('@/components/login/register.vue'),
+        isBar: false,
+        path: "/user",
+        name: "个人空间",
+        component: () => import("../components/user/usercenter.vue"),
         meta: {
-            requiresGuest: true,
+          requireAuth: true,
         },
-    },
+        children: [
+          {
+            isBar: false,
+            path: "",
+            name: "概览",
+            component: () =>
+              import("../components/user/userFunctionCollection/overview.vue"),
+            meta: {
+              showUserActions: true,
+            },
+          },
+          {
+            isBar: false,
+            path: "projects",
+            name: "我的项目",
+            component: () =>
+              import("../components/user/userFunctionCollection/userProject.vue"),
+          },
+          {
+            isBar: false,
+            path: "data",
+            name: "我的数据",
+            component: () =>
+              import("../components/user/userFunctionCollection/userData.vue"),
+          },
+        ],
+      },
+    // {
+    //     path: '/register',
+    //     // @ts-ignore
+    //     component: () => import('@/components/login/register.vue'),
+    //     meta: {
+    //         requiresGuest: true,
+    //     },
+    // },
 ]

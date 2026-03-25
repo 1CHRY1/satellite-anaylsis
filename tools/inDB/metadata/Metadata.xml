@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageMetaData>
+  <GeneralInfo>
+    
+    <StartTime>2025-04-13 02:41:55</StartTime>
+    
+    <CenterLatitude unit="deg">35.66222</CenterLatitude>
+    <CenterLongitude unit="deg">116.81881</CenterLongitude>
+    <CenterAltitude unit="m"/>
+    <TopLeftLatitude unit="deg">37.09563</TopLeftLatitude>
+	<TopLeftLongitude unit="deg">117.20030</TopLeftLongitude>
+	<TopLeftAltitude unit="m"/>
+	<TopRightLatitude unit="deg">37.06333</TopRightLatitude>
+	<TopRightLongitude unit="deg">119.77466</TopRightLongitude>
+	<TopRightAltitude unit="m"/>
+	<BottomRightLatitude unit="deg">34.96683</BottomRightLatitude>
+	<BottomRightLongitude unit="deg">119.70208</BottomRightLongitude>
+	<BottomRightAltitude unit="m"/>
+	<BottomLeftLatitude unit="deg">34.99675</BottomLeftLatitude>
+	<BottomLeftLongitude unit="deg">117.19506</BottomLeftLongitude>
+	<BottomLeftAltitude unit="m"/>
+
+  </GeneralInfo>
+  <BandInfo>
+    
+  </BandInfo>
+  <ImageQuality>
+    <CloudCoverPercent>0.06</CloudCoverPercent>
+    
+  </ImageQuality>
+  <GeometricQualityChecks>
+    
+  </GeometricQualityChecks>
+  <ProcessingInfo>
+    
+  </ProcessingInfo>
+  <ProductInfo>
+    <ProductMateData>
+      
+    </ProductMateData>
+  </ProductInfo>
+</ImageMetaData>

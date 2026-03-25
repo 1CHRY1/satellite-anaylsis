@@ -1,13 +1,11 @@
 package nnu.mnr.satellite.service.resources;
 
-import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import nnu.mnr.satellite.model.dto.modeling.ModelServerImageDTO;
 import nnu.mnr.satellite.model.vo.resources.ImageInfoVO;
 import nnu.mnr.satellite.model.po.resources.Image;
-import nnu.mnr.satellite.repository.resources.IImageRepo;
-import nnu.mnr.satellite.utils.data.MinioUtil;
-import org.json.simple.JSONObject;
+import nnu.mnr.satellite.mapper.resources.IImageRepo;
+import nnu.mnr.satellite.utils.dt.MinioUtil;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,13 +46,14 @@ public class ImageDataService {
 
     public List<ModelServerImageDTO> getModelServerImageDTOBySceneId(String sceneId) {
         QueryWrapper<Image> queryWrapper = new QueryWrapper<>();
-        queryWrapper.select("tif_path", "band").eq("scene_id", sceneId);
+        queryWrapper.select("tif_path", "band", "bucket").eq("scene_id", sceneId);
         List<Image> images = imageRepo.selectList(queryWrapper);
 //        return imageModelMapper.map(images, new TypeToken<List<ModelServerImageDTO>>() {}.getType());
         return images.stream()
                 .map(image -> ModelServerImageDTO.builder()
                         .tifPath(image.getTifPath())
                         .band(image.getBand())
+                        .bucket(image.getBucket())
                         .build())
                 .collect(Collectors.toList());
 

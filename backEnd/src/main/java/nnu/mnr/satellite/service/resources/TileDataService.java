@@ -13,10 +13,10 @@ import nnu.mnr.satellite.model.vo.common.CommonResultVO;
 import nnu.mnr.satellite.model.vo.common.GeoJsonVO;
 import nnu.mnr.satellite.model.vo.resources.TileDesVO;
 import nnu.mnr.satellite.model.vo.resources.TilesFetchResultVO;
-import nnu.mnr.satellite.repository.resources.ITileRepo;
+import nnu.mnr.satellite.mapper.resources.ITileRepo;
 import nnu.mnr.satellite.utils.common.ProcessUtil;
-import nnu.mnr.satellite.utils.data.MinioUtil;
-import nnu.mnr.satellite.utils.data.RedisUtil;
+import nnu.mnr.satellite.utils.dt.MinioUtil;
+import nnu.mnr.satellite.utils.dt.RedisUtil;
 import nnu.mnr.satellite.utils.geom.GeometryUtil;
 import nnu.mnr.satellite.utils.geom.TileCalculateUtil;
 import org.modelmapper.ModelMapper;
@@ -26,7 +26,6 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -151,8 +150,8 @@ public class TileDataService {
         try {
             JSONObject modelCaseResponse = JSONObject.parseObject(ProcessUtil.runModelCase(mergeUrl, mergeParam));
             String caseId = modelCaseResponse.getJSONObject("data").getString("taskId");
-            quartzSchedulerManager.startModelRunningStatusJob(caseId);
-            JSONObject modelCase = JSONObject.of("status", "running", "start", LocalDateTime.now());
+            quartzSchedulerManager.startModelRunningStatusJob(caseId, modelServerProperties);
+            JSONObject modelCase = JSONObject.of("status", "RUNNING", "start", LocalDateTime.now());
             redisUtil.addJsonDataWithExpiration(caseId, modelCase, 60 * 10);
             return CommonResultVO.builder().status(1).message("success").data(caseId).build();
         } catch (Exception e) {

@@ -3,12 +3,16 @@
         <projectsBg
             class="absolute inset-0 z-0 h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_bottom,_#1b2735_0%,_#090a0f_100%)]">
         </projectsBg>
-        <div class="relative z-99 flex flex-col items-center justify-center">
+        <div class="relative z-10 flex flex-col items-center justify-center">
             <div class="my-10 flex w-[50vw] flex-col items-center justify-center">
-                <img src="@/assets/image/toolsEstablish.png" class="h-12 w-fit" alt="" />
+                <svg class="h-12 w-fit" viewBox="0 0 420 96" xmlns="http://www.w3.org/2000/svg">
+                    <text class="page-heading-script" x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" style="font-size: 86px;">
+                        在线编程
+                    </text>
+                </svg>
                 <div class="searchContainer mt-6 w-[100%]">
                     <div class="model_research">
-                        <input type="text" autocomplete="false" placeholder="根据工具名称、创建人或工具信息进行搜索，搜索词为空则显示所有工具"
+                         <input type="text" autocomplete="false" :placeholder="t('projectpage.searchbar')"
                             class="model_research_input" v-model="searchInput" style="font-size: 14px"
                             @keyup.enter="researchProjects" />
 
@@ -21,7 +25,7 @@
                                 height: 2rem;
                             " @click="researchProjects">
                             <Search class="h-4" />
-                            搜索
+                            {{t("projectpage.search")}}
                         </el-button>
                     </div>
                     <el-button type="primary" color="#049f40" style="
@@ -30,7 +34,7 @@
                             font-size: 14px;
                             height: 2rem;
                         " @click="createProjectView = !createProjectView">
-                        {{ createProjectView ? '取消创建' : '创建工具' }}
+                        {{ createProjectView ? t('projectpage.canceltool') : t('projectpage.createtool')}}
                     </el-button>
                     <el-button type="primary" color="#049f40" :disabled="searchProjectsVisible" style="
                             margin-left: 10px;
@@ -38,7 +42,7 @@
                             font-size: 14px;
                             height: 2rem;
                         " @click="viewMyProjects">
-                        {{ myProjectsVisible ? '所有工具' : '我的工具' }}
+                        {{ myProjectsVisible ? t('projectpage.alltool') : t('projectpage.mytool') }}
                     </el-button>
                 </div>
             </div>
@@ -48,24 +52,26 @@
                 <!-- 计算合适的宽度 -->
                 <div v-if="!createProjectView" class="grid gap-12 overflow-y-auto p-3"
                     :style="{ gridTemplateColumns: `repeat(${columns}, ${cardWidth}px)` }">
-                    <projectCard v-for="item in searchProjectsVisible
+                    <projectCard v-for="item in (searchProjectsVisible
                         ? searchedProjects
-                        : myProjectsVisible
+                        : (myProjectsVisible
                             ? myProjectList
-                            : projectList" :key="item.projectId" :project="item" @click="enterProject(item)"
-                        @deleteProject=afterDeleteProject>
+                            : projectList.filter((i:any)=> !isToolItem(i))))"
+                        :key="item.projectId" :project="item" :is-service="isService(item)"
+                        @click="enterProject(item)" @deleteProject=afterDeleteProject>
                     </projectCard>
                 </div>
 
                 <!-- 创建工具的卡片 -->
                 <div v-if="createProjectView" class="absolute top-[calc(50vh-240px-206px)] flex opacity-80">
                     <div class="w-96 rounded-xl bg-gray-700 p-6 text-white shadow-xl">
-                        <h2 class="mb-4 text-center text-xl font-semibold">创建工具</h2>
+                        <h2 class="mb-4 text-center text-xl font-semibold">{{ t("projectpage.createtool") }}</h2>
+
 
                         <!-- 工具名称 -->
                         <label class="mb-1 flex text-sm">
                             <div style="color: red; margin-right: 4px">*</div>
-                            工具名称
+                            {{t("projectpage.toolname")}}
                         </label>
                         <input v-model="newProject.projectName" type="text"
                             class="w-full rounded bg-gray-800 p-2 text-white focus:ring-2 focus:ring-green-400 focus:outline-none" />
@@ -73,7 +79,7 @@
                         <!-- 运行环境 -->
                         <label class="mt-3 mb-1 flex text-sm">
                             <div style="color: red; margin-right: 4px">*</div>
-                            运行环境
+                            {{t("projectpage.envir")}}
                         </label>
                         <select v-model="newProject.environment"
                             class="w-full rounded bg-gray-800 p-2 text-white focus:ring-2 focus:ring-green-400 focus:outline-none">
@@ -122,13 +128,13 @@
                             <button @click="create" class="mx-2 rounded-xl bg-green-600 px-6 py-2 hover:bg-green-500"
                                 :class="{ 'cursor-pointer': !createLoading }" :disabled="createLoading">
                                 <div v-if="createLoading" class="is-loading flex items-center">
-                                    <Loading class="h-4 w-4 mr-1" />创建
+                                    <Loading class="h-4 w-4 mr-1" />{{t("projectpage.button.create")}}
                                 </div>
-                                <div v-else>创建</div>
+                                <div v-else>{{t("projectpage.button.create")}}</div>
                             </button>
                             <button @click="createProjectView = false"
                                 class="mx-2 !ml-4 rounded-xl bg-gray-500 px-6 py-2 hover:bg-gray-400 cursor-pointer">
-                                取消
+                                {{t("projectpage.button.cancel")}}
                             </button>
                         </div>
                     </div>
@@ -139,16 +145,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, type Ref } from 'vue'
+import { ref, onMounted, onUnmounted, onActivated, type Ref } from 'vue'
 import projectsBg from '@/components/projects/projectsBg.vue'
 import { Search } from 'lucide-vue-next'
 import { getProjects, createProject } from '@/api/http/analysis'
+import { getAllTools, getToolStatus } from '@/api/http/tool'
 import projectCard from '@/components/projects/projectCard.vue'
 import { Loading } from "@element-plus/icons-vue"
 import type { project, newProject } from '@/type/analysis'
-import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
+import { useUserStore } from '@/store'
+import { useI18n } from 'vue-i18n'
+import { updateRecord } from '@/api/http/user'
+import { message } from 'ant-design-vue'
 
+const { t } = useI18n()
+const userStore = useUserStore()
 const router = useRouter()
 const userId = localStorage.getItem('userId')
 const searchInput = ref('')
@@ -162,13 +174,22 @@ const searchedProjects: Ref<project[]> = ref([])
 const searchProjectsVisible = ref(false)
 
 // 支持搜索工具名称、创建人和工具描述
+const isToolItem = (item: project) => {
+    const v: any = (item as any)?.isTool
+    if (typeof v === 'number') return v === 1
+    if (typeof v === 'boolean') return v === true
+    if (typeof v === 'string') return v === '1' || v.toLowerCase() === 'true'
+    return false
+}
+
 const researchProjects = () => {
     if (searchInput.value.length > 0) {
         searchedProjects.value = projectList.value.filter(
             (item: project) =>
-                item.projectName.includes(searchInput.value) ||
+                (item.projectName.includes(searchInput.value) ||
                 item.createUserName.includes(searchInput.value) ||
-                item.description.includes(searchInput.value),
+                item.description.includes(searchInput.value)) &&
+                !isToolItem(item),
         )
         searchProjectsVisible.value = true
         console.log(searchedProjects.value, 1115)
@@ -180,13 +201,15 @@ const researchProjects = () => {
 // 查看我的工具
 const viewMyProjects = () => {
     myProjectsVisible.value = !myProjectsVisible.value
-    myProjectList.value = projectList.value.filter((item: project) => item.createUser === userId)
+    myProjectList.value = projectList.value.filter((item: project) => item.createUser === userId && !isToolItem(item))
 }
 
 /**
  * 工具列表模块
  */
 const projectList: Ref<project[]> = ref([])
+const serviceMap = ref<Record<string, boolean>>({})
+const toolIdMap = ref<Record<string, string>>({})
 const createProjectView = ref(false)
 const createLoading = ref(false)
 const newProject = ref({
@@ -209,21 +232,21 @@ const enterProject = (item: project) => {
     if (item.createUser === userId) {
         router.push(`/project/${item.projectId}`)
     } else {
-        ElMessage.error('您没有访问该工具的权限，请联系工具创建者')
+        message.error(t("projectpage.message.error.entererr"))
     }
 }
 
 const create = async () => {
     if (!newProject.value.projectName) {
-        ElMessage.error('工具名称不能为空')
+        message.error(t("projectpage.message.error.create_name_empty"))
         return
     } else if (!newProject.value.description) {
-        ElMessage.error('描述不能为空')
+        message.error(t("projectpage.message.error.create_description_empty"))
         return
     } else if (
         projectList.value.some((item: project) => item.projectName === newProject.value.projectName)
     ) {
-        ElMessage.error('该工具已存在，请更换工具名称')
+        message.error(t("projectpage.message.error.create_name_exist"))
         return
     }
     createLoading.value = true
@@ -233,7 +256,13 @@ const create = async () => {
     }
     let createRes = await createProject(createBody)
     router.push(`/project/${createRes.projectId}`)
-    ElMessage.success('创建成功')
+    message.success(t("projectpage.message.success"))
+    try{
+    action.value = '创建'
+    uploadRecord(action)}
+    catch(error){
+        console.error('upload 报错:', error);
+    }
     createLoading.value = false
     createProjectView.value = false
 }
@@ -245,10 +274,49 @@ const afterDeleteProject = async () => {
 const getProjectsInOrder = async () => {
     projectList.value = await getProjects()
     projectList.value.sort((a, b) => b.createTime.localeCompare(a.createTime))
+    await ensureServiceFlags()
+}
+
+const clearProjectsRefreshFlag = () => {
+    try {
+        localStorage.removeItem('projectsNeedRefresh')
+    } catch (error) {
+        console.warn('清理项目刷新标记失败', error)
+    }
+}
+
+const refreshProjectsIfNeeded = async () => {
+    try {
+        if (localStorage.getItem('projectsNeedRefresh')) {
+            await getProjectsInOrder()
+            clearProjectsRefreshFlag()
+        }
+    } catch (error) {
+        console.error('刷新项目列表失败', error)
+    }
+}
+
+const action = ref()
+
+//上传记录
+const uploadRecord = async(typeParam = action) =>{
+    let param = {
+        userId : userStore.user.id,
+        actionDetail:{
+            projectName:newProject.value.projectName,
+            projectType:"Project",
+            description: newProject.value.description
+        },
+        actionType:typeParam.value,
+    }
+
+    let res = await updateRecord(param)
+    console.log(res, "记录")
 }
 
 onMounted(async () => {
     await getProjectsInOrder()
+    clearProjectsRefreshFlag()
 
     console.log("所有工具：", projectList.value)
     updateColumns();
@@ -257,9 +325,62 @@ onMounted(async () => {
 
 })
 
+onActivated(async () => {
+    await refreshProjectsIfNeeded()
+})
+
 onUnmounted(() => {
     window.removeEventListener('resize', updateColumns)
 })
+
+// 计算是否为服务卡：后台标志优先，其次兜底检测
+const isService = (item: project) => {
+    return isToolItem(item) || serviceMap.value[item.projectId] === true
+}
+
+const ensureServiceFlags = async () => {
+    try {
+        const userIdLocal = userId || localStorage.getItem('userId')
+        if (!userIdLocal) return
+        // 构建 projectId -> toolId 映射
+        toolIdMap.value = {}
+        try {
+            const toolsRes = await getAllTools({ current: 1, size: 200, userId: userIdLocal })
+            const records = toolsRes?.data?.records || []
+            for (const rec of records) {
+                if (rec?.projectId && rec?.toolId) toolIdMap.value[rec.projectId] = rec.toolId
+            }
+        } catch {}
+        const promises: Promise<void>[] = []
+        for (const item of projectList.value) {
+            // 已标服务的卡片不重复探测
+            if (isToolItem(item)) continue
+            if (serviceMap.value[item.projectId] === true) continue
+            if (!toolIdMap.value[item.projectId]) continue
+            promises.push(checkAndSetService(item.projectId, userIdLocal))
+        }
+        // 控制并发（简单分批）
+        const batchSize = 6
+        for (let i = 0; i < promises.length; i += batchSize) {
+            await Promise.all(promises.slice(i, i + batchSize))
+        }
+    } catch (e) {
+        console.warn('ensureServiceFlags error', e)
+    }
+}
+
+const checkAndSetService = async (pid: string, uid: string | null) => {
+    try {
+        const toolId = uid ? toolIdMap.value[pid] : undefined
+        if (!toolId) return
+        const res = await getToolStatus({ userId: uid as string, toolId })
+        if (res?.status === 1 && res.data?.status === 'running') {
+            serviceMap.value[pid] = true
+        }
+    } catch (e) {
+        // 静默失败即可
+    }
+}
 </script>
 
 <style scoped lang="scss">

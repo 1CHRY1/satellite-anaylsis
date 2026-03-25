@@ -1,26 +1,136 @@
 server:
+  tomcat:
+    connection-timeout: 30000
+    keep-alive-timeout: 60000
   port: 8999
 
 netty:
   websocket:
     port: 9888
 
+mysql:
+  host: 172.31.13.43
+  port: 3306
+  username: root
+  password: ogms250410
+pg:
+  host: 172.31.13.21
+  port: 5432
+  username: postgres
+  password: ogms250410
+
+# 修改数据库级相应配置注意兼顾在线编程写死部分
 spring:
   datasource:
     dynamic:
-      primary: mysql_satellite
+      primary: pg-ard-satellite
       strict: false
       datasource:
-        mysql_satellite:
-          url: jdbc:mysql://172.31.13.21:3306/satellite
-          username: root
-          password: ogms250410
+        pg-ard-satellite:
+          url: jdbc:postgresql://${pg.host}:${pg.port}/ard_satellite?currentSchema=ard_satellite,public
+          username: ${pg.username}
+          password: ${pg.password}
+          driver-class-name: org.postgresql.Driver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            initial-size: 5
+            max-active: 20
+            min-idle: 5
+            max-wait: 60000
+            validation-query: SELECT 1
+            socket-timeout: 1200000  # 20分钟
+            filters: stat
+            wall:
+              table-check: true
+              drop-table-allow: false
+              alter-table-allow: false
+            stat:
+              slow-sql-millis: 5000
+              log-slow-sql: true
+              merge-sql: false
+        pg-satellite:
+          url: jdbc:postgresql://${pg.host}:${pg.port}/satellite
+          username: ${pg.username}
+          password: ${pg.password}
+          driver-class-name: org.postgresql.Driver
+          #          type: com.zaxxer.hikari.HikariDataSource
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            initial-size: 5
+            max-active: 20
+            min-idle: 5
+            max-wait: 60000
+            validation-query: SELECT 1
+            socket-timeout: 1200000  # 20分钟
+            filters: stat
+            wall:
+              table-check: true
+              drop-table-allow: false
+              alter-table-allow: false
+            stat:
+              slow-sql-millis: 300000
+              log-slow-sql: true
+              merge-sql: true
+        mysql-ard-iam:
+          url: jdbc:mysql://${mysql.host}:${mysql.port}/ard_iam
+          username: ${mysql.username}
+          password: ${mysql.password}
           driver-class-name: com.mysql.cj.jdbc.Driver
-        mysql_tile:
-          url: jdbc:mysql://172.31.13.21:3306/tile
-          username: root
-          password: ogms250410
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            initial-size: 5
+            max-active: 20
+            min-idle: 5
+            max-wait: 60000
+            validation-query: SELECT 1
+            socket-timeout: 1200000  # 20分钟
+            init-connection-sqls: SET SESSION group_concat_max_len = 18446744073709551615
+            filters: stat,wall
+            wall:
+              table-check: true
+              drop-table-allow: false
+              alter-table-allow: false
+            stat:
+              slow-sql-millis: 2000
+              log-slow-sql: true
+              merge-sql: true
+        mysql-ard-dev:
+          url: jdbc:mysql://${mysql.host}:${mysql.port}/ard_dev
+          username: ${mysql.username}
+          password: ${mysql.password}
           driver-class-name: com.mysql.cj.jdbc.Driver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            initial-size: 5
+            max-active: 20
+            min-idle: 5
+            max-wait: 60000
+            validation-query: SELECT 1
+            socket-timeout: 1200000  # 20分钟
+            init-connection-sqls: SET SESSION group_concat_max_len = 18446744073709551615
+            filters: stat,wall
+            wall:
+              table-check: true
+              drop-table-allow: false
+              alter-table-allow: false
+            stat:
+              slow-sql-millis: 2000
+              log-slow-sql: true
+              merge-sql: true
+    # 全局 Druid 监控配置（对所有数据源生效）
+    druid:
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        reset-enable: true
+        allow: ""
+        deny: ""
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.css,*.png,*.jpg,*.ico,/druid/*"
+        session-stat-enable: true  # 启用 Session 监控
+
   servlet:
     multipart:
       max-file-size: 1GB
@@ -32,6 +142,8 @@ spring:
       database: 0
     mongodb:
       uri: mongodb://172.31.13.21:27017/PortalModel
+  elasticsearch:
+    uris: http://172.31.13.21:9200
 
 mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
@@ -46,7 +158,7 @@ mybatis-plus:
 minio:
   access-key: 8q88Eh2XwPEEPxT1VSaG
   secret-key: vMsgWbHqUGt1B9Yl9E0ZEMzJsPAuEvZvsysyVYzO
-  url: http://172.31.13.21:9000
+  url: http://172.31.13.42:9000
 
 docker:
   defaultServer:
@@ -64,17 +176,46 @@ docker:
   localPath: /usr/resource/modelDockerVolume/
   serverDir: /home/satellite/
   workDir: /usr/local/coding/
+  servicePortRange:
+    start: 20080
+    end: 20180
+  serviceDefaults:
+    internalPort: 20080
+  faas:
+    workDirSubdir: service
 
 modelServer:
-  address: http://172.31.13.21:5000
+  address: http://172.31.13.23:5000
   apis:
     status: /v0/task/status
     result: /v0/task/result
+    cancel: /v0/task/cancel
     merge: /v0/tif/merge_v2
-    ndviPoint: /ndviPoint
-    ndviArea: /ndviArea
+    spectrum: /v0/tif/get_spectral_profile
+    noCloud: /v0/tif/calc_no_cloud
+    noCloud_complex: /v0/tif/calc_no_cloud_complex
+    eoCube: /v0/tif/calc_eo_cube
+    rasterPoint: /v0/tif/calc_raster_point
+    rasterLine: /v0/tif/calc_raster_line
+    ndvi: /v0/tif/calc_NDVI
+    createLowLevelMosaic: /v0/mosaic/create_low_level_mosaic
+    methlib: /v0/methlib
+    superresolutionV2: /v0/superresolutionV2
+    esrgan: /v0/esrgan
+  interval:
+    status: 2
+
+srmodelServer:
+  address: http://172.16.3.236:8000
+  apis:
+    status: /v0/task/status
+    result: /v0/task/result
+    SR: /v0/model/superresolution
   interval:
     status: 2
 
 tiler:
-  end-point: http://172.31.13.21:8079
+  end-point: http://172.31.13.21:5050
+
+satelliteConfig:
+  path: /usr/resource/band_config.json

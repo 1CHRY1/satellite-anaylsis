@@ -4,13 +4,14 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import nnu.mnr.satellite.model.vo.resources.SensorDesVO;
 import nnu.mnr.satellite.model.vo.resources.SensorInfoVO;
 import nnu.mnr.satellite.model.po.resources.Sensor;
-import nnu.mnr.satellite.repository.resources.ISensorRepo;
+import nnu.mnr.satellite.mapper.resources.ISensorRepo;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 /**

@@ -7,11 +7,13 @@ import nnu.mnr.satellite.model.pojo.modeling.ModelServerProperties;
 import nnu.mnr.satellite.model.pojo.modeling.TilerProperties;
 import nnu.mnr.satellite.model.vo.common.CommonResultVO;
 import nnu.mnr.satellite.model.vo.modeling.TilerResultVO;
-import nnu.mnr.satellite.utils.data.MinioUtil;
-import nnu.mnr.satellite.utils.data.RedisUtil;
+import nnu.mnr.satellite.utils.common.ProcessUtil;
+import nnu.mnr.satellite.utils.dt.MinioUtil;
+import nnu.mnr.satellite.utils.dt.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 /**
@@ -48,15 +50,16 @@ public class ModelServerService {
             String status = oStatus.get();
             return CommonResultVO.builder().status(1).message("success").data(status).build();
         } else {
-            return CommonResultVO.builder().status(-1).message("Out of Time Range").build();
+            return CommonResultVO.builder().status(-1).message("Wrong getting status").build();
         }
     }
 
     public CommonResultVO getModelCaseResultById(String caseId) {
-        String[] removeFields = {"bucket", "path"};
+        String[] removeFields = {};
+//        String[] removeFields = {"bucket", "path"};
         Optional<String> oModelResult = Optional.ofNullable(redisUtil.getJsonData(caseId).getString("result"));
         if (oModelResult.isEmpty()) {
-            return CommonResultVO.builder().status(-1).message("Out of Time Range").build();
+            return CommonResultVO.builder().status(-1).message("Wrong getting result by id").build();
         }
         String modelResult = oModelResult.get();
         try {
@@ -82,7 +85,7 @@ public class ModelServerService {
     public CommonResultVO getModelCaseTifResultById(String caseId) {
         Optional<String> oModelResult = Optional.ofNullable(redisUtil.getJsonData(caseId).getString("result"));
         if (oModelResult.isEmpty()) {
-            return CommonResultVO.builder().status(-1).message("Out of Time Range").build();
+            return CommonResultVO.builder().status(-1).message("Wrong getting tif result").build();
         }
         String modelResult = oModelResult.get();
         JSONObject modelResultJson = JSONObject.parseObject(modelResult);
@@ -108,6 +111,26 @@ public class ModelServerService {
             return null;
         }
 
+    }
+
+    public CommonResultVO cancelCaseById(String caseId){
+        try {
+             String url = modelServerProperties.getAddress() + modelServerProperties.getApis().get("cancel");
+            JSONObject modelCaseResponse = JSONObject.parseObject(ProcessUtil.cancelModelCase(url, caseId));
+            return CommonResultVO.builder().status(1).message("success").data(modelCaseResponse).build();
+        } catch (Exception e) {
+            return CommonResultVO.builder().status(-1).message("Wrong Because of " + e.getMessage()).build();
+        }
+    }
+
+    public CommonResultVO getModelCaseSRBandsResultById(String caseId){
+        Optional<String> oModelResult = Optional.ofNullable(redisUtil.getJsonData(caseId).getString("result"));
+        if (oModelResult.isEmpty()) {
+            return CommonResultVO.builder().status(-1).message("Wrong getting tif result").data(redisUtil.getJsonData(caseId)).build();
+        }
+        String modelResult = oModelResult.get();
+        JSONObject modelResultJson = JSONObject.parseObject(modelResult);
+        return CommonResultVO.builder().status(1).message("success").data(modelResultJson).build();
     }
 
 }
