@@ -189,7 +189,7 @@ export const useVisualize = () => {
     const selectedSensorName = ref('')
     const showSceneResult = async (sensorName: string) => {
         destroyScene()
-        // InteractiveExploreMapOps.map_fitViewToTargetZoom(15)
+        InteractiveExploreMapOps.map_fitViewToTargetZoom(15)
         const stopLoading = message.loading('正在生成大范围图幅，请耐心等待...', 0)
         // 1. 创建大范围可视化的任务，轮询，最后返回 mosaicJson
         let body: any = {}
@@ -212,8 +212,8 @@ export const useVisualize = () => {
         }
         let taskRes = await getLargeSceneMosaicUrl(body)
         setTimeout(() => {
-            // handleShowScene(sensorName)
-            handleShowGoScene(sensorName)
+            handleShowScene(sensorName)
+            // handleShowGoScene(sensorName)
         }, 1000)
         let taskId = taskRes.data
         if (!taskId) {
@@ -247,7 +247,7 @@ export const useVisualize = () => {
                 curTaskId.value = ''
                 return
             }
-            // handleShowLargeScene(data.mosaicjson_url)
+            handleShowLargeScene(data.mosaicjson_url)
             stopLoading()
             message.success('计算完成')
             curTaskId.value = ''
@@ -265,12 +265,14 @@ export const useVisualize = () => {
         const url = getSceneUrl(sensorName)
         InteractiveExploreMapOps.map_addSceneLayer(url)
     }
-    // TEMP LAYER
+
+    // TODO: GO TILE LAYER
     const handleShowGoScene = async (sensorName: string) => {
         const goTilesProxyEndpoint = ezStore.get('conf')['go_tiles']
         let baseUrl = `${goTilesProxyEndpoint}/tiles/${sensorName}/{z}/{x}/{y}.png`
         InteractiveExploreMapOps.map_addRasterLayer(baseUrl)
     }
+    
     const handleShowLargeScene = async (mosaicUrl: string) => {
         const url = getLargeSceneUrl(mosaicUrl)
         InteractiveExploreMapOps.map_addLargeSceneLayer(url)
