@@ -164,3 +164,8 @@
 # conda version: 25.5.1
 +conda-forge/noarch::conda-pack-0.8.1-pyhd8ed1ab_1
 # update specs: ['conda-pack']
+==> 2026-04-01 13:52:27 <==
+# cmd: D:\Users\jackstark\miniconda3\Scripts\conda-script.py install -c conda-forge scipy -y
+# conda version: 25.5.1
++conda-forge/win-64::scipy-1.13.1-py39h1a10956_0
+# update specs: ['scipy']

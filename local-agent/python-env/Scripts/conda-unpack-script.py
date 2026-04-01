@@ -202,6 +202,7 @@ _prefix_records = [
 ('Lib/site-packages/GDAL-3.6.2-py3.9-win-amd64.egg-info/scripts/pct2rgb.py', 'D:\\bld\\gdal-split_1678751943097\\_h_env', 'text'),
 ('Lib/site-packages/GDAL-3.6.2-py3.9-win-amd64.egg-info/scripts/rgb2pct.py', 'D:\\bld\\gdal-split_1678751943097\\_h_env', 'text'),
 ('Lib/site-packages/numpy/__config__.py', 'D:/bld/numpy_1707225561314/_h_env', 'text'),
+('Lib/site-packages/scipy/__config__.py', 'C:/bld/scipy-split_1716470385682/_h_env', 'text'),
 ('Lib\\site-packages\\mercantile-1.2.1.dist-info\\AUTHORS.txt', 'D:\\Users\\jackstark\\miniconda3\\envs\\satellite-agent', 'text'),
 ('Lib\\site-packages\\mercantile-1.2.1.dist-info\\INSTALLER', 'D:\\Users\\jackstark\\miniconda3\\envs\\satellite-agent', 'text'),
 ('Lib\\site-packages\\mercantile-1.2.1.dist-info\\LICENSE.txt', 'D:\\Users\\jackstark\\miniconda3\\envs\\satellite-agent', 'text'),
