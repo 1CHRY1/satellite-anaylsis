@@ -1,0 +1,384 @@
+{
+ "build": "py39h545706d_100",
+ "build_number": 100,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "nomkl",
+  "numpy >=1.19,<3",
+  "numpy >=1.23.0",
+  "python >=3.9,<3.10.0a0",
+  "python_abi 3.9.* *_cp39",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.2,<15",
+  "vc14_runtime >=14.29.30139"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Lib/site-packages/numexpr-2.10.2.dist-info/AUTHORS.txt",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/INSTALLER",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/LICENSE.txt",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/METADATA",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/RECORD",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/REQUESTED",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/WHEEL",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/direct_url.json",
+  "Lib/site-packages/numexpr-2.10.2.dist-info/top_level.txt",
+  "Lib/site-packages/numexpr/__init__.py",
+  "Lib/site-packages/numexpr/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/numexpr/__pycache__/cpuinfo.cpython-39.pyc",
+  "Lib/site-packages/numexpr/__pycache__/expressions.cpython-39.pyc",
+  "Lib/site-packages/numexpr/__pycache__/necompiler.cpython-39.pyc",
+  "Lib/site-packages/numexpr/__pycache__/utils.cpython-39.pyc",
+  "Lib/site-packages/numexpr/__pycache__/version.cpython-39.pyc",
+  "Lib/site-packages/numexpr/complex_functions.hpp",
+  "Lib/site-packages/numexpr/cpuinfo.py",
+  "Lib/site-packages/numexpr/expressions.py",
+  "Lib/site-packages/numexpr/functions.hpp",
+  "Lib/site-packages/numexpr/interp_body.cpp",
+  "Lib/site-packages/numexpr/interpreter.cp39-win_amd64.pyd",
+  "Lib/site-packages/numexpr/interpreter.cpp",
+  "Lib/site-packages/numexpr/interpreter.hpp",
+  "Lib/site-packages/numexpr/missing_posix_functions.hpp",
+  "Lib/site-packages/numexpr/module.cpp",
+  "Lib/site-packages/numexpr/module.hpp",
+  "Lib/site-packages/numexpr/msvc_function_stubs.hpp",
+  "Lib/site-packages/numexpr/necompiler.py",
+  "Lib/site-packages/numexpr/numexpr_config.hpp",
+  "Lib/site-packages/numexpr/numexpr_object.cpp",
+  "Lib/site-packages/numexpr/numexpr_object.hpp",
+  "Lib/site-packages/numexpr/opcodes.hpp",
+  "Lib/site-packages/numexpr/str-two-way.hpp",
+  "Lib/site-packages/numexpr/tests/__init__.py",
+  "Lib/site-packages/numexpr/tests/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/numexpr/tests/__pycache__/test_numexpr.cpython-39.pyc",
+  "Lib/site-packages/numexpr/tests/test_numexpr.py",
+  "Lib/site-packages/numexpr/utils.py",
+  "Lib/site-packages/numexpr/version.py",
+  "Lib/site-packages/numexpr/win32/pthread.c",
+  "Lib/site-packages/numexpr/win32/pthread.h",
+  "Lib/site-packages/numexpr/win32/stdint.h"
+ ],
+ "fn": "numexpr-2.10.2-py39h545706d_100.conda",
+ "license": "MIT",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "19c96f603e5f3152d7b3a602be0b5136",
+ "name": "numexpr",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/AUTHORS.txt",
+    "path_type": "hardlink",
+    "sha256": "1a3df5de5af270a8a92ba83658e07f0f631003083d6320d9af91028f543632c1",
+    "sha256_in_prefix": "1a3df5de5af270a8a92ba83658e07f0f631003083d6320d9af91028f543632c1",
+    "size_in_bytes": 1084
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/INSTALLER",
+    "path_type": "hardlink",
+    "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "size_in_bytes": 5
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/LICENSE.txt",
+    "path_type": "hardlink",
+    "sha256": "4a725d188360ece549d776c53af67cd9ab3a87ff90639f2404229c0cb84fcf82",
+    "sha256_in_prefix": "4a725d188360ece549d776c53af67cd9ab3a87ff90639f2404229c0cb84fcf82",
+    "size_in_bytes": 1214
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/METADATA",
+    "path_type": "hardlink",
+    "sha256": "fef7811e4ccdf78e709ccf43166980223edb8042ceacec6ffdb5c56133ba8659",
+    "sha256_in_prefix": "fef7811e4ccdf78e709ccf43166980223edb8042ceacec6ffdb5c56133ba8659",
+    "size_in_bytes": 8334
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/RECORD",
+    "path_type": "hardlink",
+    "sha256": "2f48a99a69bb388003d0bc095acc3d7d0b487930514a9038dc33f37ccec0780a",
+    "sha256_in_prefix": "2f48a99a69bb388003d0bc095acc3d7d0b487930514a9038dc33f37ccec0780a",
+    "size_in_bytes": 3293
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/REQUESTED",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/WHEEL",
+    "path_type": "hardlink",
+    "sha256": "11f3d74acacbc29f5c96b9f6f6ff6f6e63df126f887c5cec79225dd19b48f570",
+    "sha256_in_prefix": "11f3d74acacbc29f5c96b9f6f6ff6f6e63df126f887c5cec79225dd19b48f570",
+    "size_in_bytes": 99
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/direct_url.json",
+    "path_type": "hardlink",
+    "sha256": "56185fbfce3b0cb1fc5489e978e19fdf4dccca66df64d10fb78b9b10fea6eb24",
+    "sha256_in_prefix": "56185fbfce3b0cb1fc5489e978e19fdf4dccca66df64d10fb78b9b10fea6eb24",
+    "size_in_bytes": 68
+   },
+   {
+    "_path": "Lib/site-packages/numexpr-2.10.2.dist-info/top_level.txt",
+    "path_type": "hardlink",
+    "sha256": "e51e4e02173b93ab146a3aade2fa7edfaf2559685bdb70a80ba2e5b4830da8d0",
+    "sha256_in_prefix": "e51e4e02173b93ab146a3aade2fa7edfaf2559685bdb70a80ba2e5b4830da8d0",
+    "size_in_bytes": 8
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "de6077c270ce47665a56413322e42837d1c52f38bc3f7c2af42e69496195c4d3",
+    "sha256_in_prefix": "de6077c270ce47665a56413322e42837d1c52f38bc3f7c2af42e69496195c4d3",
+    "size_in_bytes": 2309
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "e2a71598728a0bab42307a21cc45cf08231f16ece34d58ac2f8fa4d4abb30d58",
+    "sha256_in_prefix": "e2a71598728a0bab42307a21cc45cf08231f16ece34d58ac2f8fa4d4abb30d58",
+    "size_in_bytes": 1681
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/__pycache__/cpuinfo.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "7f4a3b0c63339657f5bef9e55923006984f8d76602667c9890c0aa4ad456ece8",
+    "sha256_in_prefix": "7f4a3b0c63339657f5bef9e55923006984f8d76602667c9890c0aa4ad456ece8",
+    "size_in_bytes": 35167
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/__pycache__/expressions.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "dd329b8a0367994a9bed3fadc2db9218face362c669e026bd565daa050e9de3e",
+    "sha256_in_prefix": "dd329b8a0367994a9bed3fadc2db9218face362c669e026bd565daa050e9de3e",
+    "size_in_bytes": 13893
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/__pycache__/necompiler.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "8dc5b8fa719da3bf4b555ebf654cc51c7c7b6fda8463c6f86d7f03bb9b0d5a45",
+    "sha256_in_prefix": "8dc5b8fa719da3bf4b555ebf654cc51c7c7b6fda8463c6f86d7f03bb9b0d5a45",
+    "size_in_bytes": 30577
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/__pycache__/utils.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "7a5efa050e97e284961d77246ddcb2abff276600891ab7448dcf4f1a82852941",
+    "sha256_in_prefix": "7a5efa050e97e284961d77246ddcb2abff276600891ab7448dcf4f1a82852941",
+    "size_in_bytes": 9441
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/__pycache__/version.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "70f276d167bdae5066e996368502a7dc343a2990a6c2c93b6120869b72ffbed8",
+    "sha256_in_prefix": "70f276d167bdae5066e996368502a7dc343a2990a6c2c93b6120869b72ffbed8",
+    "size_in_bytes": 229
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/complex_functions.hpp",
+    "path_type": "hardlink",
+    "sha256": "538cdb215fd64e50983b809fe069c97b9c23dc8ca167e44557582da754f24b79",
+    "sha256_in_prefix": "538cdb215fd64e50983b809fe069c97b9c23dc8ca167e44557582da754f24b79",
+    "size_in_bytes": 10092
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/cpuinfo.py",
+    "path_type": "hardlink",
+    "sha256": "7ad810c6b5a4a7444539b4ee732e869beace5c8e9d746c0a19184a2c17127873",
+    "sha256_in_prefix": "7ad810c6b5a4a7444539b4ee732e869beace5c8e9d746c0a19184a2c17127873",
+    "size_in_bytes": 26023
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/expressions.py",
+    "path_type": "hardlink",
+    "sha256": "258f6e297c92d926e5c7a4af0a081291bf6298c575deefd04fecd6f083eda02c",
+    "sha256_in_prefix": "258f6e297c92d926e5c7a4af0a081291bf6298c575deefd04fecd6f083eda02c",
+    "size_in_bytes": 16661
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/functions.hpp",
+    "path_type": "hardlink",
+    "sha256": "d8b83b856210c1192251334acfe6600a8af4979637b051d9268a1136080ae67d",
+    "sha256_in_prefix": "d8b83b856210c1192251334acfe6600a8af4979637b051d9268a1136080ae67d",
+    "size_in_bytes": 5863
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/interp_body.cpp",
+    "path_type": "hardlink",
+    "sha256": "3bcb3a02a8ab3b17ba2e75eb414eac1419b26f2efd7d40f543beba79f129d38d",
+    "sha256_in_prefix": "3bcb3a02a8ab3b17ba2e75eb414eac1419b26f2efd7d40f543beba79f129d38d",
+    "size_in_bytes": 21811
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/interpreter.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "47db1d5cdb1c8d0a01704c608e8350c5efacb4c0fe27bc080dbeb49f418ea375",
+    "sha256_in_prefix": "47db1d5cdb1c8d0a01704c608e8350c5efacb4c0fe27bc080dbeb49f418ea375",
+    "size_in_bytes": 126976
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/interpreter.cpp",
+    "path_type": "hardlink",
+    "sha256": "dc8c8634ff84c48dc4dbfbc5f8a07cb00d910a11cb2230d0adfb856b050da16b",
+    "sha256_in_prefix": "dc8c8634ff84c48dc4dbfbc5f8a07cb00d910a11cb2230d0adfb856b050da16b",
+    "size_in_bytes": 50075
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/interpreter.hpp",
+    "path_type": "hardlink",
+    "sha256": "7008ffcc240bc4fb7aba3e5ad2f7be09d7881034f092ad54366f3f3e595fedfb",
+    "sha256_in_prefix": "7008ffcc240bc4fb7aba3e5ad2f7be09d7881034f092ad54366f3f3e595fedfb",
+    "size_in_bytes": 2708
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/missing_posix_functions.hpp",
+    "path_type": "hardlink",
+    "sha256": "f7835e3abdf26bebffb9c58e8ca852f125e31f29308280fe1aa030dc562b8f14",
+    "sha256_in_prefix": "f7835e3abdf26bebffb9c58e8ca852f125e31f29308280fe1aa030dc562b8f14",
+    "size_in_bytes": 2052
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/module.cpp",
+    "path_type": "hardlink",
+    "sha256": "deb70c7a1bc6e0101107a63be9602f977576b716c1b39a4d901f997093211cf7",
+    "sha256_in_prefix": "deb70c7a1bc6e0101107a63be9602f977576b716c1b39a4d901f997093211cf7",
+    "size_in_bytes": 16870
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/module.hpp",
+    "path_type": "hardlink",
+    "sha256": "7a5d8aa70780ba0c6518d525c7c635f8b3eeaf62ed78df0ffeed76e723d36007",
+    "sha256_in_prefix": "7a5d8aa70780ba0c6518d525c7c635f8b3eeaf62ed78df0ffeed76e723d36007",
+    "size_in_bytes": 2261
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/msvc_function_stubs.hpp",
+    "path_type": "hardlink",
+    "sha256": "6e47efc83fcd4e2d617d50cfc4bb3159256e5fe48aca5931b7f919afc7563b47",
+    "sha256_in_prefix": "6e47efc83fcd4e2d617d50cfc4bb3159256e5fe48aca5931b7f919afc7563b47",
+    "size_in_bytes": 3620
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/necompiler.py",
+    "path_type": "hardlink",
+    "sha256": "ca36960c261afb0e0ce046653c1c30da1b7695453cf5767475152258a048d95c",
+    "sha256_in_prefix": "ca36960c261afb0e0ce046653c1c30da1b7695453cf5767475152258a048d95c",
+    "size_in_bytes": 35803
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/numexpr_config.hpp",
+    "path_type": "hardlink",
+    "sha256": "f4540193489d8ed76466bbb76653570aace1c3fa59898049b9b9377ee9a7cf59",
+    "sha256_in_prefix": "f4540193489d8ed76466bbb76653570aace1c3fa59898049b9b9377ee9a7cf59",
+    "size_in_bytes": 1380
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/numexpr_object.cpp",
+    "path_type": "hardlink",
+    "sha256": "af76bb6391b255a17c4f2ceba89841961686e99fb05501bdf3d5957f074e8f11",
+    "sha256_in_prefix": "af76bb6391b255a17c4f2ceba89841961686e99fb05501bdf3d5957f074e8f11",
+    "size_in_bytes": 15041
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/numexpr_object.hpp",
+    "path_type": "hardlink",
+    "sha256": "1e6c60f4cd500ef6871ed8ed2b428f971d53ce6da58d62a94a520029b9a00547",
+    "sha256_in_prefix": "1e6c60f4cd500ef6871ed8ed2b428f971d53ce6da58d62a94a520029b9a00547",
+    "size_in_bytes": 1069
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/opcodes.hpp",
+    "path_type": "hardlink",
+    "sha256": "c6d2b289104f6e41b49aa5eccf4b1278016107db8848c67c31b32eec8432da29",
+    "sha256_in_prefix": "c6d2b289104f6e41b49aa5eccf4b1278016107db8848c67c31b32eec8432da29",
+    "size_in_bytes": 7489
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/str-two-way.hpp",
+    "path_type": "hardlink",
+    "sha256": "8ac51ebea89686dbe52858243442a75cc2c37ad91c8786d096b2c4d5695aa611",
+    "sha256_in_prefix": "8ac51ebea89686dbe52858243442a75cc2c37ad91c8786d096b2c4d5695aa611",
+    "size_in_bytes": 14863
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/tests/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "f52d72ac06b8643f1969e26fe6907de18033de1418e175a79390bd51001b015f",
+    "sha256_in_prefix": "f52d72ac06b8643f1969e26fe6907de18033de1418e175a79390bd51001b015f",
+    "size_in_bytes": 461
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/tests/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "a72d6853b47df63b723f8cb222cbc25c5497b86f692a2f9ef25c5510da210164",
+    "sha256_in_prefix": "a72d6853b47df63b723f8cb222cbc25c5497b86f692a2f9ef25c5510da210164",
+    "size_in_bytes": 252
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/tests/__pycache__/test_numexpr.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "6ad628121dcd11a52825603138ec2f53c4ef101ab4b80c0bb9c867eafa5d0cb4",
+    "sha256_in_prefix": "6ad628121dcd11a52825603138ec2f53c4ef101ab4b80c0bb9c867eafa5d0cb4",
+    "size_in_bytes": 46363
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/tests/test_numexpr.py",
+    "path_type": "hardlink",
+    "sha256": "988011b6c7426689aa21410f1f88ba892e715e075cb25471afb5718526f9d0e3",
+    "sha256_in_prefix": "988011b6c7426689aa21410f1f88ba892e715e075cb25471afb5718526f9d0e3",
+    "size_in_bytes": 55313
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/utils.py",
+    "path_type": "hardlink",
+    "sha256": "655657ba06fbd1bd7bf2e9b812057c10493c4a94091b6237b0037287d375b76d",
+    "sha256_in_prefix": "655657ba06fbd1bd7bf2e9b812057c10493c4a94091b6237b0037287d375b76d",
+    "size_in_bytes": 10138
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/version.py",
+    "path_type": "hardlink",
+    "sha256": "66b1cb5f1b935a45a5fc1ee630a67cdd2784f134568668a034c25664772889e7",
+    "sha256_in_prefix": "66b1cb5f1b935a45a5fc1ee630a67cdd2784f134568668a034c25664772889e7",
+    "size_in_bytes": 143
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/win32/pthread.c",
+    "path_type": "hardlink",
+    "sha256": "31be96e04804c3d27246ce883badd7e178e265daf70de5835f6b6d79e1d14068",
+    "sha256_in_prefix": "31be96e04804c3d27246ce883badd7e178e265daf70de5835f6b6d79e1d14068",
+    "size_in_bytes": 7303
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/win32/pthread.h",
+    "path_type": "hardlink",
+    "sha256": "672da015fa65cb9c4eb792cbcd716553baef2413d251beadeb18a3727fa519fe",
+    "sha256_in_prefix": "672da015fa65cb9c4eb792cbcd716553baef2413d251beadeb18a3727fa519fe",
+    "size_in_bytes": 4155
+   },
+   {
+    "_path": "Lib/site-packages/numexpr/win32/stdint.h",
+    "path_type": "hardlink",
+    "sha256": "8617ebe914682418d2df3dff4569a286d4ec331e138f05f145f9aa56bb86289e",
+    "sha256_in_prefix": "8617ebe914682418d2df3dff4569a286d4ec331e138f05f145f9aa56bb86289e",
+    "size_in_bytes": 7565
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "118037f6272583553e763c4a41988e208ae5ab70bae0a622a282b00406ae3e57",
+ "size": 165613,
+ "subdir": "win-64",
+ "timestamp": 1732736625000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/numexpr-2.10.2-py39h545706d_100.conda",
+ "version": "2.10.2"
+}

@@ -1,0 +1,13 @@
+prefix=D:/bld/libnetcdf_1678308527783/_h_env/Library
+exec_prefix=D:/bld/libnetcdf_1678308527783/_h_env/Library
+libdir=D:/bld/libnetcdf_1678308527783/_h_env/Library/lib
+includedir=D:/bld/libnetcdf_1678308527783/_h_env/Library/include
+ccompiler=C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.29.30133/bin/HostX64/x64/cl.exe
+
+Name: netCDF
+Description: NetCDF Client Library for C
+URL: https://www.unidata.ucar.edu/netcdf
+Version: 4.9.1
+Libs: -L${libdir} -lnetcdf
+Libs.private: -lmfhdf -lhdf -lhdf5 -lhdf5_hl -lz -lzip -ldebug -lzstd -loptimized -lzstd -lbz2 -lcurl -lxml2
+Cflags: -I${includedir}

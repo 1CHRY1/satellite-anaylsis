@@ -1,0 +1,142 @@
+{
+ "build": "py39h0802e32_0",
+ "build_number": 0,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "cffi >=1.0.1",
+  "python >=3.9,<3.10.0a0",
+  "python_abi 3.9.* *_cp39",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.3,<15",
+  "vc14_runtime >=14.44.35208"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Lib/site-packages/_argon2_cffi_bindings/__init__.py",
+  "Lib/site-packages/_argon2_cffi_bindings/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/_argon2_cffi_bindings/__pycache__/_ffi_build.cpython-39.pyc",
+  "Lib/site-packages/_argon2_cffi_bindings/_ffi.pyd",
+  "Lib/site-packages/_argon2_cffi_bindings/_ffi_build.py",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/INSTALLER",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/METADATA",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/RECORD",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/REQUESTED",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/WHEEL",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/direct_url.json",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/licenses/LICENSE",
+  "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/top_level.txt"
+ ],
+ "fn": "argon2-cffi-bindings-25.1.0-py39h0802e32_0.conda",
+ "license": "MIT",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "d188015942b236575956b212d365a190",
+ "name": "argon2-cffi-bindings",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Lib/site-packages/_argon2_cffi_bindings/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "6fa0daebf442b0c5ca6c0f50cb32a6786aa6f5c6228e6b64009a8d395d95e746",
+    "sha256_in_prefix": "6fa0daebf442b0c5ca6c0f50cb32a6786aa6f5c6228e6b64009a8d395d95e746",
+    "size_in_bytes": 86
+   },
+   {
+    "_path": "Lib/site-packages/_argon2_cffi_bindings/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "f338acb48ffc96a0b85cef4df1eca9b4cc472ee79418f040b670c16393ea8927",
+    "sha256_in_prefix": "f338acb48ffc96a0b85cef4df1eca9b4cc472ee79418f040b670c16393ea8927",
+    "size_in_bytes": 217
+   },
+   {
+    "_path": "Lib/site-packages/_argon2_cffi_bindings/__pycache__/_ffi_build.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "fb2b365e3c33ebb3588c051dfbaaa29a5ce735d131ecb35b96d144764bd018ec",
+    "sha256_in_prefix": "fb2b365e3c33ebb3588c051dfbaaa29a5ce735d131ecb35b96d144764bd018ec",
+    "size_in_bytes": 6049
+   },
+   {
+    "_path": "Lib/site-packages/_argon2_cffi_bindings/_ffi.pyd",
+    "path_type": "hardlink",
+    "sha256": "876a9a4aebd7df628a809b1978ea5ca4b788ebeb634740bee1e0db1192cfabb1",
+    "sha256_in_prefix": "876a9a4aebd7df628a809b1978ea5ca4b788ebeb634740bee1e0db1192cfabb1",
+    "size_in_bytes": 60928
+   },
+   {
+    "_path": "Lib/site-packages/_argon2_cffi_bindings/_ffi_build.py",
+    "path_type": "hardlink",
+    "sha256": "aa16541de11e8dfb13ab10e02709a6b6ba161b765c7d717fe482ad8073829cee",
+    "sha256_in_prefix": "aa16541de11e8dfb13ab10e02709a6b6ba161b765c7d717fe482ad8073829cee",
+    "size_in_bytes": 6289
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/INSTALLER",
+    "path_type": "hardlink",
+    "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "size_in_bytes": 5
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/METADATA",
+    "path_type": "hardlink",
+    "sha256": "17ca2867cf96850854167a8d35e44d5619aa92c41f9e5205b533601a7edebd83",
+    "sha256_in_prefix": "17ca2867cf96850854167a8d35e44d5619aa92c41f9e5205b533601a7edebd83",
+    "size_in_bytes": 7505
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/RECORD",
+    "path_type": "hardlink",
+    "sha256": "bb2ce7f2749b0b104560b61fb13bcae23cdadfeb903eb927657105d35230b5a2",
+    "sha256_in_prefix": "bb2ce7f2749b0b104560b61fb13bcae23cdadfeb903eb927657105d35230b5a2",
+    "size_in_bytes": 1178
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/REQUESTED",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/WHEEL",
+    "path_type": "hardlink",
+    "sha256": "0db37b4b787861003ecbe076d602c4aa772a26ee00b8d00803e639440e41920d",
+    "sha256_in_prefix": "0db37b4b787861003ecbe076d602c4aa772a26ee00b8d00803e639440e41920d",
+    "size_in_bytes": 99
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/direct_url.json",
+    "path_type": "hardlink",
+    "sha256": "0873bdcb61c8f24bcf254ce2bc9f1821e4472732007443a707a2818feea6ac00",
+    "sha256_in_prefix": "0873bdcb61c8f24bcf254ce2bc9f1821e4472732007443a707a2818feea6ac00",
+    "size_in_bytes": 81
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/licenses/LICENSE",
+    "path_type": "hardlink",
+    "sha256": "9c158d4f433627f48ac24b6b4d37970afe4172514673c5318014d7cca157c6df",
+    "sha256_in_prefix": "9c158d4f433627f48ac24b6b4d37970afe4172514673c5318014d7cca157c6df",
+    "size_in_bytes": 1082
+   },
+   {
+    "_path": "Lib/site-packages/argon2_cffi_bindings-25.1.0.dist-info/top_level.txt",
+    "path_type": "hardlink",
+    "sha256": "5b2449cf1bc8bf9f1ccaf4f27b602c573e742f0d210f151806e087d6b51bfed8",
+    "sha256_in_prefix": "5b2449cf1bc8bf9f1ccaf4f27b602c573e742f0d210f151806e087d6b51bfed8",
+    "size_in_bytes": 27
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "7347b4d0c0910d6535baf050816cb77b2001383076267e6580bfbcc530e8da48",
+ "size": 37888,
+ "subdir": "win-64",
+ "timestamp": 1753995223000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/argon2-cffi-bindings-25.1.0-py39h0802e32_0.conda",
+ "version": "25.1.0"
+}

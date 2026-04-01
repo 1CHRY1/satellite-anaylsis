@@ -1,0 +1,95 @@
+{
+ "build": "7_h018ca30_netlib",
+ "build_number": 7,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "libblas 3.11.0.*",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.3,<15",
+  "vc14_runtime >=14.44.35208"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Library/bin/liblapack.dll",
+  "Library/lib/cmake/lapack-3.11.0/lapack-config-version.cmake",
+  "Library/lib/cmake/lapack-3.11.0/lapack-config.cmake",
+  "Library/lib/cmake/lapack-3.11.0/lapack-targets-release.cmake",
+  "Library/lib/cmake/lapack-3.11.0/lapack-targets.cmake",
+  "Library/lib/lapack.lib",
+  "Library/lib/pkgconfig/lapack.pc"
+ ],
+ "fn": "liblapack-3.11.0-7_h018ca30_netlib.conda",
+ "license": "BSD-3-Clause",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "2e2b680a6d0b0b58b94b4ffdf8a76b5b",
+ "name": "liblapack",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Library/bin/liblapack.dll",
+    "path_type": "hardlink",
+    "sha256": "ed1fb44709f073a7f5c3e1195ece4c695d3c17f2964c2ed83a45865836d72aa1",
+    "sha256_in_prefix": "ed1fb44709f073a7f5c3e1195ece4c695d3c17f2964c2ed83a45865836d72aa1",
+    "size_in_bytes": 12872704
+   },
+   {
+    "_path": "Library/lib/cmake/lapack-3.11.0/lapack-config-version.cmake",
+    "path_type": "hardlink",
+    "sha256": "e3f5f5cd607c47f2c5102761a264bc02452ca888c20cd57aa81909baa6c8eb4d",
+    "sha256_in_prefix": "e3f5f5cd607c47f2c5102761a264bc02452ca888c20cd57aa81909baa6c8eb4d",
+    "size_in_bytes": 2830
+   },
+   {
+    "_path": "Library/lib/cmake/lapack-3.11.0/lapack-config.cmake",
+    "path_type": "hardlink",
+    "sha256": "ca09cdd4e84a7459ad361c997e69105b598c864dd420422dc7448e42f9e0be89",
+    "sha256_in_prefix": "ca09cdd4e84a7459ad361c997e69105b598c864dd420422dc7448e42f9e0be89",
+    "size_in_bytes": 702
+   },
+   {
+    "_path": "Library/lib/cmake/lapack-3.11.0/lapack-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "001c9e038c795ffdf68581f920fe75c59b69f35a0c4eea501b05abdae22bc08e",
+    "sha256_in_prefix": "001c9e038c795ffdf68581f920fe75c59b69f35a0c4eea501b05abdae22bc08e",
+    "size_in_bytes": 1876
+   },
+   {
+    "_path": "Library/lib/cmake/lapack-3.11.0/lapack-targets.cmake",
+    "path_type": "hardlink",
+    "sha256": "8ef009b8b7fef02306a6749fea576080f460df2010983868b5ec034db732b755",
+    "sha256_in_prefix": "8ef009b8b7fef02306a6749fea576080f460df2010983868b5ec034db732b755",
+    "size_in_bytes": 4328
+   },
+   {
+    "_path": "Library/lib/lapack.lib",
+    "path_type": "hardlink",
+    "sha256": "b092c9356e7472dc877eb8e62d74c6faa823048afc81dcc3687b38a1eda0a16f",
+    "sha256_in_prefix": "b092c9356e7472dc877eb8e62d74c6faa823048afc81dcc3687b38a1eda0a16f",
+    "size_in_bytes": 324184
+   },
+   {
+    "_path": "Library/lib/pkgconfig/lapack.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/blas-split_1763439755116/_h_env",
+    "sha256": "6a3db59de636b3ae7dde76e8998af72cde2a645962e59b84bec678723a29d9d7",
+    "sha256_in_prefix": "6400085f34d45bb25dd02be45c3601f0fddcf0db8eb262bba828ee8edc2726ea",
+    "size_in_bytes": 327
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "e325ea316a9999983e0f6553f11410bd0c15f2f15a051f3a71726a2cf42a2b9d",
+ "size": 2131489,
+ "subdir": "win-64",
+ "timestamp": 1763441291000,
+ "track_features": "blas_netlib blas_netlib_2",
+ "url": "https://conda.anaconda.org/conda-forge/win-64/liblapack-3.11.0-7_h018ca30_netlib.conda",
+ "version": "3.11.0"
+}

@@ -1,0 +1,119 @@
+{
+ "build": "7_hc41557d_netlib",
+ "build_number": 7,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "libblas 3.11.0.*",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.3,<15",
+  "vc14_runtime >=14.44.35208"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Library/bin/libcblas.dll",
+  "Library/include/cblas.h",
+  "Library/include/cblas_f77.h",
+  "Library/include/cblas_mangling.h",
+  "Library/lib/cblas.lib",
+  "Library/lib/cmake/cblas-3.11.0/cblas-config-version.cmake",
+  "Library/lib/cmake/cblas-3.11.0/cblas-config.cmake",
+  "Library/lib/cmake/cblas-3.11.0/cblas-targets-release.cmake",
+  "Library/lib/cmake/cblas-3.11.0/cblas-targets.cmake",
+  "Library/lib/pkgconfig/cblas.pc"
+ ],
+ "fn": "libcblas-3.11.0-7_hc41557d_netlib.conda",
+ "license": "BSD-3-Clause",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "a3201147bbcbbed12d51bacad285e8c4",
+ "name": "libcblas",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Library/bin/libcblas.dll",
+    "path_type": "hardlink",
+    "sha256": "d5c331ca50b016bb8860074bba63577a05f193e520da2cfd7adf3a799f04b578",
+    "sha256_in_prefix": "d5c331ca50b016bb8860074bba63577a05f193e520da2cfd7adf3a799f04b578",
+    "size_in_bytes": 84480
+   },
+   {
+    "_path": "Library/include/cblas.h",
+    "path_type": "hardlink",
+    "sha256": "1fd5944d21ab92b417252b3892cb1155069e66ec0598ea094be93af1eb6c8da7",
+    "sha256_in_prefix": "1fd5944d21ab92b417252b3892cb1155069e66ec0598ea094be93af1eb6c8da7",
+    "size_in_bytes": 33844
+   },
+   {
+    "_path": "Library/include/cblas_f77.h",
+    "path_type": "hardlink",
+    "sha256": "626fc150cd3a9681be2e7b581e7a3f5d3382faecd41f858aeb13bc62dde39b2a",
+    "sha256_in_prefix": "626fc150cd3a9681be2e7b581e7a3f5d3382faecd41f858aeb13bc62dde39b2a",
+    "size_in_bytes": 45231
+   },
+   {
+    "_path": "Library/include/cblas_mangling.h",
+    "path_type": "hardlink",
+    "sha256": "556ff0f99e1373f586173c0f3c304c6e30a25eae3838fa7d6980f44d1c3839ab",
+    "sha256_in_prefix": "556ff0f99e1373f586173c0f3c304c6e30a25eae3838fa7d6980f44d1c3839ab",
+    "size_in_bytes": 552
+   },
+   {
+    "_path": "Library/lib/cblas.lib",
+    "path_type": "hardlink",
+    "sha256": "c121e32dd77392f958bd6ef2a34c91f7d7a9c97943080bc8dec7f1fbe410caae",
+    "sha256_in_prefix": "c121e32dd77392f958bd6ef2a34c91f7d7a9c97943080bc8dec7f1fbe410caae",
+    "size_in_bytes": 33452
+   },
+   {
+    "_path": "Library/lib/cmake/cblas-3.11.0/cblas-config-version.cmake",
+    "path_type": "hardlink",
+    "sha256": "5409a8c6b9332bb55da8d426f40b59f5e652a27b1535f264bc46745ba41fa6ec",
+    "sha256_in_prefix": "5409a8c6b9332bb55da8d426f40b59f5e652a27b1535f264bc46745ba41fa6ec",
+    "size_in_bytes": 256
+   },
+   {
+    "_path": "Library/lib/cmake/cblas-3.11.0/cblas-config.cmake",
+    "path_type": "hardlink",
+    "sha256": "2a83eae7db035da96ec93c0c6a682fa5680c420648425fb1cfb9d5ad63ec204f",
+    "sha256_in_prefix": "2a83eae7db035da96ec93c0c6a682fa5680c420648425fb1cfb9d5ad63ec204f",
+    "size_in_bytes": 827
+   },
+   {
+    "_path": "Library/lib/cmake/cblas-3.11.0/cblas-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "85ef818ef51cca23a1582a26f5223d20f99daddb945d368cff8b1a3c20770bfd",
+    "sha256_in_prefix": "85ef818ef51cca23a1582a26f5223d20f99daddb945d368cff8b1a3c20770bfd",
+    "size_in_bytes": 915
+   },
+   {
+    "_path": "Library/lib/cmake/cblas-3.11.0/cblas-targets.cmake",
+    "path_type": "hardlink",
+    "sha256": "ae95604dabd68e9866bc687e724d13f2c3eb46b7a0b71d5798a67159fb60e0a5",
+    "sha256_in_prefix": "ae95604dabd68e9866bc687e724d13f2c3eb46b7a0b71d5798a67159fb60e0a5",
+    "size_in_bytes": 4186
+   },
+   {
+    "_path": "Library/lib/pkgconfig/cblas.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/blas-split_1763439755116/_h_env",
+    "sha256": "fc347a652ac7290157955ffc25758fbc3a80780e6e47f7852b9f4de1fae36cf7",
+    "sha256_in_prefix": "77ed14ae445385d2022bd190931115568e43561d630d9e087eafbb55e03de1b6",
+    "size_in_bytes": 351
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "58b88015610f69f014de4cdd3d0139617ba2612f5135710e8c7295da16c42f01",
+ "size": 44724,
+ "subdir": "win-64",
+ "timestamp": 1763441236000,
+ "track_features": "blas_netlib blas_netlib_2",
+ "url": "https://conda.anaconda.org/conda-forge/win-64/libcblas-3.11.0-7_hc41557d_netlib.conda",
+ "version": "3.11.0"
+}

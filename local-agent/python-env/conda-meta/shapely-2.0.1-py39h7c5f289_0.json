@@ -1,0 +1,1327 @@
+{
+ "build": "py39h7c5f289_0",
+ "build_number": 0,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "geos >=3.11.1,<3.11.2.0a0",
+  "numpy >=1.20.3,<2.0a0",
+  "python >=3.9,<3.10.0a0",
+  "python_abi 3.9.* *_cp39",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.2,<15",
+  "vs2015_runtime >=14.29.30139"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Lib/site-packages/shapely-2.0.1.dist-info/INSTALLER",
+  "Lib/site-packages/shapely-2.0.1.dist-info/LICENSE.txt",
+  "Lib/site-packages/shapely-2.0.1.dist-info/METADATA",
+  "Lib/site-packages/shapely-2.0.1.dist-info/RECORD",
+  "Lib/site-packages/shapely-2.0.1.dist-info/REQUESTED",
+  "Lib/site-packages/shapely-2.0.1.dist-info/WHEEL",
+  "Lib/site-packages/shapely-2.0.1.dist-info/direct_url.json",
+  "Lib/site-packages/shapely-2.0.1.dist-info/top_level.txt",
+  "Lib/site-packages/shapely/__init__.py",
+  "Lib/site-packages/shapely/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/_enum.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/_geometry.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/_ragged_array.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/_version.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/affinity.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/constructive.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/coordinates.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/coords.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/creation.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/decorators.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/errors.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/geos.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/io.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/linear.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/measurement.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/ops.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/plotting.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/predicates.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/prepared.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/set_operations.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/speedups.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/strtree.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/testing.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/validation.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/wkb.cpython-39.pyc",
+  "Lib/site-packages/shapely/__pycache__/wkt.cpython-39.pyc",
+  "Lib/site-packages/shapely/_enum.py",
+  "Lib/site-packages/shapely/_geometry.py",
+  "Lib/site-packages/shapely/_geometry_helpers.cp39-win_amd64.pyd",
+  "Lib/site-packages/shapely/_geos.cp39-win_amd64.pyd",
+  "Lib/site-packages/shapely/_geos.pxd",
+  "Lib/site-packages/shapely/_pygeos_api.pxd",
+  "Lib/site-packages/shapely/_ragged_array.py",
+  "Lib/site-packages/shapely/_version.py",
+  "Lib/site-packages/shapely/affinity.py",
+  "Lib/site-packages/shapely/algorithms/__init__.py",
+  "Lib/site-packages/shapely/algorithms/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/shapely/algorithms/__pycache__/cga.cpython-39.pyc",
+  "Lib/site-packages/shapely/algorithms/__pycache__/polylabel.cpython-39.pyc",
+  "Lib/site-packages/shapely/algorithms/cga.py",
+  "Lib/site-packages/shapely/algorithms/polylabel.py",
+  "Lib/site-packages/shapely/constructive.py",
+  "Lib/site-packages/shapely/coordinates.py",
+  "Lib/site-packages/shapely/coords.py",
+  "Lib/site-packages/shapely/creation.py",
+  "Lib/site-packages/shapely/decorators.py",
+  "Lib/site-packages/shapely/errors.py",
+  "Lib/site-packages/shapely/geometry/__init__.py",
+  "Lib/site-packages/shapely/geometry/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/base.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/collection.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/conftest.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/geo.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/linestring.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/multilinestring.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/multipoint.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/multipolygon.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/point.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/__pycache__/polygon.cpython-39.pyc",
+  "Lib/site-packages/shapely/geometry/base.py",
+  "Lib/site-packages/shapely/geometry/collection.py",
+  "Lib/site-packages/shapely/geometry/conftest.py",
+  "Lib/site-packages/shapely/geometry/geo.py",
+  "Lib/site-packages/shapely/geometry/linestring.py",
+  "Lib/site-packages/shapely/geometry/multilinestring.py",
+  "Lib/site-packages/shapely/geometry/multipoint.py",
+  "Lib/site-packages/shapely/geometry/multipolygon.py",
+  "Lib/site-packages/shapely/geometry/point.py",
+  "Lib/site-packages/shapely/geometry/polygon.py",
+  "Lib/site-packages/shapely/geos.py",
+  "Lib/site-packages/shapely/io.py",
+  "Lib/site-packages/shapely/lib.cp39-win_amd64.pyd",
+  "Lib/site-packages/shapely/linear.py",
+  "Lib/site-packages/shapely/measurement.py",
+  "Lib/site-packages/shapely/ops.py",
+  "Lib/site-packages/shapely/plotting.py",
+  "Lib/site-packages/shapely/predicates.py",
+  "Lib/site-packages/shapely/prepared.py",
+  "Lib/site-packages/shapely/set_operations.py",
+  "Lib/site-packages/shapely/speedups.py",
+  "Lib/site-packages/shapely/strtree.py",
+  "Lib/site-packages/shapely/testing.py",
+  "Lib/site-packages/shapely/tests/__init__.py",
+  "Lib/site-packages/shapely/tests/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/common.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_constructive.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_coordinates.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_creation.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_creation_indices.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_geometry.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_io.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_linear.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_measurement.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_misc.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_plotting.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_predicates.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_ragged_array.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_set_operations.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_strtree.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/__pycache__/test_testing.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/common.py",
+  "Lib/site-packages/shapely/tests/geometry/__init__.py",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_collection.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_coords.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_decimal.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_emptiness.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_format.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_geometry_base.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_hash.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_linestring.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multi.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multilinestring.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multipoint.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multipolygon.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_point.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/__pycache__/test_polygon.cpython-39.pyc",
+  "Lib/site-packages/shapely/tests/geometry/test_collection.py",
+  "Lib/site-packages/shapely/tests/geometry/test_coords.py",
+  "Lib/site-packages/shapely/tests/geometry/test_decimal.py",
+  "Lib/site-packages/shapely/tests/geometry/test_emptiness.py",
+  "Lib/site-packages/shapely/tests/geometry/test_format.py",
+  "Lib/site-packages/shapely/tests/geometry/test_geometry_base.py",
+  "Lib/site-packages/shapely/tests/geometry/test_hash.py",
+  "Lib/site-packages/shapely/tests/geometry/test_linestring.py",
+  "Lib/site-packages/shapely/tests/geometry/test_multi.py",
+  "Lib/site-packages/shapely/tests/geometry/test_multilinestring.py",
+  "Lib/site-packages/shapely/tests/geometry/test_multipoint.py",
+  "Lib/site-packages/shapely/tests/geometry/test_multipolygon.py",
+  "Lib/site-packages/shapely/tests/geometry/test_point.py",
+  "Lib/site-packages/shapely/tests/geometry/test_polygon.py",
+  "Lib/site-packages/shapely/tests/test_constructive.py",
+  "Lib/site-packages/shapely/tests/test_coordinates.py",
+  "Lib/site-packages/shapely/tests/test_creation.py",
+  "Lib/site-packages/shapely/tests/test_creation_indices.py",
+  "Lib/site-packages/shapely/tests/test_geometry.py",
+  "Lib/site-packages/shapely/tests/test_io.py",
+  "Lib/site-packages/shapely/tests/test_linear.py",
+  "Lib/site-packages/shapely/tests/test_measurement.py",
+  "Lib/site-packages/shapely/tests/test_misc.py",
+  "Lib/site-packages/shapely/tests/test_plotting.py",
+  "Lib/site-packages/shapely/tests/test_predicates.py",
+  "Lib/site-packages/shapely/tests/test_ragged_array.py",
+  "Lib/site-packages/shapely/tests/test_set_operations.py",
+  "Lib/site-packages/shapely/tests/test_strtree.py",
+  "Lib/site-packages/shapely/tests/test_testing.py",
+  "Lib/site-packages/shapely/validation.py",
+  "Lib/site-packages/shapely/vectorized/__init__.py",
+  "Lib/site-packages/shapely/vectorized/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/shapely/wkb.py",
+  "Lib/site-packages/shapely/wkt.py"
+ ],
+ "fn": "shapely-2.0.1-py39h7c5f289_0.conda",
+ "license": "BSD-3-Clause",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "5438d700c3f81b3925d250b28b711660",
+ "name": "shapely",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/INSTALLER",
+    "path_type": "hardlink",
+    "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "size_in_bytes": 5
+   },
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/LICENSE.txt",
+    "path_type": "hardlink",
+    "sha256": "4a207eac9bf257ed286e1c6f0fce253d1abfdb134fc61ec855e37f5692a3f754",
+    "sha256_in_prefix": "4a207eac9bf257ed286e1c6f0fce253d1abfdb134fc61ec855e37f5692a3f754",
+    "size_in_bytes": 1583
+   },
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/METADATA",
+    "path_type": "hardlink",
+    "sha256": "8ff19e212f45f3a35d29a903b8d9c10e96b0b1577dfffb7a14272635679d8e7e",
+    "sha256_in_prefix": "8ff19e212f45f3a35d29a903b8d9c10e96b0b1577dfffb7a14272635679d8e7e",
+    "size_in_bytes": 7134
+   },
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/RECORD",
+    "path_type": "hardlink",
+    "sha256": "cf6f3653958aa4e5bd9f39622d49ef33815ba7f8df813ea897e10982faa7c861",
+    "sha256_in_prefix": "cf6f3653958aa4e5bd9f39622d49ef33815ba7f8df813ea897e10982faa7c861",
+    "size_in_bytes": 11543
+   },
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/REQUESTED",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/WHEEL",
+    "path_type": "hardlink",
+    "sha256": "27fe15fe007e3ba63b3e7ea593dd4adbb25a22123eab4ed833927c51fcea95ae",
+    "sha256_in_prefix": "27fe15fe007e3ba63b3e7ea593dd4adbb25a22123eab4ed833927c51fcea95ae",
+    "size_in_bytes": 100
+   },
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/direct_url.json",
+    "path_type": "hardlink",
+    "sha256": "a495361a00198330834a3ce3aacb045f51b02f5a66a1c4351e735771a0c643df",
+    "sha256_in_prefix": "a495361a00198330834a3ce3aacb045f51b02f5a66a1c4351e735771a0c643df",
+    "size_in_bytes": 68
+   },
+   {
+    "_path": "Lib/site-packages/shapely-2.0.1.dist-info/top_level.txt",
+    "path_type": "hardlink",
+    "sha256": "7f173950828a95da4a3f7971d9dbcce51de159e2b0966556ebe9df8a4af7894d",
+    "sha256_in_prefix": "7f173950828a95da4a3f7971d9dbcce51de159e2b0966556ebe9df8a4af7894d",
+    "size_in_bytes": 8
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "20258f5c54b7c22421ed887b6002afe381210cdd36f1a67c4ddec7076da4bced",
+    "sha256_in_prefix": "20258f5c54b7c22421ed887b6002afe381210cdd36f1a67c4ddec7076da4bced",
+    "size_in_bytes": 938
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "0dd5285a9e5c2fad1f6ab5ef6610cd5e5e0ef336e0ca888942e07e19dff24542",
+    "sha256_in_prefix": "0dd5285a9e5c2fad1f6ab5ef6610cd5e5e0ef336e0ca888942e07e19dff24542",
+    "size_in_bytes": 906
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/_enum.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "51610d00fdd0f16dd565658d0d39c4324afe997d92633aaa4128f2203b4c2e35",
+    "sha256_in_prefix": "51610d00fdd0f16dd565658d0d39c4324afe997d92633aaa4128f2203b4c2e35",
+    "size_in_bytes": 1096
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/_geometry.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "748073be051c3d63a741fc20676ade5f487597d703afc24cafa808756b8dcf29",
+    "sha256_in_prefix": "748073be051c3d63a741fc20676ade5f487597d703afc24cafa808756b8dcf29",
+    "size_in_bytes": 25310
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/_ragged_array.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "aba93d9d023e80e6e62ee76940121ebeeeaa83060d9b406023d0ddb4f7ed540d",
+    "sha256_in_prefix": "aba93d9d023e80e6e62ee76940121ebeeeaa83060d9b406023d0ddb4f7ed540d",
+    "size_in_bytes": 12864
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/_version.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "ec221ea55de3023c9d6e19128368c95f9fa20c7598f5de9ec896192b7e66f29c",
+    "sha256_in_prefix": "ec221ea55de3023c9d6e19128368c95f9fa20c7598f5de9ec896192b7e66f29c",
+    "size_in_bytes": 452
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/affinity.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "5dbd797f646a269fa094fb9dc5ef5b40a66e881762e59eceb578392d9c2dcf87",
+    "sha256_in_prefix": "5dbd797f646a269fa094fb9dc5ef5b40a66e881762e59eceb578392d9c2dcf87",
+    "size_in_bytes": 6874
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/constructive.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "c5c3741b5adbb96fcf3de0ccc8287dbef4976f7ee38179e4619d2d12033a70a3",
+    "sha256_in_prefix": "c5c3741b5adbb96fcf3de0ccc8287dbef4976f7ee38179e4619d2d12033a70a3",
+    "size_in_bytes": 36836
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/coordinates.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "1245b6deb0ae080b03813729af125b23ab45620330c98abe781990da8080788d",
+    "sha256_in_prefix": "1245b6deb0ae080b03813729af125b23ab45620330c98abe781990da8080788d",
+    "size_in_bytes": 6706
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/coords.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "71b0d322d02fc4efcaa4639f564114c978c56da70157f117000814b10011256c",
+    "sha256_in_prefix": "71b0d322d02fc4efcaa4639f564114c978c56da70157f117000814b10011256c",
+    "size_in_bytes": 2085
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/creation.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "545262f5cafed0aca9248e37b6289c54a55b48e3275368037f4fdf45f6738acf",
+    "sha256_in_prefix": "545262f5cafed0aca9248e37b6289c54a55b48e3275368037f4fdf45f6738acf",
+    "size_in_bytes": 19640
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/decorators.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "0097df6c2f0262bbb29d9829b2cf063788d98f57b5401982802d50274f3d31ca",
+    "sha256_in_prefix": "0097df6c2f0262bbb29d9829b2cf063788d98f57b5401982802d50274f3d31ca",
+    "size_in_bytes": 2966
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/errors.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "3702fe60a07e055393cf431179bebbec83a8f53fbdfbd80b00d6555c061fc3a2",
+    "sha256_in_prefix": "3702fe60a07e055393cf431179bebbec83a8f53fbdfbd80b00d6555c061fc3a2",
+    "size_in_bytes": 3105
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/geos.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "5e2c8b0a5ecb592565d25970743378d246ce7891c7b5d538a5bcdc8c06ffec17",
+    "sha256_in_prefix": "5e2c8b0a5ecb592565d25970743378d246ce7891c7b5d538a5bcdc8c06ffec17",
+    "size_in_bytes": 326
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/io.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "68a5a431eba658ae3fe12c2692f463978501bc833a43f741968d42766cd1defe",
+    "sha256_in_prefix": "68a5a431eba658ae3fe12c2692f463978501bc833a43f741968d42766cd1defe",
+    "size_in_bytes": 12038
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/linear.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "8e8472cd4a751b7af6b6a07b68b4d1c1cfa5601a34b7ba987897beae2a45592b",
+    "sha256_in_prefix": "8e8472cd4a751b7af6b6a07b68b4d1c1cfa5601a34b7ba987897beae2a45592b",
+    "size_in_bytes": 7594
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/measurement.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "6a0c6367163f4d6f9d62f8de60f59c631d7227a8cb3548d4e9b9a92149c8b59e",
+    "sha256_in_prefix": "6a0c6367163f4d6f9d62f8de60f59c631d7227a8cb3548d4e9b9a92149c8b59e",
+    "size_in_bytes": 10212
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/ops.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "6195a883c839339b0200b11494590dccb9e9a1ef4f2e59af39aac5f010159dad",
+    "sha256_in_prefix": "6195a883c839339b0200b11494590dccb9e9a1ef4f2e59af39aac5f010159dad",
+    "size_in_bytes": 22086
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/plotting.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "a833b8153813b676528ad2c4ea61eff88f68e092796915db6277697ae4d3eea1",
+    "sha256_in_prefix": "a833b8153813b676528ad2c4ea61eff88f68e092796915db6277697ae4d3eea1",
+    "size_in_bytes": 6363
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/predicates.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "2b4c88c65ed5a71e8ec5ffd2a05ccb7fa803931fe623fac9c426cdea9c233528",
+    "sha256_in_prefix": "2b4c88c65ed5a71e8ec5ffd2a05ccb7fa803931fe623fac9c426cdea9c233528",
+    "size_in_bytes": 35312
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/prepared.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "b68cfb2a6fcca44dde8b779b7994b46a2a494d1c0335629c01195f5e5c90c866",
+    "sha256_in_prefix": "b68cfb2a6fcca44dde8b779b7994b46a2a494d1c0335629c01195f5e5c90c866",
+    "size_in_bytes": 3188
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/set_operations.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "c6c12288f89291cb93e6c25007aef0a1a9024335a875d4d64e083ea51c8e2900",
+    "sha256_in_prefix": "c6c12288f89291cb93e6c25007aef0a1a9024335a875d4d64e083ea51c8e2900",
+    "size_in_bytes": 16354
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/speedups.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "cc8d811c189787b1409192e466501e6200dcca2512098610ba4ada96690401c5",
+    "sha256_in_prefix": "cc8d811c189787b1409192e466501e6200dcca2512098610ba4ada96690401c5",
+    "size_in_bytes": 921
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/strtree.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "a9eaeee58b0736348f0b82bfbbfafde1886f9f22e3cc7ad6f7133ab395aeaac6",
+    "sha256_in_prefix": "a9eaeee58b0736348f0b82bfbbfafde1886f9f22e3cc7ad6f7133ab395aeaac6",
+    "size_in_bytes": 19222
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/testing.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "966bd6b44413c2dadd5062557e8a07c13b657a92af9fbad214972ea9476137e6",
+    "sha256_in_prefix": "966bd6b44413c2dadd5062557e8a07c13b657a92af9fbad214972ea9476137e6",
+    "size_in_bytes": 4395
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/validation.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "31b3bf8341db68a2499440b9291e9d6e98d0027df4fa2cc8edf851a81e0868c1",
+    "sha256_in_prefix": "31b3bf8341db68a2499440b9291e9d6e98d0027df4fa2cc8edf851a81e0868c1",
+    "size_in_bytes": 1587
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/wkb.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "aeb3a5a6977a18c51cc6a935d47f4efaf2b85bcea39cdad505b3f4779e9077e5",
+    "sha256_in_prefix": "aeb3a5a6977a18c51cc6a935d47f4efaf2b85bcea39cdad505b3f4779e9077e5",
+    "size_in_bytes": 2019
+   },
+   {
+    "_path": "Lib/site-packages/shapely/__pycache__/wkt.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "74e12ee0f02c9b44b262346f74043b2a4ed2819cd401e89057457f68151117af",
+    "sha256_in_prefix": "74e12ee0f02c9b44b262346f74043b2a4ed2819cd401e89057457f68151117af",
+    "size_in_bytes": 2309
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_enum.py",
+    "path_type": "hardlink",
+    "sha256": "48bbaf3ace38d2d57cc834466e247c974004d962e6b35462f19ebaea10d910e5",
+    "sha256_in_prefix": "48bbaf3ace38d2d57cc834466e247c974004d962e6b35462f19ebaea10d910e5",
+    "size_in_bytes": 713
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_geometry.py",
+    "path_type": "hardlink",
+    "sha256": "bcde2c99438c63884efdb73c36f245a68878a48b0496edea858b851114481ce9",
+    "sha256_in_prefix": "bcde2c99438c63884efdb73c36f245a68878a48b0496edea858b851114481ce9",
+    "size_in_bytes": 25205
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_geometry_helpers.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "17c2aadbc48e82f050ce6f95ee19557a03835388249fb98efeb47af59ede5e3f",
+    "sha256_in_prefix": "17c2aadbc48e82f050ce6f95ee19557a03835388249fb98efeb47af59ede5e3f",
+    "size_in_bytes": 179712
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_geos.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "54df4425b7420f61a832bb9360591dedc6c5dc0604df6ade4be9303e573281e0",
+    "sha256_in_prefix": "54df4425b7420f61a832bb9360591dedc6c5dc0604df6ade4be9303e573281e0",
+    "size_in_bytes": 31232
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_geos.pxd",
+    "path_type": "hardlink",
+    "sha256": "ce3e38f0ef16ef79877238ce6b73793401cecf9ba3b5dabe7fdcf0685f55c73c",
+    "sha256_in_prefix": "ce3e38f0ef16ef79877238ce6b73793401cecf9ba3b5dabe7fdcf0685f55c73c",
+    "size_in_bytes": 2889
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_pygeos_api.pxd",
+    "path_type": "hardlink",
+    "sha256": "8cfee2e8904dd87a4e9fe6f26defb61cd06c850ab8aa6c4e992d384f4c80ddba",
+    "sha256_in_prefix": "8cfee2e8904dd87a4e9fe6f26defb61cd06c850ab8aa6c4e992d384f4c80ddba",
+    "size_in_bytes": 1518
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_ragged_array.py",
+    "path_type": "hardlink",
+    "sha256": "71ff42f971ad4841df8c9215b157a37fce07939c48fc04635ae94e3e0e845f30",
+    "sha256_in_prefix": "71ff42f971ad4841df8c9215b157a37fce07939c48fc04635ae94e3e0e845f30",
+    "size_in_bytes": 16447
+   },
+   {
+    "_path": "Lib/site-packages/shapely/_version.py",
+    "path_type": "hardlink",
+    "sha256": "3efb907077e5d47a15287719f8cbe5a7a03799a08dbfe40371440a563b9fbf8b",
+    "sha256_in_prefix": "3efb907077e5d47a15287719f8cbe5a7a03799a08dbfe40371440a563b9fbf8b",
+    "size_in_bytes": 518
+   },
+   {
+    "_path": "Lib/site-packages/shapely/affinity.py",
+    "path_type": "hardlink",
+    "sha256": "529f6608c22d54614940ce42cd35cdf0365f0d19970e9e070cbd6bbac14c4618",
+    "sha256_in_prefix": "529f6608c22d54614940ce42cd35cdf0365f0d19970e9e070cbd6bbac14c4618",
+    "size_in_bytes": 7644
+   },
+   {
+    "_path": "Lib/site-packages/shapely/algorithms/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/shapely/algorithms/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "35b4effe310b5ef730b878a2feab3924bb95cc42c0d661afd216895bbbd5d7fb",
+    "sha256_in_prefix": "35b4effe310b5ef730b878a2feab3924bb95cc42c0d661afd216895bbbd5d7fb",
+    "size_in_bytes": 139
+   },
+   {
+    "_path": "Lib/site-packages/shapely/algorithms/__pycache__/cga.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "443abaeec256315a117194ba1429392790d676828194bec3e234b519cfe17b7b",
+    "sha256_in_prefix": "443abaeec256315a117194ba1429392790d676828194bec3e234b519cfe17b7b",
+    "size_in_bytes": 987
+   },
+   {
+    "_path": "Lib/site-packages/shapely/algorithms/__pycache__/polylabel.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "96d08b793ab7da1ece517f3d9c056de4cc032e2e8eef0ce475177e829a927d52",
+    "sha256_in_prefix": "96d08b793ab7da1ece517f3d9c056de4cc032e2e8eef0ce475177e829a927d52",
+    "size_in_bytes": 3993
+   },
+   {
+    "_path": "Lib/site-packages/shapely/algorithms/cga.py",
+    "path_type": "hardlink",
+    "sha256": "1874012c5235129abe663f7644edcaf3261169da35c4d06cad2e1d8dac28d3af",
+    "sha256_in_prefix": "1874012c5235129abe663f7644edcaf3261169da35c4d06cad2e1d8dac28d3af",
+    "size_in_bytes": 625
+   },
+   {
+    "_path": "Lib/site-packages/shapely/algorithms/polylabel.py",
+    "path_type": "hardlink",
+    "sha256": "420490a353f81a966a462f736e7528eebb85e1a1848e8be3989568aa8273abd9",
+    "sha256_in_prefix": "420490a353f81a966a462f736e7528eebb85e1a1848e8be3989568aa8273abd9",
+    "size_in_bytes": 4680
+   },
+   {
+    "_path": "Lib/site-packages/shapely/constructive.py",
+    "path_type": "hardlink",
+    "sha256": "5629460aadea162a5f31c93f76a5a8317d010a65c7339fcdc08cdacabdbbdd5e",
+    "sha256_in_prefix": "5629460aadea162a5f31c93f76a5a8317d010a65c7339fcdc08cdacabdbbdd5e",
+    "size_in_bytes": 37397
+   },
+   {
+    "_path": "Lib/site-packages/shapely/coordinates.py",
+    "path_type": "hardlink",
+    "sha256": "2e0d6e0fe8d46763e03f3e8c4a377b72ba6b134becbdb3883b9b9500e6a8f32a",
+    "sha256_in_prefix": "2e0d6e0fe8d46763e03f3e8c4a377b72ba6b134becbdb3883b9b9500e6a8f32a",
+    "size_in_bytes": 7214
+   },
+   {
+    "_path": "Lib/site-packages/shapely/coords.py",
+    "path_type": "hardlink",
+    "sha256": "83c5ad88c051aef97c9a9aa679618764127962438a8d6293e6d6673d797ec7aa",
+    "sha256_in_prefix": "83c5ad88c051aef97c9a9aa679618764127962438a8d6293e6d6673d797ec7aa",
+    "size_in_bytes": 1570
+   },
+   {
+    "_path": "Lib/site-packages/shapely/creation.py",
+    "path_type": "hardlink",
+    "sha256": "9fe1d785c9e596664e7653af47f44777d187ed1271734426e660ee3b163ac5d4",
+    "sha256_in_prefix": "9fe1d785c9e596664e7653af47f44777d187ed1271734426e660ee3b163ac5d4",
+    "size_in_bytes": 20835
+   },
+   {
+    "_path": "Lib/site-packages/shapely/decorators.py",
+    "path_type": "hardlink",
+    "sha256": "786c20855d0e64728bdf5a9d92afdef19cfe90dff70e3a0bc24b613e069dba07",
+    "sha256_in_prefix": "786c20855d0e64728bdf5a9d92afdef19cfe90dff70e3a0bc24b613e069dba07",
+    "size_in_bytes": 2542
+   },
+   {
+    "_path": "Lib/site-packages/shapely/errors.py",
+    "path_type": "hardlink",
+    "sha256": "c3bef237909c5cb732d236666012b4619ff87f4857f80eeaa91a0644a92cd577",
+    "sha256_in_prefix": "c3bef237909c5cb732d236666012b4619ff87f4857f80eeaa91a0644a92cd577",
+    "size_in_bytes": 2455
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "5d1cae469ffb42923adfbe8b7e17e5bb0ed49404639cd58a7ac3303782a5f676",
+    "sha256_in_prefix": "5d1cae469ffb42923adfbe8b7e17e5bb0ed49404639cd58a7ac3303782a5f676",
+    "size_in_bytes": 619
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "45c0a6f430b9d7bb3ef6f767b2e98e65e64f542510cdc5c5c4ce9c1752962d03",
+    "sha256_in_prefix": "45c0a6f430b9d7bb3ef6f767b2e98e65e64f542510cdc5c5c4ce9c1752962d03",
+    "size_in_bytes": 737
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/base.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "6f036c76a1febf31373b3da48326ab25afdfb28e517a08a4db458ba1dc0f4974",
+    "sha256_in_prefix": "6f036c76a1febf31373b3da48326ab25afdfb28e517a08a4db458ba1dc0f4974",
+    "size_in_bytes": 34592
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/collection.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "addb6e5c5ff4bb4a3b989b8634588b70bc43aa7cb09775c022e8929edd353497",
+    "sha256_in_prefix": "addb6e5c5ff4bb4a3b989b8634588b70bc43aa7cb09775c022e8929edd353497",
+    "size_in_bytes": 1687
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/conftest.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "4cd69c4d04881043a5934bcbd3d4ca917ac30395858c082694a56500872d4d37",
+    "sha256_in_prefix": "4cd69c4d04881043a5934bcbd3d4ca917ac30395858c082694a56500872d4d37",
+    "size_in_bytes": 425
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/geo.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "daa63157822852f2c6d96f35e7689e552b78a2dae6963d68dab1dca1227ad040",
+    "sha256_in_prefix": "daa63157822852f2c6d96f35e7689e552b78a2dae6963d68dab1dca1227ad040",
+    "size_in_bytes": 3800
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/linestring.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "d31dcaf2656279374089f70ebb2ddd696ae42d7dc0651aba64ed1e8041f45fbf",
+    "sha256_in_prefix": "d31dcaf2656279374089f70ebb2ddd696ae42d7dc0651aba64ed1e8041f45fbf",
+    "size_in_bytes": 6514
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/multilinestring.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "7899aeffdd7f67c5fe016a8456248199ff346e0e9d9e298e3960b34e6210b3b8",
+    "sha256_in_prefix": "7899aeffdd7f67c5fe016a8456248199ff346e0e9d9e298e3960b34e6210b3b8",
+    "size_in_bytes": 3239
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/multipoint.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "ead3d45b7e4767047b2f707e734bdd500fca072145779b3baa8482f0769c4110",
+    "sha256_in_prefix": "ead3d45b7e4767047b2f707e734bdd500fca072145779b3baa8482f0769c4110",
+    "size_in_bytes": 3036
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/multipolygon.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "1082964b0626eb2fe5f100a12bec637f0e36e6609a6985f39074c039ac84df49",
+    "sha256_in_prefix": "1082964b0626eb2fe5f100a12bec637f0e36e6609a6985f39074c039ac84df49",
+    "size_in_bytes": 3587
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/point.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "48877f69c255bc7e11efa9254776186688da576ae9b86487d5df16e3af66484f",
+    "sha256_in_prefix": "48877f69c255bc7e11efa9254776186688da576ae9b86487d5df16e3af66484f",
+    "size_in_bytes": 4221
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/__pycache__/polygon.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "399a2c7e4e50a52f8727d9c206b12f146c28dc32275741f16986195a7cfa1c91",
+    "sha256_in_prefix": "399a2c7e4e50a52f8727d9c206b12f146c28dc32275741f16986195a7cfa1c91",
+    "size_in_bytes": 10483
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/base.py",
+    "path_type": "hardlink",
+    "sha256": "28c1bf67d7f991f3e31497be094519365cc76ed4aa8dcd10603b17251d53a4ed",
+    "sha256_in_prefix": "28c1bf67d7f991f3e31497be094519365cc76ed4aa8dcd10603b17251d53a4ed",
+    "size_in_bytes": 33190
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/collection.py",
+    "path_type": "hardlink",
+    "sha256": "b4e31edad2e5ff0dd7977a475e63224c473363d04296d2d06267e439d063febe",
+    "sha256_in_prefix": "b4e31edad2e5ff0dd7977a475e63224c473363d04296d2d06267e439d063febe",
+    "size_in_bytes": 1599
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/conftest.py",
+    "path_type": "hardlink",
+    "sha256": "54366e893f9575694234d8af4d113e3bcd0a5c45e3ce3b2d0eb50079ec1a0f79",
+    "sha256_in_prefix": "54366e893f9575694234d8af4d113e3bcd0a5c45e3ce3b2d0eb50079ec1a0f79",
+    "size_in_bytes": 208
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/geo.py",
+    "path_type": "hardlink",
+    "sha256": "03175986187c9f034184b30b8986fd3df01be0fec439a28b434e241a0f38f759",
+    "sha256_in_prefix": "03175986187c9f034184b30b8986fd3df01be0fec439a28b434e241a0f38f759",
+    "size_in_bytes": 3987
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/linestring.py",
+    "path_type": "hardlink",
+    "sha256": "5a5d7230a9922f4ce2017f90260c9b9767a483fd68d6c6020ce948ed9b02edc9",
+    "sha256_in_prefix": "5a5d7230a9922f4ce2017f90260c9b9767a483fd68d6c6020ce948ed9b02edc9",
+    "size_in_bytes": 6786
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/multilinestring.py",
+    "path_type": "hardlink",
+    "sha256": "b88e823fa76cfde7d8f43cbf6ba40b93289934022231d36927663b219279855a",
+    "sha256_in_prefix": "b88e823fa76cfde7d8f43cbf6ba40b93289934022231d36927663b219279855a",
+    "size_in_bytes": 2796
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/multipoint.py",
+    "path_type": "hardlink",
+    "sha256": "ec9af16faf5ae739401059b251f982462231103f13f2087284a84bb1264d8d13",
+    "sha256_in_prefix": "ec9af16faf5ae739401059b251f982462231103f13f2087284a84bb1264d8d13",
+    "size_in_bytes": 2683
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/multipolygon.py",
+    "path_type": "hardlink",
+    "sha256": "8c38183f70225d42d746c734e1e5a76b3772df91a4ce07b0ffb456b23824a98e",
+    "sha256_in_prefix": "8c38183f70225d42d746c734e1e5a76b3772df91a4ce07b0ffb456b23824a98e",
+    "size_in_bytes": 3752
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/point.py",
+    "path_type": "hardlink",
+    "sha256": "3698a4dc2533bdbc677d117b07165b04173bee0fd1e35aec1bbe091a3d70861a",
+    "sha256_in_prefix": "3698a4dc2533bdbc677d117b07165b04173bee0fd1e35aec1bbe091a3d70861a",
+    "size_in_bytes": 4183
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geometry/polygon.py",
+    "path_type": "hardlink",
+    "sha256": "ade6c144933e76444e042e5b6942df1f3779407fbcbdcc5521a938a933b843ea",
+    "sha256_in_prefix": "ade6c144933e76444e042e5b6942df1f3779407fbcbdcc5521a938a933b843ea",
+    "size_in_bytes": 10379
+   },
+   {
+    "_path": "Lib/site-packages/shapely/geos.py",
+    "path_type": "hardlink",
+    "sha256": "c4be537a38b28f0d6def2e75a5904db5caf16199f89bc1b5ab7f6ab61c62d919",
+    "sha256_in_prefix": "c4be537a38b28f0d6def2e75a5904db5caf16199f89bc1b5ab7f6ab61c62d919",
+    "size_in_bytes": 222
+   },
+   {
+    "_path": "Lib/site-packages/shapely/io.py",
+    "path_type": "hardlink",
+    "sha256": "5c00f115c145445288518f60f4ddbedb72c20e92f4a494bfaaa56ef7c53a550d",
+    "sha256_in_prefix": "5c00f115c145445288518f60f4ddbedb72c20e92f4a494bfaaa56ef7c53a550d",
+    "size_in_bytes": 13700
+   },
+   {
+    "_path": "Lib/site-packages/shapely/lib.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "d2dcc9bd24b4b768f7f552e1b8f1c5ab16ea83e780d4322d36627100dddde563",
+    "sha256_in_prefix": "d2dcc9bd24b4b768f7f552e1b8f1c5ab16ea83e780d4322d36627100dddde563",
+    "size_in_bytes": 140288
+   },
+   {
+    "_path": "Lib/site-packages/shapely/linear.py",
+    "path_type": "hardlink",
+    "sha256": "7f20cab9eaa9f09eb9af955f846834794cf75577ed61ebe565ae132e88015448",
+    "sha256_in_prefix": "7f20cab9eaa9f09eb9af955f846834794cf75577ed61ebe565ae132e88015448",
+    "size_in_bytes": 7602
+   },
+   {
+    "_path": "Lib/site-packages/shapely/measurement.py",
+    "path_type": "hardlink",
+    "sha256": "2280142db1948577ae2b9cc1b8f1159556e2bbe57cf1b3f326eeb2fc1ba36118",
+    "sha256_in_prefix": "2280142db1948577ae2b9cc1b8f1159556e2bbe57cf1b3f326eeb2fc1ba36118",
+    "size_in_bytes": 10299
+   },
+   {
+    "_path": "Lib/site-packages/shapely/ops.py",
+    "path_type": "hardlink",
+    "sha256": "c2f43371df73d8c320b2495bc1ff9135b1b2add24030f21c2eec96d7cc99124d",
+    "sha256_in_prefix": "c2f43371df73d8c320b2495bc1ff9135b1b2add24030f21c2eec96d7cc99124d",
+    "size_in_bytes": 26553
+   },
+   {
+    "_path": "Lib/site-packages/shapely/plotting.py",
+    "path_type": "hardlink",
+    "sha256": "0de216403ffcb0a83f7e631bd6f4a55e37178514617dbe70d7337ddcc36687f6",
+    "sha256_in_prefix": "0de216403ffcb0a83f7e631bd6f4a55e37178514617dbe70d7337ddcc36687f6",
+    "size_in_bytes": 6165
+   },
+   {
+    "_path": "Lib/site-packages/shapely/predicates.py",
+    "path_type": "hardlink",
+    "sha256": "a0781d145dd118d2244f709ac0597a39bbf97ba0404d308b10647ddb370f33e1",
+    "sha256_in_prefix": "a0781d145dd118d2244f709ac0597a39bbf97ba0404d308b10647ddb370f33e1",
+    "size_in_bytes": 34816
+   },
+   {
+    "_path": "Lib/site-packages/shapely/prepared.py",
+    "path_type": "hardlink",
+    "sha256": "91c136f1d114dd16b21f27041fa34da74da71aaead54f44ad8a32c12b08bf059",
+    "sha256_in_prefix": "91c136f1d114dd16b21f27041fa34da74da71aaead54f44ad8a32c12b08bf059",
+    "size_in_bytes": 2402
+   },
+   {
+    "_path": "Lib/site-packages/shapely/set_operations.py",
+    "path_type": "hardlink",
+    "sha256": "0e99cfd663564d2382f9850f8f57215cd0a691379990b15a00ace586287bc8fe",
+    "sha256_in_prefix": "0e99cfd663564d2382f9850f8f57215cd0a691379990b15a00ace586287bc8fe",
+    "size_in_bytes": 18140
+   },
+   {
+    "_path": "Lib/site-packages/shapely/speedups.py",
+    "path_type": "hardlink",
+    "sha256": "57ba2528ba9a13f179889f9c48c59fca6405acbb0a8f8cd4c79bbfa86cd4bf15",
+    "sha256_in_prefix": "57ba2528ba9a13f179889f9c48c59fca6405acbb0a8f8cd4c79bbfa86cd4bf15",
+    "size_in_bytes": 948
+   },
+   {
+    "_path": "Lib/site-packages/shapely/strtree.py",
+    "path_type": "hardlink",
+    "sha256": "cacdb7bc0562f60f5f9a7a68b0d66fe44998af5301f92e7531de9c04fcf141e3",
+    "sha256_in_prefix": "cacdb7bc0562f60f5f9a7a68b0d66fe44998af5301f92e7531de9c04fcf141e3",
+    "size_in_bytes": 20356
+   },
+   {
+    "_path": "Lib/site-packages/shapely/testing.py",
+    "path_type": "hardlink",
+    "sha256": "ebfaf3969644eb58b08a10c03d350e0fef9df3ea9c0faa41ee4c869dafa9833b",
+    "sha256_in_prefix": "ebfaf3969644eb58b08a10c03d350e0fef9df3ea9c0faa41ee4c869dafa9833b",
+    "size_in_bytes": 6333
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "19a13b9994e5cf01ba2e719692515f20f8ea88978f281da0cbc6c1f8297f6c37",
+    "sha256_in_prefix": "19a13b9994e5cf01ba2e719692515f20f8ea88978f281da0cbc6c1f8297f6c37",
+    "size_in_bytes": 134
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/common.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "2230671ddbfa1897c947813b7a834102d78ba1f62d128592f05d1fbc79e4f980",
+    "sha256_in_prefix": "2230671ddbfa1897c947813b7a834102d78ba1f62d128592f05d1fbc79e4f980",
+    "size_in_bytes": 2513
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_constructive.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "9f3cdcdc8da755eb49b395937364b9c9a378a5bca440d1d1281a82c3cdf35ed8",
+    "sha256_in_prefix": "9f3cdcdc8da755eb49b395937364b9c9a378a5bca440d1d1281a82c3cdf35ed8",
+    "size_in_bytes": 22244
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_coordinates.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "19a99df12cebbd4d554a738d1c78607fca007ba16e485bee0a41f9b265cec309",
+    "sha256_in_prefix": "19a99df12cebbd4d554a738d1c78607fca007ba16e485bee0a41f9b265cec309",
+    "size_in_bytes": 8292
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_creation.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "a9e7c1e9c2d12bdf71484529e2fff112508069e2a1eb53343b74399e5944c5ac",
+    "sha256_in_prefix": "a9e7c1e9c2d12bdf71484529e2fff112508069e2a1eb53343b74399e5944c5ac",
+    "size_in_bytes": 14943
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_creation_indices.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "cb0f6141caba99e81f320642ad83733fb7bcb448dccc657ecd74e28b137e1834",
+    "sha256_in_prefix": "cb0f6141caba99e81f320642ad83733fb7bcb448dccc657ecd74e28b137e1834",
+    "size_in_bytes": 10653
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_geometry.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "dbeb41f9b2ce287e418a3166a27db60c5a1fc4cd2cb32f5a526b244a111fb08e",
+    "sha256_in_prefix": "dbeb41f9b2ce287e418a3166a27db60c5a1fc4cd2cb32f5a526b244a111fb08e",
+    "size_in_bytes": 19322
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_io.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "adac766fafb9b3e5fd8938f60240da771446f20bae907495eec1d69cbead91f0",
+    "sha256_in_prefix": "adac766fafb9b3e5fd8938f60240da771446f20bae907495eec1d69cbead91f0",
+    "size_in_bytes": 19756
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_linear.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "ff80c2659caca052c796d80da9715333e6c97c933466a390217899c375826591",
+    "sha256_in_prefix": "ff80c2659caca052c796d80da9715333e6c97c933466a390217899c375826591",
+    "size_in_bytes": 6841
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_measurement.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "5e9d83d512ee17113e61f0aadae8dea1715dfc24411930bd7cb519663ba7c364",
+    "sha256_in_prefix": "5e9d83d512ee17113e61f0aadae8dea1715dfc24411930bd7cb519663ba7c364",
+    "size_in_bytes": 9209
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_misc.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "29e294132e8b368e529d4e6c92eaf373c3fc567789cb47bdaa838dc39578acdf",
+    "sha256_in_prefix": "29e294132e8b368e529d4e6c92eaf373c3fc567789cb47bdaa838dc39578acdf",
+    "size_in_bytes": 5633
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_plotting.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "a992642999ca42bc01fbcdf4c64462680598f1c08b0838259a953c13074520d4",
+    "sha256_in_prefix": "a992642999ca42bc01fbcdf4c64462680598f1c08b0838259a953c13074520d4",
+    "size_in_bytes": 3663
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_predicates.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "c033a9238cdacbfc5dfe5091f8c030e623cdb49ebc17ec4eb0f63da72ac27fde",
+    "sha256_in_prefix": "c033a9238cdacbfc5dfe5091f8c030e623cdb49ebc17ec4eb0f63da72ac27fde",
+    "size_in_bytes": 10008
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_ragged_array.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "0816c305b53fbf3abb31fc58461dd106b93f2c192cd863e6e4bb6b87a7b51250",
+    "sha256_in_prefix": "0816c305b53fbf3abb31fc58461dd106b93f2c192cd863e6e4bb6b87a7b51250",
+    "size_in_bytes": 7585
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_set_operations.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "23173a6ca05fb4b1df8f528cf66d422e90f2341c51787a6f94a7a172b415e938",
+    "sha256_in_prefix": "23173a6ca05fb4b1df8f528cf66d422e90f2341c51787a6f94a7a172b415e938",
+    "size_in_bytes": 11307
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_strtree.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "a478391fd7a6e7c25e90a42ecd606f083d3c7035e6ef7fb63ccb63941fcd6609",
+    "sha256_in_prefix": "a478391fd7a6e7c25e90a42ecd606f083d3c7035e6ef7fb63ccb63941fcd6609",
+    "size_in_bytes": 38669
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/__pycache__/test_testing.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "7a3b4b93b2321784ba203f58790dda1f44394496abb5a09d778c95bcfa2f656e",
+    "sha256_in_prefix": "7a3b4b93b2321784ba203f58790dda1f44394496abb5a09d778c95bcfa2f656e",
+    "size_in_bytes": 3041
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/common.py",
+    "path_type": "hardlink",
+    "sha256": "ef3147486614bbb71808edf4bc412717ef9141835c0dc5c8a07c208c71bc257d",
+    "sha256_in_prefix": "ef3147486614bbb71808edf4bc412717ef9141835c0dc5c8a07c208c71bc257d",
+    "size_in_bytes": 2575
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "43424fc34b14033cc75b198cf12e812e9f50770d0bb306ce6281ffcd82e54301",
+    "sha256_in_prefix": "43424fc34b14033cc75b198cf12e812e9f50770d0bb306ce6281ffcd82e54301",
+    "size_in_bytes": 143
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_collection.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "2d9cf535119c2f79197d4d1032f1b45b1902dcd141adeaa0bb9171c968584aac",
+    "sha256_in_prefix": "2d9cf535119c2f79197d4d1032f1b45b1902dcd141adeaa0bb9171c968584aac",
+    "size_in_bytes": 2531
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_coords.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "f9f181ac31da3dbb1d80c8768a3c6648c0e97477f194a2edcdbe1e69b98afad8",
+    "sha256_in_prefix": "f9f181ac31da3dbb1d80c8768a3c6648c0e97477f194a2edcdbe1e69b98afad8",
+    "size_in_bytes": 4387
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_decimal.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "a7280ce56e2ede31b270f60b34b1b22ceecee91c80bab7f9a723124b05fe4d8b",
+    "sha256_in_prefix": "a7280ce56e2ede31b270f60b34b1b22ceecee91c80bab7f9a723124b05fe4d8b",
+    "size_in_bytes": 2050
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_emptiness.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "2cf822c37295ff3baa57480f64c03a15477f7fe27094f62e5badbd8bdfed6179",
+    "sha256_in_prefix": "2cf822c37295ff3baa57480f64c03a15477f7fe27094f62e5badbd8bdfed6179",
+    "size_in_bytes": 3728
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_format.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "40c32d04339d0e9b52355e32311883418920aac7f192c78d657ed73e910f8732",
+    "sha256_in_prefix": "40c32d04339d0e9b52355e32311883418920aac7f192c78d657ed73e910f8732",
+    "size_in_bytes": 3076
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_geometry_base.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "d260c47501a36f0754cddf4abbd44d7cd3e657f9d121c40197c902bf135eb50e",
+    "sha256_in_prefix": "d260c47501a36f0754cddf4abbd44d7cd3e657f9d121c40197c902bf135eb50e",
+    "size_in_bytes": 8520
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_hash.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "7d9ee31fd5653d826ff1a808ab7388fa79e859cfecede53412f6c3b49d70fc81",
+    "sha256_in_prefix": "7d9ee31fd5653d826ff1a808ab7388fa79e859cfecede53412f6c3b49d70fc81",
+    "size_in_bytes": 782
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_linestring.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "5644742ebac3473e17e12b50f7efb2b12385851d3c97237579f873721951158e",
+    "sha256_in_prefix": "5644742ebac3473e17e12b50f7efb2b12385851d3c97237579f873721951158e",
+    "size_in_bytes": 6804
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multi.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "dbff4dfd799856cceeeec0d87bc23f7bab84a42cf2af9aaeec2bab7498ded755",
+    "sha256_in_prefix": "dbff4dfd799856cceeeec0d87bc23f7bab84a42cf2af9aaeec2bab7498ded755",
+    "size_in_bytes": 662
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multilinestring.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "fe231a2bfa4e105c639c02929f0d3b4ffbcf5446c2dcf7747895424b5d47bfa0",
+    "sha256_in_prefix": "fe231a2bfa4e105c639c02929f0d3b4ffbcf5446c2dcf7747895424b5d47bfa0",
+    "size_in_bytes": 2998
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multipoint.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "6ddc2e02a88bd5f624090d2891bd7118bf192be7cb3aa45d3d8529db0dc612c4",
+    "sha256_in_prefix": "6ddc2e02a88bd5f624090d2891bd7118bf192be7cb3aa45d3d8529db0dc612c4",
+    "size_in_bytes": 2957
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_multipolygon.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "d32ba4871111049f67dd2ad18673c57b0fba13663d1dd0a055a19ec1bc1a0e16",
+    "sha256_in_prefix": "d32ba4871111049f67dd2ad18673c57b0fba13663d1dd0a055a19ec1bc1a0e16",
+    "size_in_bytes": 2337
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_point.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "c73e3729fce91ea13c684e4e6faf9999e9ca50fae3fb99ef380f2f8c9229c69b",
+    "sha256_in_prefix": "c73e3729fce91ea13c684e4e6faf9999e9ca50fae3fb99ef380f2f8c9229c69b",
+    "size_in_bytes": 5099
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/__pycache__/test_polygon.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "78e730ea2fe8ac03de72464696a3f48c962c93ba4b8742b5e7cb7ca06c6ededc",
+    "sha256_in_prefix": "78e730ea2fe8ac03de72464696a3f48c962c93ba4b8742b5e7cb7ca06c6ededc",
+    "size_in_bytes": 13451
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_collection.py",
+    "path_type": "hardlink",
+    "sha256": "8f748f430bb0f8bd7852fb51dfe6450fb5437247ac3cfa0bedea91359719e482",
+    "sha256_in_prefix": "8f748f430bb0f8bd7852fb51dfe6450fb5437247ac3cfa0bedea91359719e482",
+    "size_in_bytes": 2230
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_coords.py",
+    "path_type": "hardlink",
+    "sha256": "448d2649c43e98bb55b9042c35fbcf7ccc0f2e0013703e8a8f797df8f8573fcd",
+    "sha256_in_prefix": "448d2649c43e98bb55b9042c35fbcf7ccc0f2e0013703e8a8f797df8f8573fcd",
+    "size_in_bytes": 2687
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_decimal.py",
+    "path_type": "hardlink",
+    "sha256": "c463e8059ee447a773a1741e56e7d9bf7a40f8313db00dcee136ee14fb1559d8",
+    "sha256_in_prefix": "c463e8059ee447a773a1741e56e7d9bf7a40f8313db00dcee136ee14fb1559d8",
+    "size_in_bytes": 2750
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_emptiness.py",
+    "path_type": "hardlink",
+    "sha256": "1483c7b1958b811a1e84aa6fa1ecc0b2a8e3cc99e8b0bef2d3c6be01b1e56c0e",
+    "sha256_in_prefix": "1483c7b1958b811a1e84aa6fa1ecc0b2a8e3cc99e8b0bef2d3c6be01b1e56c0e",
+    "size_in_bytes": 2362
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_format.py",
+    "path_type": "hardlink",
+    "sha256": "657012d12a25c12c7698b1692cf532be05489c39ee8ae69168a9f9db4648ef7f",
+    "sha256_in_prefix": "657012d12a25c12c7698b1692cf532be05489c39ee8ae69168a9f9db4648ef7f",
+    "size_in_bytes": 4318
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_geometry_base.py",
+    "path_type": "hardlink",
+    "sha256": "522cbbce3e164ae7f6cee346cb4940c77c07505745fbe212ecc81fa8b3ccd442",
+    "sha256_in_prefix": "522cbbce3e164ae7f6cee346cb4940c77c07505745fbe212ecc81fa8b3ccd442",
+    "size_in_bytes": 7848
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_hash.py",
+    "path_type": "hardlink",
+    "sha256": "12d43269152d4d420bf008828f2bd50b8291250fc4deeaabfb85a7fe8696f807",
+    "sha256_in_prefix": "12d43269152d4d420bf008828f2bd50b8291250fc4deeaabfb85a7fe8696f807",
+    "size_in_bytes": 673
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_linestring.py",
+    "path_type": "hardlink",
+    "sha256": "7bff3596f1a6a969bb193ff43afcc372895da013e3bbeee0fb4d736d4a521811",
+    "sha256_in_prefix": "7bff3596f1a6a969bb193ff43afcc372895da013e3bbeee0fb4d736d4a521811",
+    "size_in_bytes": 6339
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_multi.py",
+    "path_type": "hardlink",
+    "sha256": "49e8df2b23521f6edbc509cbc28b911e7c60ae5415e9e81ac4b0034781bd6416",
+    "sha256_in_prefix": "49e8df2b23521f6edbc509cbc28b911e7c60ae5415e9e81ac4b0034781bd6416",
+    "size_in_bytes": 304
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_multilinestring.py",
+    "path_type": "hardlink",
+    "sha256": "eb23a51d2fe4de26a03e20d40433a32909319b45b096d8d1874c7095295f06bb",
+    "sha256_in_prefix": "eb23a51d2fe4de26a03e20d40433a32909319b45b096d8d1874c7095295f06bb",
+    "size_in_bytes": 2814
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_multipoint.py",
+    "path_type": "hardlink",
+    "sha256": "4235177cb0cff4e5e16db84e9bc9887f45a4ddb3aac66451265648edae0c3b0f",
+    "sha256_in_prefix": "4235177cb0cff4e5e16db84e9bc9887f45a4ddb3aac66451265648edae0c3b0f",
+    "size_in_bytes": 2414
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_multipolygon.py",
+    "path_type": "hardlink",
+    "sha256": "399036aa1b1cbcd95f8b9203f807a464c38f6723c0370b0626b6fea93b600e82",
+    "sha256_in_prefix": "399036aa1b1cbcd95f8b9203f807a464c38f6723c0370b0626b6fea93b600e82",
+    "size_in_bytes": 3619
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_point.py",
+    "path_type": "hardlink",
+    "sha256": "52cb5972e99f7a3aa076e78fe31ca135a5511869f05197c50b96d45f772f057d",
+    "sha256_in_prefix": "52cb5972e99f7a3aa076e78fe31ca135a5511869f05197c50b96d45f772f057d",
+    "size_in_bytes": 4676
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/geometry/test_polygon.py",
+    "path_type": "hardlink",
+    "sha256": "f7fff32337d7aea381920026a51fc51dad6e3244cff450dfbf8237cab8d7c359",
+    "sha256_in_prefix": "f7fff32337d7aea381920026a51fc51dad6e3244cff450dfbf8237cab8d7c359",
+    "size_in_bytes": 15293
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_constructive.py",
+    "path_type": "hardlink",
+    "sha256": "5c6e9b6ec14645f3475e0af1364b1394a4a37ea99bd936672d357cfcd023e254",
+    "sha256_in_prefix": "5c6e9b6ec14645f3475e0af1364b1394a4a37ea99bd936672d357cfcd023e254",
+    "size_in_bytes": 31893
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_coordinates.py",
+    "path_type": "hardlink",
+    "sha256": "c55638726af67d526d813a6bf32716c2c0d4ec0f76368077d5417cbe7ffc209f",
+    "sha256_in_prefix": "c55638726af67d526d813a6bf32716c2c0d4ec0f76368077d5417cbe7ffc209f",
+    "size_in_bytes": 9056
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_creation.py",
+    "path_type": "hardlink",
+    "sha256": "e1a178e3618b24b65574a5038dcfb16659980c12c5fd5ed30732102802701cc6",
+    "sha256_in_prefix": "e1a178e3618b24b65574a5038dcfb16659980c12c5fd5ed30732102802701cc6",
+    "size_in_bytes": 16408
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_creation_indices.py",
+    "path_type": "hardlink",
+    "sha256": "ed218795a2770bc5302c32b98a66daae549aa99c549e981c36b5760d7b99ac93",
+    "sha256_in_prefix": "ed218795a2770bc5302c32b98a66daae549aa99c549e981c36b5760d7b99ac93",
+    "size_in_bytes": 13386
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_geometry.py",
+    "path_type": "hardlink",
+    "sha256": "b827dd22b2a200d49231c89394a9b40b8591cb7b49afa18ddf1aa64aa27e33b8",
+    "sha256_in_prefix": "b827dd22b2a200d49231c89394a9b40b8591cb7b49afa18ddf1aa64aa27e33b8",
+    "size_in_bytes": 24505
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_io.py",
+    "path_type": "hardlink",
+    "sha256": "9e626a5059a88f8cb8b47eee967293021e93c2263752496e6809c6cf3c5d0730",
+    "sha256_in_prefix": "9e626a5059a88f8cb8b47eee967293021e93c2263752496e6809c6cf3c5d0730",
+    "size_in_bytes": 24783
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_linear.py",
+    "path_type": "hardlink",
+    "sha256": "3bbceeee77e11c963307b37bf116f33f68ddbec5df00b2bea52dbfe18c94ade4",
+    "sha256_in_prefix": "3bbceeee77e11c963307b37bf116f33f68ddbec5df00b2bea52dbfe18c94ade4",
+    "size_in_bytes": 7428
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_measurement.py",
+    "path_type": "hardlink",
+    "sha256": "2d0ae6a68999da427a6164872234cbced2f82228e469d719f00dfa91a673ac88",
+    "sha256_in_prefix": "2d0ae6a68999da427a6164872234cbced2f82228e469d719f00dfa91a673ac88",
+    "size_in_bytes": 10761
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_misc.py",
+    "path_type": "hardlink",
+    "sha256": "3ddaa264c6c2cfde0e18ebb403915a05dafe85a44e735c4ca6ba5eba20d9d8bd",
+    "sha256_in_prefix": "3ddaa264c6c2cfde0e18ebb403915a05dafe85a44e735c4ca6ba5eba20d9d8bd",
+    "size_in_bytes": 5207
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_plotting.py",
+    "path_type": "hardlink",
+    "sha256": "8d05f6d3d90ae8d6ece58c85e247690895c3ccf5ea5a75339ca5ca401777a360",
+    "sha256_in_prefix": "8d05f6d3d90ae8d6ece58c85e247690895c3ccf5ea5a75339ca5ca401777a360",
+    "size_in_bytes": 3615
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_predicates.py",
+    "path_type": "hardlink",
+    "sha256": "ce9798d6ca163ff19bde06e1643fa57de89316ccf488f898a8d9a5a593ebe9c9",
+    "sha256_in_prefix": "ce9798d6ca163ff19bde06e1643fa57de89316ccf488f898a8d9a5a593ebe9c9",
+    "size_in_bytes": 10968
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_ragged_array.py",
+    "path_type": "hardlink",
+    "sha256": "7b037351485925c09ffd2d062396a4e2987cd231b2bc12b312b9bfba4ed42165",
+    "sha256_in_prefix": "7b037351485925c09ffd2d062396a4e2987cd231b2bc12b312b9bfba4ed42165",
+    "size_in_bytes": 10603
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_set_operations.py",
+    "path_type": "hardlink",
+    "sha256": "3a9180ea1299c11793dfe31334899fca18e2d3efe00badcee207053ba52abdf1",
+    "sha256_in_prefix": "3a9180ea1299c11793dfe31334899fca18e2d3efe00badcee207053ba52abdf1",
+    "size_in_bytes": 15595
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_strtree.py",
+    "path_type": "hardlink",
+    "sha256": "c62c94f596aa80b05abb97721668dcc70922b971f09cfc46d5d85d82ea94eed1",
+    "sha256_in_prefix": "c62c94f596aa80b05abb97721668dcc70922b971f09cfc46d5d85d82ea94eed1",
+    "size_in_bytes": 73941
+   },
+   {
+    "_path": "Lib/site-packages/shapely/tests/test_testing.py",
+    "path_type": "hardlink",
+    "sha256": "97bb7eeae3dc3bb47da9a854354361893929454c0d7a78bbf1f7cc41556956ff",
+    "sha256_in_prefix": "97bb7eeae3dc3bb47da9a854354361893929454c0d7a78bbf1f7cc41556956ff",
+    "size_in_bytes": 3060
+   },
+   {
+    "_path": "Lib/site-packages/shapely/validation.py",
+    "path_type": "hardlink",
+    "sha256": "8112699af5f624b10b92d413feaafa3b6b6572b09fed224dcb46e00d222f69f0",
+    "sha256_in_prefix": "8112699af5f624b10b92d413feaafa3b6b6572b09fed224dcb46e00d222f69f0",
+    "size_in_bytes": 1433
+   },
+   {
+    "_path": "Lib/site-packages/shapely/vectorized/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "8f877d2f4236dccf38297907b83a8a85008462c818ec38ed3f39c9b936c556cf",
+    "sha256_in_prefix": "8f877d2f4236dccf38297907b83a8a85008462c818ec38ed3f39c9b936c556cf",
+    "size_in_bytes": 2249
+   },
+   {
+    "_path": "Lib/site-packages/shapely/vectorized/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "52cd1f56f4fd66c9a717654e30ef2aecc687d24bd82641d000cad58d0cd56ab6",
+    "sha256_in_prefix": "52cd1f56f4fd66c9a717654e30ef2aecc687d24bd82641d000cad58d0cd56ab6",
+    "size_in_bytes": 2351
+   },
+   {
+    "_path": "Lib/site-packages/shapely/wkb.py",
+    "path_type": "hardlink",
+    "sha256": "06eb899bd3435222ed3d632ed6997c755a71e00374316e9c0b237586fc83acf0",
+    "sha256_in_prefix": "06eb899bd3435222ed3d632ed6997c755a71e00374316e9c0b237586fc83acf0",
+    "size_in_bytes": 1912
+   },
+   {
+    "_path": "Lib/site-packages/shapely/wkt.py",
+    "path_type": "hardlink",
+    "sha256": "9033eb3d4b509d3adfb0474b8bb00fa81024228a9c51271cacad669a45973a4b",
+    "sha256_in_prefix": "9033eb3d4b509d3adfb0474b8bb00fa81024228a9c51271cacad669a45973a4b",
+    "size_in_bytes": 1947
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "shapely",
+ "sha256": "afe8f857b73207776d6086e9451cfb7f5db9c5c5e4144ed273d5e360e4fc9f3b",
+ "size": 392326,
+ "subdir": "win-64",
+ "timestamp": 1675080256000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/shapely-2.0.1-py39h7c5f289_0.conda",
+ "version": "2.0.1"
+}

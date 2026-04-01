@@ -1,0 +1,12 @@
+{
+  "platform": {
+    "ws_host": "223.2.34.8",
+    "ws_port": 30394,
+    "api_base": "http://223.2.34.8:31584/api/v1"
+  },
+  "user": {
+    "id": "USReykOUfWEtsssfTc1W",
+    "token": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjpbeyJhdXRob3JpdHkiOiJST0xFX1VTRVIifV0sInVzZXJuYW1lIjoia2l3aSIsInN1YiI6IlVTUmV5a09VZldFdHNzc2ZUYzFXIiwiaWF0IjoxNzc0ODcwMTgyLCJleHAiOjE3NzQ5NjAxODJ9.ToUQiIfrnpG7g8uZjxgcWuZq3OWidFZLEtUb98PPjJk"
+  }
+}
+ 

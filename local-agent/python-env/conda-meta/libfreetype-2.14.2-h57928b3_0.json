@@ -1,0 +1,31 @@
+{
+ "build": "h57928b3_0",
+ "build_number": 0,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "libfreetype6 >=2.14.2"
+ ],
+ "extracted_package_dir": "",
+ "files": [],
+ "fn": "libfreetype-2.14.2-h57928b3_0.conda",
+ "license": "GPL-2.0-only OR FTL",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "153d52fd0e4ba2a5bd5bb4f4afa41417",
+ "name": "libfreetype",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "427c3072b311e65bd3eae3fcb78f6847b15b2dbb173a8546424de56550b2abfb",
+ "size": 8404,
+ "subdir": "win-64",
+ "timestamp": 1772756167000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.14.2-h57928b3_0.conda",
+ "version": "2.14.2"
+}

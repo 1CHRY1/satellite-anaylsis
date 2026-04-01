@@ -1,0 +1,579 @@
+{
+ "build": "heca977f_2",
+ "build_number": 2,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [
+  "proj4 999999999999"
+ ],
+ "depends": [
+  "libcurl >=7.87.0,<9.0a0",
+  "libsqlite >=3.40.0,<4.0a0",
+  "libtiff >=4.5.0,<4.6.0a0",
+  "sqlite",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.2,<15",
+  "vs2015_runtime >=14.29.30139"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Library/bin/cct.exe",
+  "Library/bin/cs2cs.exe",
+  "Library/bin/geod.exe",
+  "Library/bin/gie.exe",
+  "Library/bin/invgeod.exe",
+  "Library/bin/invproj.exe",
+  "Library/bin/proj.exe",
+  "Library/bin/proj_9_1.dll",
+  "Library/bin/projinfo.exe",
+  "Library/bin/projsync.exe",
+  "Library/include/geodesic.h",
+  "Library/include/proj.h",
+  "Library/include/proj/common.hpp",
+  "Library/include/proj/coordinateoperation.hpp",
+  "Library/include/proj/coordinatesystem.hpp",
+  "Library/include/proj/crs.hpp",
+  "Library/include/proj/datum.hpp",
+  "Library/include/proj/io.hpp",
+  "Library/include/proj/metadata.hpp",
+  "Library/include/proj/nn.hpp",
+  "Library/include/proj/util.hpp",
+  "Library/include/proj_constants.h",
+  "Library/include/proj_experimental.h",
+  "Library/include/proj_symbol_rename.h",
+  "Library/lib/cmake/proj/proj-config-version.cmake",
+  "Library/lib/cmake/proj/proj-config.cmake",
+  "Library/lib/cmake/proj/proj-targets-release.cmake",
+  "Library/lib/cmake/proj/proj-targets.cmake",
+  "Library/lib/cmake/proj/proj4-targets-release.cmake",
+  "Library/lib/cmake/proj/proj4-targets.cmake",
+  "Library/lib/cmake/proj4/proj-targets-release.cmake",
+  "Library/lib/cmake/proj4/proj-targets.cmake",
+  "Library/lib/cmake/proj4/proj4-config-version.cmake",
+  "Library/lib/cmake/proj4/proj4-config.cmake",
+  "Library/lib/cmake/proj4/proj4-targets-release.cmake",
+  "Library/lib/cmake/proj4/proj4-targets.cmake",
+  "Library/lib/pkgconfig/proj.pc",
+  "Library/lib/proj.lib",
+  "Library/share/doc/proj/AUTHORS",
+  "Library/share/doc/proj/COPYING",
+  "Library/share/doc/proj/NEWS",
+  "Library/share/man/man1/cct.1",
+  "Library/share/man/man1/cs2cs.1",
+  "Library/share/man/man1/geod.1",
+  "Library/share/man/man1/gie.1",
+  "Library/share/man/man1/proj.1",
+  "Library/share/man/man1/projinfo.1",
+  "Library/share/man/man1/projsync.1",
+  "Library/share/proj/CH",
+  "Library/share/proj/GL27",
+  "Library/share/proj/ITRF2000",
+  "Library/share/proj/ITRF2008",
+  "Library/share/proj/ITRF2014",
+  "Library/share/proj/deformation_model.schema.json",
+  "Library/share/proj/nad.lst",
+  "Library/share/proj/nad27",
+  "Library/share/proj/nad83",
+  "Library/share/proj/other.extra",
+  "Library/share/proj/proj.db",
+  "Library/share/proj/proj.ini",
+  "Library/share/proj/projjson.schema.json",
+  "Library/share/proj/triangulation.schema.json",
+  "Library/share/proj/world",
+  "etc/conda/activate.d/proj4-activate.bat",
+  "etc/conda/activate.d/proj4-activate.sh",
+  "etc/conda/deactivate.d/proj4-deactivate.bat",
+  "etc/conda/deactivate.d/proj4-deactivate.sh"
+ ],
+ "fn": "proj-9.1.1-heca977f_2.conda",
+ "license": "MIT",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "eb88b5bc4d13493971408c3131022aec",
+ "name": "proj",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Library/bin/cct.exe",
+    "path_type": "hardlink",
+    "sha256": "0ae0ccaadbf0ce0d38839b9712a8a93bf4ba29fac413fc07f787be8bfe9a2b9a",
+    "sha256_in_prefix": "0ae0ccaadbf0ce0d38839b9712a8a93bf4ba29fac413fc07f787be8bfe9a2b9a",
+    "size_in_bytes": 52224
+   },
+   {
+    "_path": "Library/bin/cs2cs.exe",
+    "path_type": "hardlink",
+    "sha256": "4d0229585931d40ad2bcc362f81c4fa0e252d3256719e5f4f08a4fa8a6898a4b",
+    "sha256_in_prefix": "4d0229585931d40ad2bcc362f81c4fa0e252d3256719e5f4f08a4fa8a6898a4b",
+    "size_in_bytes": 43008
+   },
+   {
+    "_path": "Library/bin/geod.exe",
+    "path_type": "hardlink",
+    "sha256": "feee8f41f08395b263efa115a53bddb9d07f0fde7c1e4130a956cc5890f7fb8e",
+    "sha256_in_prefix": "feee8f41f08395b263efa115a53bddb9d07f0fde7c1e4130a956cc5890f7fb8e",
+    "size_in_bytes": 19968
+   },
+   {
+    "_path": "Library/bin/gie.exe",
+    "path_type": "hardlink",
+    "sha256": "a646b7f64b65a180b2ee7438bcfe7120c2228cb953c49f7e48d41348bfd00e19",
+    "sha256_in_prefix": "a646b7f64b65a180b2ee7438bcfe7120c2228cb953c49f7e48d41348bfd00e19",
+    "size_in_bytes": 40960
+   },
+   {
+    "_path": "Library/bin/invgeod.exe",
+    "path_type": "hardlink",
+    "sha256": "7854623b5db980f7a41feaf5d48e3124593e7c02fd0959235428069a33db6059",
+    "sha256_in_prefix": "7854623b5db980f7a41feaf5d48e3124593e7c02fd0959235428069a33db6059",
+    "size_in_bytes": 19968
+   },
+   {
+    "_path": "Library/bin/invproj.exe",
+    "path_type": "hardlink",
+    "sha256": "b0fd2c0af3ef5bbea5ace76237f2f311ef035b285f7c8bc060e8e7e001e2c422",
+    "sha256_in_prefix": "b0fd2c0af3ef5bbea5ace76237f2f311ef035b285f7c8bc060e8e7e001e2c422",
+    "size_in_bytes": 25600
+   },
+   {
+    "_path": "Library/bin/proj.exe",
+    "path_type": "hardlink",
+    "sha256": "aae17c86a7086b5f831d0e5d43d75488cf333b94b7cd8e81c00516747a9b9eca",
+    "sha256_in_prefix": "aae17c86a7086b5f831d0e5d43d75488cf333b94b7cd8e81c00516747a9b9eca",
+    "size_in_bytes": 25600
+   },
+   {
+    "_path": "Library/bin/proj_9_1.dll",
+    "path_type": "hardlink",
+    "sha256": "a45d93254d0a75773c690bd7a61cd2ebeb6f54551363246f896916bc70e65c6e",
+    "sha256_in_prefix": "a45d93254d0a75773c690bd7a61cd2ebeb6f54551363246f896916bc70e65c6e",
+    "size_in_bytes": 3223552
+   },
+   {
+    "_path": "Library/bin/projinfo.exe",
+    "path_type": "hardlink",
+    "sha256": "cd64224260abadb899a47f28962b0a0ea3b881ea2ddc25aede692d09abf76eae",
+    "sha256_in_prefix": "cd64224260abadb899a47f28962b0a0ea3b881ea2ddc25aede692d09abf76eae",
+    "size_in_bytes": 119296
+   },
+   {
+    "_path": "Library/bin/projsync.exe",
+    "path_type": "hardlink",
+    "sha256": "9f83c498e66d43940e266ab958f9b0750dfbf903e2454bdd814744789989e985",
+    "sha256_in_prefix": "9f83c498e66d43940e266ab958f9b0750dfbf903e2454bdd814744789989e985",
+    "size_in_bytes": 117760
+   },
+   {
+    "_path": "Library/include/geodesic.h",
+    "path_type": "hardlink",
+    "sha256": "5ee0acc482bd292d1c45eae190747d7af9bbc288e6fdc04a42c15f5a0b6c3776",
+    "sha256_in_prefix": "5ee0acc482bd292d1c45eae190747d7af9bbc288e6fdc04a42c15f5a0b6c3776",
+    "size_in_bytes": 40144
+   },
+   {
+    "_path": "Library/include/proj.h",
+    "path_type": "hardlink",
+    "sha256": "f9095c1a615421d74c718443d455873266f647333bd6cf19dab448b2e3e4af17",
+    "sha256_in_prefix": "f9095c1a615421d74c718443d455873266f647333bd6cf19dab448b2e3e4af17",
+    "size_in_bytes": 63967
+   },
+   {
+    "_path": "Library/include/proj/common.hpp",
+    "path_type": "hardlink",
+    "sha256": "a6594e9ded49b3ff0337a3de091b8a57d321c2d49c8d4db26a6de7ca38a38d66",
+    "sha256_in_prefix": "a6594e9ded49b3ff0337a3de091b8a57d321c2d49c8d4db26a6de7ca38a38d66",
+    "size_in_bytes": 16255
+   },
+   {
+    "_path": "Library/include/proj/coordinateoperation.hpp",
+    "path_type": "hardlink",
+    "sha256": "6cabea657448add7c22ddfd5ac78aae90b3420b21d12f93e6bc17718eee67823",
+    "sha256_in_prefix": "6cabea657448add7c22ddfd5ac78aae90b3420b21d12f93e6bc17718eee67823",
+    "size_in_bytes": 79880
+   },
+   {
+    "_path": "Library/include/proj/coordinatesystem.hpp",
+    "path_type": "hardlink",
+    "sha256": "c0108c21053db17cb2c7ea669334ae5ac0f998bb6814b1c990d6369799c67ff5",
+    "sha256_in_prefix": "c0108c21053db17cb2c7ea669334ae5ac0f998bb6814b1c990d6369799c67ff5",
+    "size_in_bytes": 26112
+   },
+   {
+    "_path": "Library/include/proj/crs.hpp",
+    "path_type": "hardlink",
+    "sha256": "fafb39ff48b6ca97464b2a0170efd74885008f78959d9ce715c89de29fe3aadf",
+    "sha256_in_prefix": "fafb39ff48b6ca97464b2a0170efd74885008f78959d9ce715c89de29fe3aadf",
+    "size_in_bytes": 58910
+   },
+   {
+    "_path": "Library/include/proj/datum.hpp",
+    "path_type": "hardlink",
+    "sha256": "dcaf68a04f56612825ddd3a8e86849acf453c418b3681c06aefe19638ad2ebb9",
+    "sha256_in_prefix": "dcaf68a04f56612825ddd3a8e86849acf453c418b3681c06aefe19638ad2ebb9",
+    "size_in_bytes": 30857
+   },
+   {
+    "_path": "Library/include/proj/io.hpp",
+    "path_type": "hardlink",
+    "sha256": "06d6632e371bf9d58be6a82077296fd3bd5362aa783d60b17aaa4d0f34c3c47d",
+    "sha256_in_prefix": "06d6632e371bf9d58be6a82077296fd3bd5362aa783d60b17aaa4d0f34c3c47d",
+    "size_in_bytes": 49413
+   },
+   {
+    "_path": "Library/include/proj/metadata.hpp",
+    "path_type": "hardlink",
+    "sha256": "8387d63631c63a9f60ae231e7615d603f7da738d5b1e77ae5eb05d58bf176700",
+    "sha256_in_prefix": "8387d63631c63a9f60ae231e7615d603f7da738d5b1e77ae5eb05d58bf176700",
+    "size_in_bytes": 16441
+   },
+   {
+    "_path": "Library/include/proj/nn.hpp",
+    "path_type": "hardlink",
+    "sha256": "0edaf11f4b9b266e82517067648c8bc6e723a7375741d11e3e3bad84ab967a10",
+    "sha256_in_prefix": "0edaf11f4b9b266e82517067648c8bc6e723a7375741d11e3e3bad84ab967a10",
+    "size_in_bytes": 15185
+   },
+   {
+    "_path": "Library/include/proj/util.hpp",
+    "path_type": "hardlink",
+    "sha256": "4f639daee550b956c8dfcac48b8f5fe417bc56671786c966d8f48b146227e5f1",
+    "sha256_in_prefix": "4f639daee550b956c8dfcac48b8f5fe417bc56671786c966d8f48b146227e5f1",
+    "size_in_bytes": 25567
+   },
+   {
+    "_path": "Library/include/proj_constants.h",
+    "path_type": "hardlink",
+    "sha256": "a6f08c3a8466464e804a58526262cf0e84ebb5e4a4f605e7a048aa1e377933a2",
+    "sha256_in_prefix": "a6f08c3a8466464e804a58526262cf0e84ebb5e4a4f605e7a048aa1e377933a2",
+    "size_in_bytes": 29667
+   },
+   {
+    "_path": "Library/include/proj_experimental.h",
+    "path_type": "hardlink",
+    "sha256": "e8ded7450556c560ff9a112888a8fc939d47d8fff2bb9a08e73e09ef4f44f2bf",
+    "sha256_in_prefix": "e8ded7450556c560ff9a112888a8fc939d47d8fff2bb9a08e73e09ef4f44f2bf",
+    "size_in_bytes": 37969
+   },
+   {
+    "_path": "Library/include/proj_symbol_rename.h",
+    "path_type": "hardlink",
+    "sha256": "9bc278bb19467f326161724c93b8312e417cbdd99233c973970b0b5366916ae2",
+    "sha256_in_prefix": "9bc278bb19467f326161724c93b8312e417cbdd99233c973970b0b5366916ae2",
+    "size_in_bytes": 22922
+   },
+   {
+    "_path": "Library/lib/cmake/proj/proj-config-version.cmake",
+    "path_type": "hardlink",
+    "sha256": "d92d1fbcc3370b411a4c541fd3e30e34e15daf3c40069d3dbcec52c9a7e09f96",
+    "sha256_in_prefix": "d92d1fbcc3370b411a4c541fd3e30e34e15daf3c40069d3dbcec52c9a7e09f96",
+    "size_in_bytes": 2891
+   },
+   {
+    "_path": "Library/lib/cmake/proj/proj-config.cmake",
+    "path_type": "hardlink",
+    "sha256": "51657fa2ec99f974218d10c70caa05a81b3764b9a8fe8225f45d8fdf6b4dc2b4",
+    "sha256_in_prefix": "51657fa2ec99f974218d10c70caa05a81b3764b9a8fe8225f45d8fdf6b4dc2b4",
+    "size_in_bytes": 1665
+   },
+   {
+    "_path": "Library/lib/cmake/proj/proj-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "086ff0a5898e17048b67b0b0796b2baa621925730e7f6f616a763285703aaf21",
+    "sha256_in_prefix": "086ff0a5898e17048b67b0b0796b2baa621925730e7f6f616a763285703aaf21",
+    "size_in_bytes": 886
+   },
+   {
+    "_path": "Library/lib/cmake/proj/proj-targets.cmake",
+    "path_type": "hardlink",
+    "sha256": "0ea2e44e9e5666bce3cb9495a4e8a42dc315afaa1a25872b10109c55d342e8f7",
+    "sha256_in_prefix": "0ea2e44e9e5666bce3cb9495a4e8a42dc315afaa1a25872b10109c55d342e8f7",
+    "size_in_bytes": 3983
+   },
+   {
+    "_path": "Library/lib/cmake/proj/proj4-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "d7d944cce4b4477aecc388ffa6a5f9177c33d53206aca88f668f11fb95355b65",
+    "sha256_in_prefix": "d7d944cce4b4477aecc388ffa6a5f9177c33d53206aca88f668f11fb95355b65",
+    "size_in_bytes": 891
+   },
+   {
+    "_path": "Library/lib/cmake/proj/proj4-targets.cmake",
+    "path_type": "hardlink",
+    "sha256": "ad13495d9005ba5d2e037670fa56bc79a0b3e99117551048a72a63f0081ea1cd",
+    "sha256_in_prefix": "ad13495d9005ba5d2e037670fa56bc79a0b3e99117551048a72a63f0081ea1cd",
+    "size_in_bytes": 3988
+   },
+   {
+    "_path": "Library/lib/cmake/proj4/proj-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "086ff0a5898e17048b67b0b0796b2baa621925730e7f6f616a763285703aaf21",
+    "sha256_in_prefix": "086ff0a5898e17048b67b0b0796b2baa621925730e7f6f616a763285703aaf21",
+    "size_in_bytes": 886
+   },
+   {
+    "_path": "Library/lib/cmake/proj4/proj-targets.cmake",
+    "path_type": "hardlink",
+    "sha256": "0ea2e44e9e5666bce3cb9495a4e8a42dc315afaa1a25872b10109c55d342e8f7",
+    "sha256_in_prefix": "0ea2e44e9e5666bce3cb9495a4e8a42dc315afaa1a25872b10109c55d342e8f7",
+    "size_in_bytes": 3983
+   },
+   {
+    "_path": "Library/lib/cmake/proj4/proj4-config-version.cmake",
+    "path_type": "hardlink",
+    "sha256": "9c28f677bfa789eb75d1978fdbe8da6d228ef67f6ba1a099fffb9a149f755249",
+    "sha256_in_prefix": "9c28f677bfa789eb75d1978fdbe8da6d228ef67f6ba1a099fffb9a149f755249",
+    "size_in_bytes": 2894
+   },
+   {
+    "_path": "Library/lib/cmake/proj4/proj4-config.cmake",
+    "path_type": "hardlink",
+    "sha256": "10b11f4b6e398560d010b7478bffe4635ffdbbe58d02fadb126ff74278fb0c43",
+    "sha256_in_prefix": "10b11f4b6e398560d010b7478bffe4635ffdbbe58d02fadb126ff74278fb0c43",
+    "size_in_bytes": 1681
+   },
+   {
+    "_path": "Library/lib/cmake/proj4/proj4-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "d7d944cce4b4477aecc388ffa6a5f9177c33d53206aca88f668f11fb95355b65",
+    "sha256_in_prefix": "d7d944cce4b4477aecc388ffa6a5f9177c33d53206aca88f668f11fb95355b65",
+    "size_in_bytes": 891
+   },
+   {
+    "_path": "Library/lib/cmake/proj4/proj4-targets.cmake",
+    "path_type": "hardlink",
+    "sha256": "ad13495d9005ba5d2e037670fa56bc79a0b3e99117551048a72a63f0081ea1cd",
+    "sha256_in_prefix": "ad13495d9005ba5d2e037670fa56bc79a0b3e99117551048a72a63f0081ea1cd",
+    "size_in_bytes": 3988
+   },
+   {
+    "_path": "Library/lib/pkgconfig/proj.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/proj_1673950540172/_h_env",
+    "sha256": "c6e9ba67979f72f25a13583f675ba01db9106b336b673dd797e9e6454e6ae34c",
+    "sha256_in_prefix": "0ec785947f1d72512532a8754d809f228827d0ed363d1cc03bc6c3d0ecced6fb",
+    "size_in_bytes": 386
+   },
+   {
+    "_path": "Library/lib/proj.lib",
+    "path_type": "hardlink",
+    "sha256": "09847b7d894d800151b601fcbf191072166e569b868277cdad04ae986e64de56",
+    "sha256_in_prefix": "09847b7d894d800151b601fcbf191072166e569b868277cdad04ae986e64de56",
+    "size_in_bytes": 781162
+   },
+   {
+    "_path": "Library/share/doc/proj/AUTHORS",
+    "path_type": "hardlink",
+    "sha256": "4126a6709b9701124c84b5788aaf3537182e4e5ba63130c3bd73b044f6851016",
+    "sha256_in_prefix": "4126a6709b9701124c84b5788aaf3537182e4e5ba63130c3bd73b044f6851016",
+    "size_in_bytes": 1284
+   },
+   {
+    "_path": "Library/share/doc/proj/COPYING",
+    "path_type": "hardlink",
+    "sha256": "6a8f30793e877d32e3f88b972f0970a051a3b5a26cd057d3993cb51e21c43319",
+    "sha256_in_prefix": "6a8f30793e877d32e3f88b972f0970a051a3b5a26cd057d3993cb51e21c43319",
+    "size_in_bytes": 1784
+   },
+   {
+    "_path": "Library/share/doc/proj/NEWS",
+    "path_type": "hardlink",
+    "sha256": "639e2da10e402c801dbab590270217b10deefcb3652db9cca95d37d1b384207f",
+    "sha256_in_prefix": "639e2da10e402c801dbab590270217b10deefcb3652db9cca95d37d1b384207f",
+    "size_in_bytes": 80818
+   },
+   {
+    "_path": "Library/share/man/man1/cct.1",
+    "path_type": "hardlink",
+    "sha256": "d090c827eb8bb6596299e08738cb2d10b102e8b7c69bca0c27ea871b02b8f27e",
+    "sha256_in_prefix": "d090c827eb8bb6596299e08738cb2d10b102e8b7c69bca0c27ea871b02b8f27e",
+    "size_in_bytes": 9081
+   },
+   {
+    "_path": "Library/share/man/man1/cs2cs.1",
+    "path_type": "hardlink",
+    "sha256": "111ae7ef04c799699b32c415d6b7886418f9fd594aaa2b447d01a967519b9a23",
+    "sha256_in_prefix": "111ae7ef04c799699b32c415d6b7886418f9fd594aaa2b447d01a967519b9a23",
+    "size_in_bytes": 13222
+   },
+   {
+    "_path": "Library/share/man/man1/geod.1",
+    "path_type": "hardlink",
+    "sha256": "1e0979b1e188698b09315c3962b3953f60cec5892649390a5123de5c9d4cbe25",
+    "sha256_in_prefix": "1e0979b1e188698b09315c3962b3953f60cec5892649390a5123de5c9d4cbe25",
+    "size_in_bytes": 7716
+   },
+   {
+    "_path": "Library/share/man/man1/gie.1",
+    "path_type": "hardlink",
+    "sha256": "93b19e88825323bf15b62a66246028886173566b653edb62fd9708e44177bedc",
+    "sha256_in_prefix": "93b19e88825323bf15b62a66246028886173566b653edb62fd9708e44177bedc",
+    "size_in_bytes": 15113
+   },
+   {
+    "_path": "Library/share/man/man1/proj.1",
+    "path_type": "hardlink",
+    "sha256": "1fcb361c77d077ee23d83608b958600bf480daa1aeed8a3e9b7e1103bfa901df",
+    "sha256_in_prefix": "1fcb361c77d077ee23d83608b958600bf480daa1aeed8a3e9b7e1103bfa901df",
+    "size_in_bytes": 8271
+   },
+   {
+    "_path": "Library/share/man/man1/projinfo.1",
+    "path_type": "hardlink",
+    "sha256": "87c4253509db9e4b9a875df11dc2e2e39402b3172bd75231fc19e8a1a0fa962e",
+    "sha256_in_prefix": "87c4253509db9e4b9a875df11dc2e2e39402b3172bd75231fc19e8a1a0fa962e",
+    "size_in_bytes": 27767
+   },
+   {
+    "_path": "Library/share/man/man1/projsync.1",
+    "path_type": "hardlink",
+    "sha256": "f1760684bcbb446a61371c993c2c5d54ad86228317451e9545451650582041ee",
+    "sha256_in_prefix": "f1760684bcbb446a61371c993c2c5d54ad86228317451e9545451650582041ee",
+    "size_in_bytes": 6257
+   },
+   {
+    "_path": "Library/share/proj/CH",
+    "path_type": "hardlink",
+    "sha256": "6c53ea40a2c60325ba6c6b9a2b9c143bd165671c38820ecd8f23caab4a264ab5",
+    "sha256_in_prefix": "6c53ea40a2c60325ba6c6b9a2b9c143bd165671c38820ecd8f23caab4a264ab5",
+    "size_in_bytes": 1097
+   },
+   {
+    "_path": "Library/share/proj/GL27",
+    "path_type": "hardlink",
+    "sha256": "85375e6315d6f644e4577dadf3c5f157528ad15b715c99b287bddab23d44193d",
+    "sha256_in_prefix": "85375e6315d6f644e4577dadf3c5f157528ad15b715c99b287bddab23d44193d",
+    "size_in_bytes": 728
+   },
+   {
+    "_path": "Library/share/proj/ITRF2000",
+    "path_type": "hardlink",
+    "sha256": "5225c3b3367a37021e639cfd5bd1521d2bd5d00cbc474cd6b3b3827615a4fe72",
+    "sha256_in_prefix": "5225c3b3367a37021e639cfd5bd1521d2bd5d00cbc474cd6b3b3827615a4fe72",
+    "size_in_bytes": 2099
+   },
+   {
+    "_path": "Library/share/proj/ITRF2008",
+    "path_type": "hardlink",
+    "sha256": "da253894a4c5a7e0c7195ccf319823d110bd42a3ddc73b5ff9494f12fe8d761e",
+    "sha256_in_prefix": "da253894a4c5a7e0c7195ccf319823d110bd42a3ddc73b5ff9494f12fe8d761e",
+    "size_in_bytes": 5680
+   },
+   {
+    "_path": "Library/share/proj/ITRF2014",
+    "path_type": "hardlink",
+    "sha256": "2985304e37e57c362a61397b63267da6c60c3761d3e463a11f4c6bd013c2d7d5",
+    "sha256_in_prefix": "2985304e37e57c362a61397b63267da6c60c3761d3e463a11f4c6bd013c2d7d5",
+    "size_in_bytes": 3489
+   },
+   {
+    "_path": "Library/share/proj/deformation_model.schema.json",
+    "path_type": "hardlink",
+    "sha256": "ba0c5911117207a936fc738c1e31da001b45b51193773ce0c6742143f372b99d",
+    "sha256_in_prefix": "ba0c5911117207a936fc738c1e31da001b45b51193773ce0c6742143f372b99d",
+    "size_in_bytes": 17671
+   },
+   {
+    "_path": "Library/share/proj/nad.lst",
+    "path_type": "hardlink",
+    "sha256": "1a28ed872fd1550f5bf7b5a5e5bfc5e7500b5f94c9745b84a1d156b32039928c",
+    "sha256_in_prefix": "1a28ed872fd1550f5bf7b5a5e5bfc5e7500b5f94c9745b84a1d156b32039928c",
+    "size_in_bytes": 6385
+   },
+   {
+    "_path": "Library/share/proj/nad27",
+    "path_type": "hardlink",
+    "sha256": "0bc231922461ac758922c6a7251e96d7e53e656608b1b4f06b7848fa8fc25520",
+    "sha256_in_prefix": "0bc231922461ac758922c6a7251e96d7e53e656608b1b4f06b7848fa8fc25520",
+    "size_in_bytes": 19535
+   },
+   {
+    "_path": "Library/share/proj/nad83",
+    "path_type": "hardlink",
+    "sha256": "9a6260c8680abe5216ca8fe985998fababc121b0032879a821d75cae3411dc96",
+    "sha256_in_prefix": "9a6260c8680abe5216ca8fe985998fababc121b0032879a821d75cae3411dc96",
+    "size_in_bytes": 16593
+   },
+   {
+    "_path": "Library/share/proj/other.extra",
+    "path_type": "hardlink",
+    "sha256": "c1ef74c0a9b3e1f42a576c15bc43666c135b7e9361db5727a353204da279ccbb",
+    "sha256_in_prefix": "c1ef74c0a9b3e1f42a576c15bc43666c135b7e9361db5727a353204da279ccbb",
+    "size_in_bytes": 3915
+   },
+   {
+    "_path": "Library/share/proj/proj.db",
+    "path_type": "hardlink",
+    "sha256": "591233a83abcf8f1e16c6239da757d8567ccb37ac4f218a2b192ac1c4af9ef4c",
+    "sha256_in_prefix": "591233a83abcf8f1e16c6239da757d8567ccb37ac4f218a2b192ac1c4af9ef4c",
+    "size_in_bytes": 8282112
+   },
+   {
+    "_path": "Library/share/proj/proj.ini",
+    "path_type": "hardlink",
+    "sha256": "f7e16a056d687fa792c005b6d8eb2875afcb31c7dd7c3c0df6540158f730983e",
+    "sha256_in_prefix": "f7e16a056d687fa792c005b6d8eb2875afcb31c7dd7c3c0df6540158f730983e",
+    "size_in_bytes": 1050
+   },
+   {
+    "_path": "Library/share/proj/projjson.schema.json",
+    "path_type": "hardlink",
+    "sha256": "7c027dfa6dea8e82af91559b388a86891d29c18b882ae216a9bd61e7b0d0b0dd",
+    "sha256_in_prefix": "7c027dfa6dea8e82af91559b388a86891d29c18b882ae216a9bd61e7b0d0b0dd",
+    "size_in_bytes": 37278
+   },
+   {
+    "_path": "Library/share/proj/triangulation.schema.json",
+    "path_type": "hardlink",
+    "sha256": "b1528266667d4f3e87072c74e370b27135101515a9012a25287fcf312cea179a",
+    "sha256_in_prefix": "b1528266667d4f3e87072c74e370b27135101515a9012a25287fcf312cea179a",
+    "size_in_bytes": 8403
+   },
+   {
+    "_path": "Library/share/proj/world",
+    "path_type": "hardlink",
+    "sha256": "f271cd3e56c7759d2fcfbbbd39870264eb81064155713c04fc92eadd30adeb48",
+    "sha256_in_prefix": "f271cd3e56c7759d2fcfbbbd39870264eb81064155713c04fc92eadd30adeb48",
+    "size_in_bytes": 7079
+   },
+   {
+    "_path": "etc/conda/activate.d/proj4-activate.bat",
+    "path_type": "hardlink",
+    "sha256": "79c5b0e82de1bb89fd16c108ce8bcbd3d8d67cab0daf69c25089a25da165c38c",
+    "sha256_in_prefix": "79c5b0e82de1bb89fd16c108ce8bcbd3d8d67cab0daf69c25089a25da165c38c",
+    "size_in_bytes": 449
+   },
+   {
+    "_path": "etc/conda/activate.d/proj4-activate.sh",
+    "path_type": "hardlink",
+    "sha256": "ea4dc260d7a3c3a4409703d1eb1fca274a1a289a00dda2dd0b0f81a0c2f5821c",
+    "sha256_in_prefix": "ea4dc260d7a3c3a4409703d1eb1fca274a1a289a00dda2dd0b0f81a0c2f5821c",
+    "size_in_bytes": 624
+   },
+   {
+    "_path": "etc/conda/deactivate.d/proj4-deactivate.bat",
+    "path_type": "hardlink",
+    "sha256": "f3f6d5c70bcff2d48f93f2bc30b45c7c640475d667e4bb2d8b672c6fb2f63bfe",
+    "sha256_in_prefix": "f3f6d5c70bcff2d48f93f2bc30b45c7c640475d667e4bb2d8b672c6fb2f63bfe",
+    "size_in_bytes": 208
+   },
+   {
+    "_path": "etc/conda/deactivate.d/proj4-deactivate.sh",
+    "path_type": "hardlink",
+    "sha256": "2e21f04955fc88bfc184512a0b30f084b823da62986f03928a5ffd8366974432",
+    "sha256_in_prefix": "2e21f04955fc88bfc184512a0b30f084b823da62986f03928a5ffd8366974432",
+    "size_in_bytes": 228
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "44ead9636b2fae1da4b9c6c135fea3e701f25539f0b79d474711f62c3c1e6250",
+ "size": 2563382,
+ "subdir": "win-64",
+ "timestamp": 1673951564000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/proj-9.1.1-heca977f_2.conda",
+ "version": "9.1.1"
+}

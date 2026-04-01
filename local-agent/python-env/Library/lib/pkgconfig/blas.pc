@@ -1,0 +1,8 @@
+libdir=D:/bld/blas-split_1763439755116/_h_env/Library/lib
+includedir=D:/bld/blas-split_1763439755116/_h_env/Library/include
+
+Name: BLAS
+Description: FORTRAN reference implementation of BLAS Basic Linear Algebra Subprograms
+Version: 3.11.0
+URL: http://www.netlib.org/blas/
+Libs: -L${libdir} -lblas

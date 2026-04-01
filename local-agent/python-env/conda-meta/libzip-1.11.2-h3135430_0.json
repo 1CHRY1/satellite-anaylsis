@@ -1,0 +1,1208 @@
+{
+ "build": "h3135430_0",
+ "build_number": 0,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "bzip2 >=1.0.8,<2.0a0",
+  "libzlib >=1.3.1,<2.0a0",
+  "openssl >=3.3.2,<4.0a0",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.2,<15",
+  "vc14_runtime >=14.29.30139"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Library/bin/zip.dll",
+  "Library/bin/zipcmp.exe",
+  "Library/bin/zipmerge.exe",
+  "Library/bin/ziptool.exe",
+  "Library/include/zip.h",
+  "Library/include/zipconf.h",
+  "Library/lib/cmake/libzip/libzip-config-version.cmake",
+  "Library/lib/cmake/libzip/libzip-config.cmake",
+  "Library/lib/cmake/libzip/libzip-targets-release.cmake",
+  "Library/lib/cmake/libzip/libzip-targets.cmake",
+  "Library/lib/cmake/libzip/modules/FindMbedTLS.cmake",
+  "Library/lib/cmake/libzip/modules/FindNettle.cmake",
+  "Library/lib/cmake/libzip/modules/Findzstd.cmake",
+  "Library/lib/pkgconfig/libzip.pc",
+  "Library/lib/zip.lib",
+  "Library/share/doc/libzip/libzip/ZIP_SOURCE_GET_ARGS.html",
+  "Library/share/doc/libzip/libzip/libzip.html",
+  "Library/share/doc/libzip/libzip/zip_add.html",
+  "Library/share/doc/libzip/libzip/zip_add_dir.html",
+  "Library/share/doc/libzip/libzip/zip_close.html",
+  "Library/share/doc/libzip/libzip/zip_compression_method_supported.html",
+  "Library/share/doc/libzip/libzip/zip_delete.html",
+  "Library/share/doc/libzip/libzip/zip_dir_add.html",
+  "Library/share/doc/libzip/libzip/zip_discard.html",
+  "Library/share/doc/libzip/libzip/zip_encryption_method_supported.html",
+  "Library/share/doc/libzip/libzip/zip_error_clear.html",
+  "Library/share/doc/libzip/libzip/zip_error_code_system.html",
+  "Library/share/doc/libzip/libzip/zip_error_code_zip.html",
+  "Library/share/doc/libzip/libzip/zip_error_fini.html",
+  "Library/share/doc/libzip/libzip/zip_error_get.html",
+  "Library/share/doc/libzip/libzip/zip_error_get_sys_type.html",
+  "Library/share/doc/libzip/libzip/zip_error_init.html",
+  "Library/share/doc/libzip/libzip/zip_error_init_with_code.html",
+  "Library/share/doc/libzip/libzip/zip_error_set.html",
+  "Library/share/doc/libzip/libzip/zip_error_strerror.html",
+  "Library/share/doc/libzip/libzip/zip_error_system_type.html",
+  "Library/share/doc/libzip/libzip/zip_error_to_data.html",
+  "Library/share/doc/libzip/libzip/zip_error_to_str.html",
+  "Library/share/doc/libzip/libzip/zip_errors.html",
+  "Library/share/doc/libzip/libzip/zip_fclose.html",
+  "Library/share/doc/libzip/libzip/zip_fdopen.html",
+  "Library/share/doc/libzip/libzip/zip_file_add.html",
+  "Library/share/doc/libzip/libzip/zip_file_attributes_init.html",
+  "Library/share/doc/libzip/libzip/zip_file_error_clear.html",
+  "Library/share/doc/libzip/libzip/zip_file_error_get.html",
+  "Library/share/doc/libzip/libzip/zip_file_extra_field_delete.html",
+  "Library/share/doc/libzip/libzip/zip_file_extra_field_delete_by_id.html",
+  "Library/share/doc/libzip/libzip/zip_file_extra_field_get.html",
+  "Library/share/doc/libzip/libzip/zip_file_extra_field_get_by_id.html",
+  "Library/share/doc/libzip/libzip/zip_file_extra_field_set.html",
+  "Library/share/doc/libzip/libzip/zip_file_extra_fields_count.html",
+  "Library/share/doc/libzip/libzip/zip_file_extra_fields_count_by_id.html",
+  "Library/share/doc/libzip/libzip/zip_file_get_comment.html",
+  "Library/share/doc/libzip/libzip/zip_file_get_error.html",
+  "Library/share/doc/libzip/libzip/zip_file_get_external_attributes.html",
+  "Library/share/doc/libzip/libzip/zip_file_is_seekable.html",
+  "Library/share/doc/libzip/libzip/zip_file_rename.html",
+  "Library/share/doc/libzip/libzip/zip_file_replace.html",
+  "Library/share/doc/libzip/libzip/zip_file_set_comment.html",
+  "Library/share/doc/libzip/libzip/zip_file_set_dostime.html",
+  "Library/share/doc/libzip/libzip/zip_file_set_encryption.html",
+  "Library/share/doc/libzip/libzip/zip_file_set_external_attributes.html",
+  "Library/share/doc/libzip/libzip/zip_file_set_mtime.html",
+  "Library/share/doc/libzip/libzip/zip_file_strerror.html",
+  "Library/share/doc/libzip/libzip/zip_fopen.html",
+  "Library/share/doc/libzip/libzip/zip_fopen_encrypted.html",
+  "Library/share/doc/libzip/libzip/zip_fopen_index.html",
+  "Library/share/doc/libzip/libzip/zip_fopen_index_encrypted.html",
+  "Library/share/doc/libzip/libzip/zip_fread.html",
+  "Library/share/doc/libzip/libzip/zip_fseek.html",
+  "Library/share/doc/libzip/libzip/zip_ftell.html",
+  "Library/share/doc/libzip/libzip/zip_get_archive_comment.html",
+  "Library/share/doc/libzip/libzip/zip_get_archive_flag.html",
+  "Library/share/doc/libzip/libzip/zip_get_error.html",
+  "Library/share/doc/libzip/libzip/zip_get_file_comment.html",
+  "Library/share/doc/libzip/libzip/zip_get_name.html",
+  "Library/share/doc/libzip/libzip/zip_get_num_entries.html",
+  "Library/share/doc/libzip/libzip/zip_get_num_files.html",
+  "Library/share/doc/libzip/libzip/zip_libzip_version.html",
+  "Library/share/doc/libzip/libzip/zip_name_locate.html",
+  "Library/share/doc/libzip/libzip/zip_open.html",
+  "Library/share/doc/libzip/libzip/zip_open_from_source.html",
+  "Library/share/doc/libzip/libzip/zip_register_cancel_callback_with_state.html",
+  "Library/share/doc/libzip/libzip/zip_register_progress_callback.html",
+  "Library/share/doc/libzip/libzip/zip_register_progress_callback_with_state.html",
+  "Library/share/doc/libzip/libzip/zip_rename.html",
+  "Library/share/doc/libzip/libzip/zip_replace.html",
+  "Library/share/doc/libzip/libzip/zip_set_archive_comment.html",
+  "Library/share/doc/libzip/libzip/zip_set_archive_flag.html",
+  "Library/share/doc/libzip/libzip/zip_set_default_password.html",
+  "Library/share/doc/libzip/libzip/zip_set_file_comment.html",
+  "Library/share/doc/libzip/libzip/zip_set_file_compression.html",
+  "Library/share/doc/libzip/libzip/zip_source.html",
+  "Library/share/doc/libzip/libzip/zip_source_begin_write.html",
+  "Library/share/doc/libzip/libzip/zip_source_begin_write_cloning.html",
+  "Library/share/doc/libzip/libzip/zip_source_buffer.html",
+  "Library/share/doc/libzip/libzip/zip_source_buffer_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_buffer_fragment.html",
+  "Library/share/doc/libzip/libzip/zip_source_buffer_fragment_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_close.html",
+  "Library/share/doc/libzip/libzip/zip_source_commit_write.html",
+  "Library/share/doc/libzip/libzip/zip_source_error.html",
+  "Library/share/doc/libzip/libzip/zip_source_file.html",
+  "Library/share/doc/libzip/libzip/zip_source_file_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_filep.html",
+  "Library/share/doc/libzip/libzip/zip_source_filep_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_free.html",
+  "Library/share/doc/libzip/libzip/zip_source_function.html",
+  "Library/share/doc/libzip/libzip/zip_source_function_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_is_deleted.html",
+  "Library/share/doc/libzip/libzip/zip_source_is_seekable.html",
+  "Library/share/doc/libzip/libzip/zip_source_keep.html",
+  "Library/share/doc/libzip/libzip/zip_source_layered.html",
+  "Library/share/doc/libzip/libzip/zip_source_layered_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_make_command_bitmap.html",
+  "Library/share/doc/libzip/libzip/zip_source_open.html",
+  "Library/share/doc/libzip/libzip/zip_source_read.html",
+  "Library/share/doc/libzip/libzip/zip_source_rollback_write.html",
+  "Library/share/doc/libzip/libzip/zip_source_seek.html",
+  "Library/share/doc/libzip/libzip/zip_source_seek_compute_offset.html",
+  "Library/share/doc/libzip/libzip/zip_source_seek_write.html",
+  "Library/share/doc/libzip/libzip/zip_source_stat.html",
+  "Library/share/doc/libzip/libzip/zip_source_tell.html",
+  "Library/share/doc/libzip/libzip/zip_source_tell_write.html",
+  "Library/share/doc/libzip/libzip/zip_source_win32a.html",
+  "Library/share/doc/libzip/libzip/zip_source_win32a_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_win32handle.html",
+  "Library/share/doc/libzip/libzip/zip_source_win32handle_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_win32w.html",
+  "Library/share/doc/libzip/libzip/zip_source_win32w_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_window_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_write.html",
+  "Library/share/doc/libzip/libzip/zip_source_zip.html",
+  "Library/share/doc/libzip/libzip/zip_source_zip_create.html",
+  "Library/share/doc/libzip/libzip/zip_source_zip_file.html",
+  "Library/share/doc/libzip/libzip/zip_source_zip_file_create.html",
+  "Library/share/doc/libzip/libzip/zip_stat.html",
+  "Library/share/doc/libzip/libzip/zip_stat_index.html",
+  "Library/share/doc/libzip/libzip/zip_stat_init.html",
+  "Library/share/doc/libzip/libzip/zip_strerror.html",
+  "Library/share/doc/libzip/libzip/zip_unchange.html",
+  "Library/share/doc/libzip/libzip/zip_unchange_all.html",
+  "Library/share/doc/libzip/libzip/zip_unchange_archive.html",
+  "Library/share/doc/libzip/libzip/zipcmp.html",
+  "Library/share/doc/libzip/libzip/zipmerge.html",
+  "Library/share/doc/libzip/libzip/ziptool.html"
+ ],
+ "fn": "libzip-1.11.2-h3135430_0.conda",
+ "license": "BSD-3-Clause",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "09066edc7810e4bd1b41ad01a6cc4706",
+ "name": "libzip",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Library/bin/zip.dll",
+    "path_type": "hardlink",
+    "sha256": "e09758deace37f99327dcf16650049bd51595477c83c73aea6d369592293b6bc",
+    "sha256_in_prefix": "e09758deace37f99327dcf16650049bd51595477c83c73aea6d369592293b6bc",
+    "size_in_bytes": 111616
+   },
+   {
+    "_path": "Library/bin/zipcmp.exe",
+    "path_type": "hardlink",
+    "sha256": "b4e6f2b6faf94f213a92f1c0a825c068f6c278d436525444cd34754b23092319",
+    "sha256_in_prefix": "b4e6f2b6faf94f213a92f1c0a825c068f6c278d436525444cd34754b23092319",
+    "size_in_bytes": 26112
+   },
+   {
+    "_path": "Library/bin/zipmerge.exe",
+    "path_type": "hardlink",
+    "sha256": "7a7e5a0694cae4247dc311524f68710257f4c110b8c5170ce29d55a851179700",
+    "sha256_in_prefix": "7a7e5a0694cae4247dc311524f68710257f4c110b8c5170ce29d55a851179700",
+    "size_in_bytes": 16896
+   },
+   {
+    "_path": "Library/bin/ziptool.exe",
+    "path_type": "hardlink",
+    "sha256": "0f17016c1370777eb67575991facc0124fc57e6a98d846f6a2e0ca8f7fce6b5a",
+    "sha256_in_prefix": "0f17016c1370777eb67575991facc0124fc57e6a98d846f6a2e0ca8f7fce6b5a",
+    "size_in_bytes": 33792
+   },
+   {
+    "_path": "Library/include/zip.h",
+    "path_type": "hardlink",
+    "sha256": "cbccc2afeba575877e3cf0f0e648d4cf767424267972162d354fb79fe95889d5",
+    "sha256_in_prefix": "cbccc2afeba575877e3cf0f0e648d4cf767424267972162d354fb79fe95889d5",
+    "size_in_bytes": 29439
+   },
+   {
+    "_path": "Library/include/zipconf.h",
+    "path_type": "hardlink",
+    "sha256": "0c6048c24bfab6b5aec263db7fece87ba13bf58f02cf926b41337a8b3ba2c52f",
+    "sha256_in_prefix": "0c6048c24bfab6b5aec263db7fece87ba13bf58f02cf926b41337a8b3ba2c52f",
+    "size_in_bytes": 1234
+   },
+   {
+    "_path": "Library/lib/cmake/libzip/libzip-config-version.cmake",
+    "path_type": "hardlink",
+    "sha256": "2bde593f77f631304060c00124a882f93b653972750c6e7b6dc327c64a367cc3",
+    "sha256_in_prefix": "2bde593f77f631304060c00124a882f93b653972750c6e7b6dc327c64a367cc3",
+    "size_in_bytes": 1905
+   },
+   {
+    "_path": "Library/lib/cmake/libzip/libzip-config.cmake",
+    "path_type": "hardlink",
+    "sha256": "a9e3f045e38063355082482e69797bfafa91287b17349cfe87ee6679fc15dab7",
+    "sha256_in_prefix": "a9e3f045e38063355082482e69797bfafa91287b17349cfe87ee6679fc15dab7",
+    "size_in_bytes": 1898
+   },
+   {
+    "_path": "Library/lib/cmake/libzip/libzip-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "fcf79585d1e6496a9c61d70f95c26cffdd3366f262e45163296ade9a53b12018",
+    "sha256_in_prefix": "fcf79585d1e6496a9c61d70f95c26cffdd3366f262e45163296ade9a53b12018",
+    "size_in_bytes": 2166
+   },
+   {
+    "_path": "Library/lib/cmake/libzip/libzip-targets.cmake",
+    "path_type": "hardlink",
+    "sha256": "a8a026741d36931532d5b85578efe8db4767aa653a1ec4c75b63ae90cf9ff132",
+    "sha256_in_prefix": "a8a026741d36931532d5b85578efe8db4767aa653a1ec4c75b63ae90cf9ff132",
+    "size_in_bytes": 4543
+   },
+   {
+    "_path": "Library/lib/cmake/libzip/modules/FindMbedTLS.cmake",
+    "path_type": "hardlink",
+    "sha256": "d00a49c4225621d4bfc9f4519e6c9acacb8d833ae1414b5596e55994896345be",
+    "sha256_in_prefix": "d00a49c4225621d4bfc9f4519e6c9acacb8d833ae1414b5596e55994896345be",
+    "size_in_bytes": 4488
+   },
+   {
+    "_path": "Library/lib/cmake/libzip/modules/FindNettle.cmake",
+    "path_type": "hardlink",
+    "sha256": "2e46d783d11af98f9d836dc8170fa7d4e6c39ff2a6bf6cb1917de92fcec619b1",
+    "sha256_in_prefix": "2e46d783d11af98f9d836dc8170fa7d4e6c39ff2a6bf6cb1917de92fcec619b1",
+    "size_in_bytes": 4422
+   },
+   {
+    "_path": "Library/lib/cmake/libzip/modules/Findzstd.cmake",
+    "path_type": "hardlink",
+    "sha256": "47717a4c93d09e926432ce6df08fedb9f79bbdfee2f778724197a3c7c27c7833",
+    "sha256_in_prefix": "47717a4c93d09e926432ce6df08fedb9f79bbdfee2f778724197a3c7c27c7833",
+    "size_in_bytes": 5766
+   },
+   {
+    "_path": "Library/lib/pkgconfig/libzip.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/libzip_1730441985570/_h_env",
+    "sha256": "ffd598c3dd4c1bfc0b99385765cd7f00e88f6b6bf1485388567449ee4bf9b329",
+    "sha256_in_prefix": "368c9e01642999d91b5973768cefa3fa338fd562482e68bd9758c5676b69251b",
+    "size_in_bytes": 307
+   },
+   {
+    "_path": "Library/lib/zip.lib",
+    "path_type": "hardlink",
+    "sha256": "bcfcde9b0c45dc43e3c9fa0e4f4a6e18f4e5c5175c30745e000d2d6d8ae545ad",
+    "sha256_in_prefix": "bcfcde9b0c45dc43e3c9fa0e4f4a6e18f4e5c5175c30745e000d2d6d8ae545ad",
+    "size_in_bytes": 29592
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/ZIP_SOURCE_GET_ARGS.html",
+    "path_type": "hardlink",
+    "sha256": "10c9449da32d7d54e647e130eb4310c91a5a54225ebaf58fc88e14e8ef0d79b4",
+    "sha256_in_prefix": "10c9449da32d7d54e647e130eb4310c91a5a54225ebaf58fc88e14e8ef0d79b4",
+    "size_in_bytes": 4993
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/libzip.html",
+    "path_type": "hardlink",
+    "sha256": "8a0d6cecbc8072afc413c1a73827ebf05b66c49d8d6003e503d3e2d956127bae",
+    "sha256_in_prefix": "8a0d6cecbc8072afc413c1a73827ebf05b66c49d8d6003e503d3e2d956127bae",
+    "size_in_bytes": 15058
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_add.html",
+    "path_type": "hardlink",
+    "sha256": "a5694ca140f1e29e597b88633b8354624dafcc3e5e4dd12fc194b07b1533041e",
+    "sha256_in_prefix": "a5694ca140f1e29e597b88633b8354624dafcc3e5e4dd12fc194b07b1533041e",
+    "size_in_bytes": 5536
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_add_dir.html",
+    "path_type": "hardlink",
+    "sha256": "fa72b493b527cff556dfde64553ab8c91b3f75e3cafde0a1c4154f32456cd56e",
+    "sha256_in_prefix": "fa72b493b527cff556dfde64553ab8c91b3f75e3cafde0a1c4154f32456cd56e",
+    "size_in_bytes": 4381
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_close.html",
+    "path_type": "hardlink",
+    "sha256": "34a39b1212353845d3720df7409e941c6dfe17b4f7424e7a942cdac594bd84f6",
+    "sha256_in_prefix": "34a39b1212353845d3720df7409e941c6dfe17b4f7424e7a942cdac594bd84f6",
+    "size_in_bytes": 8361
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_compression_method_supported.html",
+    "path_type": "hardlink",
+    "sha256": "d66edc6be66512ef857d2a0078c7f726ab8fff4508388e117e4232b1d0dc2c24",
+    "sha256_in_prefix": "d66edc6be66512ef857d2a0078c7f726ab8fff4508388e117e4232b1d0dc2c24",
+    "size_in_bytes": 4605
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_delete.html",
+    "path_type": "hardlink",
+    "sha256": "5b040e291452bfaa5a1eeae15bf70c95617014b57e93f987813e715e28f4844f",
+    "sha256_in_prefix": "5b040e291452bfaa5a1eeae15bf70c95617014b57e93f987813e715e28f4844f",
+    "size_in_bytes": 4844
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_dir_add.html",
+    "path_type": "hardlink",
+    "sha256": "65ccc50711a08f32ea69ebf7beef12a64987ee80c78b5d847ae4e86cd0decccb",
+    "sha256_in_prefix": "65ccc50711a08f32ea69ebf7beef12a64987ee80c78b5d847ae4e86cd0decccb",
+    "size_in_bytes": 6301
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_discard.html",
+    "path_type": "hardlink",
+    "sha256": "6ff2db318873fcfaba0d4e2343f008cfdf0766f64f8ff81ccad8ec98c02e7348",
+    "sha256_in_prefix": "6ff2db318873fcfaba0d4e2343f008cfdf0766f64f8ff81ccad8ec98c02e7348",
+    "size_in_bytes": 4034
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_encryption_method_supported.html",
+    "path_type": "hardlink",
+    "sha256": "ab6ae7c0d876b575486b6c244c35950f34dbef1e942c977902b0aa5e186d95d8",
+    "sha256_in_prefix": "ab6ae7c0d876b575486b6c244c35950f34dbef1e942c977902b0aa5e186d95d8",
+    "size_in_bytes": 4589
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_clear.html",
+    "path_type": "hardlink",
+    "sha256": "89c60f562bd45225a48d331b74f192ae8f5547e031945216e562b2016906bd5a",
+    "sha256_in_prefix": "89c60f562bd45225a48d331b74f192ae8f5547e031945216e562b2016906bd5a",
+    "size_in_bytes": 4420
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_code_system.html",
+    "path_type": "hardlink",
+    "sha256": "9d8c1f0debb09411bf3fdcaec085c5bf8c71ed9632f33572bb06d81cb3f0c241",
+    "sha256_in_prefix": "9d8c1f0debb09411bf3fdcaec085c5bf8c71ed9632f33572bb06d81cb3f0c241",
+    "size_in_bytes": 4308
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_code_zip.html",
+    "path_type": "hardlink",
+    "sha256": "7d219b05b7f6c3695eb739fa477e48237024f59b8b742ef5188bdc0e786e1efd",
+    "sha256_in_prefix": "7d219b05b7f6c3695eb739fa477e48237024f59b8b742ef5188bdc0e786e1efd",
+    "size_in_bytes": 4066
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_fini.html",
+    "path_type": "hardlink",
+    "sha256": "e2f74323142e4f5b3aed2f00ed512664bd20bd8e08003a58d76f7129b0c84e58",
+    "sha256_in_prefix": "e2f74323142e4f5b3aed2f00ed512664bd20bd8e08003a58d76f7129b0c84e58",
+    "size_in_bytes": 4003
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_get.html",
+    "path_type": "hardlink",
+    "sha256": "9c107a3d86d8978f0507801591ffb23ca194f62b8c69a50f9c56b2655d6fef10",
+    "sha256_in_prefix": "9c107a3d86d8978f0507801591ffb23ca194f62b8c69a50f9c56b2655d6fef10",
+    "size_in_bytes": 6168
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_get_sys_type.html",
+    "path_type": "hardlink",
+    "sha256": "631bbee7fe99ae5bf7ee826a00f3b53de4e1a8ea462f295d957c17384c9f5580",
+    "sha256_in_prefix": "631bbee7fe99ae5bf7ee826a00f3b53de4e1a8ea462f295d957c17384c9f5580",
+    "size_in_bytes": 4638
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_init.html",
+    "path_type": "hardlink",
+    "sha256": "38a2bb01ba4d5b96e5fd0138e3303d6b580ead0d78b11509f284ae6c5d7cec86",
+    "sha256_in_prefix": "38a2bb01ba4d5b96e5fd0138e3303d6b580ead0d78b11509f284ae6c5d7cec86",
+    "size_in_bytes": 4779
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_init_with_code.html",
+    "path_type": "hardlink",
+    "sha256": "38a2bb01ba4d5b96e5fd0138e3303d6b580ead0d78b11509f284ae6c5d7cec86",
+    "sha256_in_prefix": "38a2bb01ba4d5b96e5fd0138e3303d6b580ead0d78b11509f284ae6c5d7cec86",
+    "size_in_bytes": 4779
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_set.html",
+    "path_type": "hardlink",
+    "sha256": "5c6572e0d64ea52fc2dc92a974a09326fb03cf5e9344d2887762994e9c63ef2b",
+    "sha256_in_prefix": "5c6572e0d64ea52fc2dc92a974a09326fb03cf5e9344d2887762994e9c63ef2b",
+    "size_in_bytes": 4462
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_strerror.html",
+    "path_type": "hardlink",
+    "sha256": "db5ad2b31e12327a4be1696a4187107208ad3ac6e6a02b0fc728f1a946d43fb2",
+    "sha256_in_prefix": "db5ad2b31e12327a4be1696a4187107208ad3ac6e6a02b0fc728f1a946d43fb2",
+    "size_in_bytes": 4462
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_system_type.html",
+    "path_type": "hardlink",
+    "sha256": "55de49625de5296906bbeceda3edf1ab84011265126c63af19ea3d5b1b0b328a",
+    "sha256_in_prefix": "55de49625de5296906bbeceda3edf1ab84011265126c63af19ea3d5b1b0b328a",
+    "size_in_bytes": 4898
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_to_data.html",
+    "path_type": "hardlink",
+    "sha256": "1770a46741c6178ad15f77266352d09e9e2f043a3a721d964d12ad257f8d606a",
+    "sha256_in_prefix": "1770a46741c6178ad15f77266352d09e9e2f043a3a721d964d12ad257f8d606a",
+    "size_in_bytes": 4673
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_error_to_str.html",
+    "path_type": "hardlink",
+    "sha256": "3238720dbca35ab96779c1f4ba5774d946cbdfb53d9d9baa3dfea37e4afd872c",
+    "sha256_in_prefix": "3238720dbca35ab96779c1f4ba5774d946cbdfb53d9d9baa3dfea37e4afd872c",
+    "size_in_bytes": 5104
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_errors.html",
+    "path_type": "hardlink",
+    "sha256": "b9b55c34ae3d7d36427b121674277a0a9b2f4c23af7ae9ec548d34c1b6e27608",
+    "sha256_in_prefix": "b9b55c34ae3d7d36427b121674277a0a9b2f4c23af7ae9ec548d34c1b6e27608",
+    "size_in_bytes": 6517
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fclose.html",
+    "path_type": "hardlink",
+    "sha256": "3a776425d0fa4ea984cb3f7891371e3ac170199fe9d16c92be07394f0efc27f4",
+    "sha256_in_prefix": "3a776425d0fa4ea984cb3f7891371e3ac170199fe9d16c92be07394f0efc27f4",
+    "size_in_bytes": 4258
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fdopen.html",
+    "path_type": "hardlink",
+    "sha256": "344060ae2a7242863c35c20d96f3eed265f3952e1351b897f584033ba19178dd",
+    "sha256_in_prefix": "344060ae2a7242863c35c20d96f3eed265f3952e1351b897f584033ba19178dd",
+    "size_in_bytes": 7953
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_add.html",
+    "path_type": "hardlink",
+    "sha256": "6593f278752ce0b551ecf2c192a9bd9d80f4f97cfd6099c18c2912edea58acc4",
+    "sha256_in_prefix": "6593f278752ce0b551ecf2c192a9bd9d80f4f97cfd6099c18c2912edea58acc4",
+    "size_in_bytes": 9130
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_attributes_init.html",
+    "path_type": "hardlink",
+    "sha256": "95a294141f52bce51a175b56aff95c2008a8ddae1c8a26294a68e80ca0d1ac1c",
+    "sha256_in_prefix": "95a294141f52bce51a175b56aff95c2008a8ddae1c8a26294a68e80ca0d1ac1c",
+    "size_in_bytes": 4174
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_error_clear.html",
+    "path_type": "hardlink",
+    "sha256": "89c60f562bd45225a48d331b74f192ae8f5547e031945216e562b2016906bd5a",
+    "sha256_in_prefix": "89c60f562bd45225a48d331b74f192ae8f5547e031945216e562b2016906bd5a",
+    "size_in_bytes": 4420
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_error_get.html",
+    "path_type": "hardlink",
+    "sha256": "9c107a3d86d8978f0507801591ffb23ca194f62b8c69a50f9c56b2655d6fef10",
+    "sha256_in_prefix": "9c107a3d86d8978f0507801591ffb23ca194f62b8c69a50f9c56b2655d6fef10",
+    "size_in_bytes": 6168
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_extra_field_delete.html",
+    "path_type": "hardlink",
+    "sha256": "668bbe5ea8f3c0e26ea8a2da1bf1d7a0ddce6c88f4b7ea4de36e6fc881379b69",
+    "sha256_in_prefix": "668bbe5ea8f3c0e26ea8a2da1bf1d7a0ddce6c88f4b7ea4de36e6fc881379b69",
+    "size_in_bytes": 7742
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_extra_field_delete_by_id.html",
+    "path_type": "hardlink",
+    "sha256": "668bbe5ea8f3c0e26ea8a2da1bf1d7a0ddce6c88f4b7ea4de36e6fc881379b69",
+    "sha256_in_prefix": "668bbe5ea8f3c0e26ea8a2da1bf1d7a0ddce6c88f4b7ea4de36e6fc881379b69",
+    "size_in_bytes": 7742
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_extra_field_get.html",
+    "path_type": "hardlink",
+    "sha256": "a7d3ea50a3fc2d3502834c82f57f912a4817281851afa7ed834b658921ada220",
+    "sha256_in_prefix": "a7d3ea50a3fc2d3502834c82f57f912a4817281851afa7ed834b658921ada220",
+    "size_in_bytes": 9006
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_extra_field_get_by_id.html",
+    "path_type": "hardlink",
+    "sha256": "a7d3ea50a3fc2d3502834c82f57f912a4817281851afa7ed834b658921ada220",
+    "sha256_in_prefix": "a7d3ea50a3fc2d3502834c82f57f912a4817281851afa7ed834b658921ada220",
+    "size_in_bytes": 9006
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_extra_field_set.html",
+    "path_type": "hardlink",
+    "sha256": "5cf504cf7a70da91c0efdfdc219a87072f4ca977bb8708d20ed28b82072bc544",
+    "sha256_in_prefix": "5cf504cf7a70da91c0efdfdc219a87072f4ca977bb8708d20ed28b82072bc544",
+    "size_in_bytes": 7208
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_extra_fields_count.html",
+    "path_type": "hardlink",
+    "sha256": "8d3921b551945b8e50992b155e229759fe2286684720d3de59340714794bda76",
+    "sha256_in_prefix": "8d3921b551945b8e50992b155e229759fe2286684720d3de59340714794bda76",
+    "size_in_bytes": 7190
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_extra_fields_count_by_id.html",
+    "path_type": "hardlink",
+    "sha256": "8d3921b551945b8e50992b155e229759fe2286684720d3de59340714794bda76",
+    "sha256_in_prefix": "8d3921b551945b8e50992b155e229759fe2286684720d3de59340714794bda76",
+    "size_in_bytes": 7190
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_get_comment.html",
+    "path_type": "hardlink",
+    "sha256": "c091a3d3c4317c4c9e70f16eedb35f5e1db82f6bc543eb52bb232a579043cdca",
+    "sha256_in_prefix": "c091a3d3c4317c4c9e70f16eedb35f5e1db82f6bc543eb52bb232a579043cdca",
+    "size_in_bytes": 6854
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_get_error.html",
+    "path_type": "hardlink",
+    "sha256": "242446b3d530fe2be73246a93efcbd59e24e2c4208170b72f8847ac920feba3c",
+    "sha256_in_prefix": "242446b3d530fe2be73246a93efcbd59e24e2c4208170b72f8847ac920feba3c",
+    "size_in_bytes": 3959
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_get_external_attributes.html",
+    "path_type": "hardlink",
+    "sha256": "412304108413a15385ff4a7d063958d92e61620fd1848a5e8338beae27eabd77",
+    "sha256_in_prefix": "412304108413a15385ff4a7d063958d92e61620fd1848a5e8338beae27eabd77",
+    "size_in_bytes": 9229
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_is_seekable.html",
+    "path_type": "hardlink",
+    "sha256": "d11e00afed62225636b0612b2caea3b4ee2ba8c9c2b924f6133a907e5b39a0e5",
+    "sha256_in_prefix": "d11e00afed62225636b0612b2caea3b4ee2ba8c9c2b924f6133a907e5b39a0e5",
+    "size_in_bytes": 5405
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_rename.html",
+    "path_type": "hardlink",
+    "sha256": "dac68308a730fa88947de4cecdcac1fce16674c5b211d63fa06d3adb7f22e455",
+    "sha256_in_prefix": "dac68308a730fa88947de4cecdcac1fce16674c5b211d63fa06d3adb7f22e455",
+    "size_in_bytes": 6242
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_replace.html",
+    "path_type": "hardlink",
+    "sha256": "6593f278752ce0b551ecf2c192a9bd9d80f4f97cfd6099c18c2912edea58acc4",
+    "sha256_in_prefix": "6593f278752ce0b551ecf2c192a9bd9d80f4f97cfd6099c18c2912edea58acc4",
+    "size_in_bytes": 9130
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_set_comment.html",
+    "path_type": "hardlink",
+    "sha256": "a5885bb0e95ede1a1d7767491d7f286330a8168e181fd90eaa171a69e4a1cf3d",
+    "sha256_in_prefix": "a5885bb0e95ede1a1d7767491d7f286330a8168e181fd90eaa171a69e4a1cf3d",
+    "size_in_bytes": 6697
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_set_dostime.html",
+    "path_type": "hardlink",
+    "sha256": "8a817c77b307e0d39639f367022a816a1c2d06f03461c89c53dd4bf70bc9cb2b",
+    "sha256_in_prefix": "8a817c77b307e0d39639f367022a816a1c2d06f03461c89c53dd4bf70bc9cb2b",
+    "size_in_bytes": 7503
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_set_encryption.html",
+    "path_type": "hardlink",
+    "sha256": "c40c70b8c6baa94fbfd2887a9cf165b0c81fe1f6ccd4065fe137a5fcf25beed2",
+    "sha256_in_prefix": "c40c70b8c6baa94fbfd2887a9cf165b0c81fe1f6ccd4065fe137a5fcf25beed2",
+    "size_in_bytes": 7502
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_set_external_attributes.html",
+    "path_type": "hardlink",
+    "sha256": "17dc34bffbeff8e1153e3195d21aac7d1c0911e0593305c1f32a1c1f18d0f49a",
+    "sha256_in_prefix": "17dc34bffbeff8e1153e3195d21aac7d1c0911e0593305c1f32a1c1f18d0f49a",
+    "size_in_bytes": 5857
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_set_mtime.html",
+    "path_type": "hardlink",
+    "sha256": "8a817c77b307e0d39639f367022a816a1c2d06f03461c89c53dd4bf70bc9cb2b",
+    "sha256_in_prefix": "8a817c77b307e0d39639f367022a816a1c2d06f03461c89c53dd4bf70bc9cb2b",
+    "size_in_bytes": 7503
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_file_strerror.html",
+    "path_type": "hardlink",
+    "sha256": "7f14f9ccd1802e48ebc890398a2417fd3fb71e902d446ed8a2cd4aec0be693cc",
+    "sha256_in_prefix": "7f14f9ccd1802e48ebc890398a2417fd3fb71e902d446ed8a2cd4aec0be693cc",
+    "size_in_bytes": 5047
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fopen.html",
+    "path_type": "hardlink",
+    "sha256": "2ad1bf9870c3f0992f3752c174cfa42528f8c0e695a89ffd7c6549330fb5a5df",
+    "sha256_in_prefix": "2ad1bf9870c3f0992f3752c174cfa42528f8c0e695a89ffd7c6549330fb5a5df",
+    "size_in_bytes": 8919
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fopen_encrypted.html",
+    "path_type": "hardlink",
+    "sha256": "511c072f82b8833fc08ed0c07bd38904efa805d76fdc3a33179524bde29331e6",
+    "sha256_in_prefix": "511c072f82b8833fc08ed0c07bd38904efa805d76fdc3a33179524bde29331e6",
+    "size_in_bytes": 7813
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fopen_index.html",
+    "path_type": "hardlink",
+    "sha256": "2ad1bf9870c3f0992f3752c174cfa42528f8c0e695a89ffd7c6549330fb5a5df",
+    "sha256_in_prefix": "2ad1bf9870c3f0992f3752c174cfa42528f8c0e695a89ffd7c6549330fb5a5df",
+    "size_in_bytes": 8919
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fopen_index_encrypted.html",
+    "path_type": "hardlink",
+    "sha256": "511c072f82b8833fc08ed0c07bd38904efa805d76fdc3a33179524bde29331e6",
+    "sha256_in_prefix": "511c072f82b8833fc08ed0c07bd38904efa805d76fdc3a33179524bde29331e6",
+    "size_in_bytes": 7813
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fread.html",
+    "path_type": "hardlink",
+    "sha256": "fc9dab4df9b8cb06197c293699db9b4bfb41d6b8f27702cd1da1ae8fea6aa410",
+    "sha256_in_prefix": "fc9dab4df9b8cb06197c293699db9b4bfb41d6b8f27702cd1da1ae8fea6aa410",
+    "size_in_bytes": 5054
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_fseek.html",
+    "path_type": "hardlink",
+    "sha256": "d11e00afed62225636b0612b2caea3b4ee2ba8c9c2b924f6133a907e5b39a0e5",
+    "sha256_in_prefix": "d11e00afed62225636b0612b2caea3b4ee2ba8c9c2b924f6133a907e5b39a0e5",
+    "size_in_bytes": 5405
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_ftell.html",
+    "path_type": "hardlink",
+    "sha256": "ae2119af6c6ca5e2425901bf0c06a46b470325a8ca247aa83fdf47b0b958c30c",
+    "sha256_in_prefix": "ae2119af6c6ca5e2425901bf0c06a46b470325a8ca247aa83fdf47b0b958c30c",
+    "size_in_bytes": 4384
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_get_archive_comment.html",
+    "path_type": "hardlink",
+    "sha256": "8146498731c6bb43a6833068bf8d0c76661dfaa11600f9853329215c236f29cd",
+    "sha256_in_prefix": "8146498731c6bb43a6833068bf8d0c76661dfaa11600f9853329215c236f29cd",
+    "size_in_bytes": 6183
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_get_archive_flag.html",
+    "path_type": "hardlink",
+    "sha256": "e178faa25bbc1e8216cd2f0f20d5cfa247340f6835d9f4a1633f962253358ed7",
+    "sha256_in_prefix": "e178faa25bbc1e8216cd2f0f20d5cfa247340f6835d9f4a1633f962253358ed7",
+    "size_in_bytes": 6569
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_get_error.html",
+    "path_type": "hardlink",
+    "sha256": "0b9c0ce86bd23cd42a8085ac52ddddb8736da0e6058516ee48536cbae64aebd4",
+    "sha256_in_prefix": "0b9c0ce86bd23cd42a8085ac52ddddb8736da0e6058516ee48536cbae64aebd4",
+    "size_in_bytes": 4061
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_get_file_comment.html",
+    "path_type": "hardlink",
+    "sha256": "ff9d4f46208e438131bfe8c6b3cc54f0e034ae5a3f839c5b31aa0baf32d8bdab",
+    "sha256_in_prefix": "ff9d4f46208e438131bfe8c6b3cc54f0e034ae5a3f839c5b31aa0baf32d8bdab",
+    "size_in_bytes": 4652
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_get_name.html",
+    "path_type": "hardlink",
+    "sha256": "a9eacc30e7bc61e77ca551d5b286392c808de12e4d4b137af73651976ff08e03",
+    "sha256_in_prefix": "a9eacc30e7bc61e77ca551d5b286392c808de12e4d4b137af73651976ff08e03",
+    "size_in_bytes": 7070
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_get_num_entries.html",
+    "path_type": "hardlink",
+    "sha256": "5b7b4293031b03cfa0cb64273e64ef15a7bd53f59772e90c9fe3de795f5083cc",
+    "sha256_in_prefix": "5b7b4293031b03cfa0cb64273e64ef15a7bd53f59772e90c9fe3de795f5083cc",
+    "size_in_bytes": 5162
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_get_num_files.html",
+    "path_type": "hardlink",
+    "sha256": "2bbcfbcc862f89fee524c4e3740eb92440b93771899104fb64cbdb8d6728f010",
+    "sha256_in_prefix": "2bbcfbcc862f89fee524c4e3740eb92440b93771899104fb64cbdb8d6728f010",
+    "size_in_bytes": 4706
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_libzip_version.html",
+    "path_type": "hardlink",
+    "sha256": "88d1a4a8230339141468ff96908f7a775a18fff07d538e047f250169f39ad938",
+    "sha256_in_prefix": "88d1a4a8230339141468ff96908f7a775a18fff07d538e047f250169f39ad938",
+    "size_in_bytes": 4199
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_name_locate.html",
+    "path_type": "hardlink",
+    "sha256": "0c80e589bc7cc3c1d784936280cbb85a982c0de8de6e68f2f297942ba5acfff9",
+    "sha256_in_prefix": "0c80e589bc7cc3c1d784936280cbb85a982c0de8de6e68f2f297942ba5acfff9",
+    "size_in_bytes": 8156
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_open.html",
+    "path_type": "hardlink",
+    "sha256": "20fffb9b0d30a5f48e37eb3aa6c223866e62a1ee72957007670fc1dbbb20e09f",
+    "sha256_in_prefix": "20fffb9b0d30a5f48e37eb3aa6c223866e62a1ee72957007670fc1dbbb20e09f",
+    "size_in_bytes": 9834
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_open_from_source.html",
+    "path_type": "hardlink",
+    "sha256": "20fffb9b0d30a5f48e37eb3aa6c223866e62a1ee72957007670fc1dbbb20e09f",
+    "sha256_in_prefix": "20fffb9b0d30a5f48e37eb3aa6c223866e62a1ee72957007670fc1dbbb20e09f",
+    "size_in_bytes": 9834
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_register_cancel_callback_with_state.html",
+    "path_type": "hardlink",
+    "sha256": "20f1fd95e4c08e64cb11e7356ec357e7dca3913a16e4555b56dc3376eab4c88c",
+    "sha256_in_prefix": "20f1fd95e4c08e64cb11e7356ec357e7dca3913a16e4555b56dc3376eab4c88c",
+    "size_in_bytes": 5575
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_register_progress_callback.html",
+    "path_type": "hardlink",
+    "sha256": "e77106b68b273f0b7601ef49ff8991557c04118bfe4b84e4b48323eb2a69d798",
+    "sha256_in_prefix": "e77106b68b273f0b7601ef49ff8991557c04118bfe4b84e4b48323eb2a69d798",
+    "size_in_bytes": 5045
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_register_progress_callback_with_state.html",
+    "path_type": "hardlink",
+    "sha256": "36f36c2d15dbe9a17c49f410599f3d441c0f2f5f2c30e01e18aa5863b8c82959",
+    "sha256_in_prefix": "36f36c2d15dbe9a17c49f410599f3d441c0f2f5f2c30e01e18aa5863b8c82959",
+    "size_in_bytes": 5703
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_rename.html",
+    "path_type": "hardlink",
+    "sha256": "109ffef1ec1d6c4ba2f92f7ed86ab705283f4bbe632a685c307bc53882c670c9",
+    "sha256_in_prefix": "109ffef1ec1d6c4ba2f92f7ed86ab705283f4bbe632a685c307bc53882c670c9",
+    "size_in_bytes": 4478
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_replace.html",
+    "path_type": "hardlink",
+    "sha256": "a5694ca140f1e29e597b88633b8354624dafcc3e5e4dd12fc194b07b1533041e",
+    "sha256_in_prefix": "a5694ca140f1e29e597b88633b8354624dafcc3e5e4dd12fc194b07b1533041e",
+    "size_in_bytes": 5536
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_set_archive_comment.html",
+    "path_type": "hardlink",
+    "sha256": "4d1ff2956b94ac3ec550eaa4513c55217b894c2566cc8436dfb371f4cded36b6",
+    "sha256_in_prefix": "4d1ff2956b94ac3ec550eaa4513c55217b894c2566cc8436dfb371f4cded36b6",
+    "size_in_bytes": 5655
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_set_archive_flag.html",
+    "path_type": "hardlink",
+    "sha256": "38118151c3e21ea39efc6c65507092ed7079fa18868711fd7d2203ffdde44612",
+    "sha256_in_prefix": "38118151c3e21ea39efc6c65507092ed7079fa18868711fd7d2203ffdde44612",
+    "size_in_bytes": 5780
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_set_default_password.html",
+    "path_type": "hardlink",
+    "sha256": "a925fb6abf379c682a62fb4367e93977419ed8479d3cc194598395d4b24af9cd",
+    "sha256_in_prefix": "a925fb6abf379c682a62fb4367e93977419ed8479d3cc194598395d4b24af9cd",
+    "size_in_bytes": 5557
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_set_file_comment.html",
+    "path_type": "hardlink",
+    "sha256": "34e197ba898ffce1b984061b61c941a843599a80051e1d460dab44baf42c9865",
+    "sha256_in_prefix": "34e197ba898ffce1b984061b61c941a843599a80051e1d460dab44baf42c9865",
+    "size_in_bytes": 4877
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_set_file_compression.html",
+    "path_type": "hardlink",
+    "sha256": "01aa02cce73c40b8b030845e78436509014162c6b3fc93837c240b78a2b8b326",
+    "sha256_in_prefix": "01aa02cce73c40b8b030845e78436509014162c6b3fc93837c240b78a2b8b326",
+    "size_in_bytes": 8586
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source.html",
+    "path_type": "hardlink",
+    "sha256": "e2109c0ab48346658d0b3908e657958eb6dcd48a951fd459f6d0c6dc56ef5779",
+    "sha256_in_prefix": "e2109c0ab48346658d0b3908e657958eb6dcd48a951fd459f6d0c6dc56ef5779",
+    "size_in_bytes": 5795
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_begin_write.html",
+    "path_type": "hardlink",
+    "sha256": "346c3c54a6bf50a627ad8af4be6492e955e1e5c96b20a1509f464fec66fc9187",
+    "sha256_in_prefix": "346c3c54a6bf50a627ad8af4be6492e955e1e5c96b20a1509f464fec66fc9187",
+    "size_in_bytes": 5610
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_begin_write_cloning.html",
+    "path_type": "hardlink",
+    "sha256": "346c3c54a6bf50a627ad8af4be6492e955e1e5c96b20a1509f464fec66fc9187",
+    "sha256_in_prefix": "346c3c54a6bf50a627ad8af4be6492e955e1e5c96b20a1509f464fec66fc9187",
+    "size_in_bytes": 5610
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_buffer.html",
+    "path_type": "hardlink",
+    "sha256": "c75c92e8178d706279ac4a755eca13c11c6cf91cf44151e482f5f150b6ae2ded",
+    "sha256_in_prefix": "c75c92e8178d706279ac4a755eca13c11c6cf91cf44151e482f5f150b6ae2ded",
+    "size_in_bytes": 6307
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_buffer_create.html",
+    "path_type": "hardlink",
+    "sha256": "c75c92e8178d706279ac4a755eca13c11c6cf91cf44151e482f5f150b6ae2ded",
+    "sha256_in_prefix": "c75c92e8178d706279ac4a755eca13c11c6cf91cf44151e482f5f150b6ae2ded",
+    "size_in_bytes": 6307
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_buffer_fragment.html",
+    "path_type": "hardlink",
+    "sha256": "fa8b0e4728d9b772ee06c205c8b2bee9be7f15cc5c00e0bdf68b7d7e8d17c1af",
+    "sha256_in_prefix": "fa8b0e4728d9b772ee06c205c8b2bee9be7f15cc5c00e0bdf68b7d7e8d17c1af",
+    "size_in_bytes": 6857
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_buffer_fragment_create.html",
+    "path_type": "hardlink",
+    "sha256": "fa8b0e4728d9b772ee06c205c8b2bee9be7f15cc5c00e0bdf68b7d7e8d17c1af",
+    "sha256_in_prefix": "fa8b0e4728d9b772ee06c205c8b2bee9be7f15cc5c00e0bdf68b7d7e8d17c1af",
+    "size_in_bytes": 6857
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_close.html",
+    "path_type": "hardlink",
+    "sha256": "422ee7b14682c994bddad599683050401cc581f6cf354466ad0eca9cf8773e8f",
+    "sha256_in_prefix": "422ee7b14682c994bddad599683050401cc581f6cf354466ad0eca9cf8773e8f",
+    "size_in_bytes": 4452
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_commit_write.html",
+    "path_type": "hardlink",
+    "sha256": "e2327154a8883697c43001c5a7ba6e1ddad96d2d28b34141f72e577f65e175f8",
+    "sha256_in_prefix": "e2327154a8883697c43001c5a7ba6e1ddad96d2d28b34141f72e577f65e175f8",
+    "size_in_bytes": 4783
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_error.html",
+    "path_type": "hardlink",
+    "sha256": "b7af452db3b6358c9ef2f70eb61842cf2f5941cd218d41344627b3b242ad1220",
+    "sha256_in_prefix": "b7af452db3b6358c9ef2f70eb61842cf2f5941cd218d41344627b3b242ad1220",
+    "size_in_bytes": 4098
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_file.html",
+    "path_type": "hardlink",
+    "sha256": "fb4997caef4cae2f74bcf0d6d5115190291c911c00296058bdc60b884118864a",
+    "sha256_in_prefix": "fb4997caef4cae2f74bcf0d6d5115190291c911c00296058bdc60b884118864a",
+    "size_in_bytes": 7820
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_file_create.html",
+    "path_type": "hardlink",
+    "sha256": "fb4997caef4cae2f74bcf0d6d5115190291c911c00296058bdc60b884118864a",
+    "sha256_in_prefix": "fb4997caef4cae2f74bcf0d6d5115190291c911c00296058bdc60b884118864a",
+    "size_in_bytes": 7820
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_filep.html",
+    "path_type": "hardlink",
+    "sha256": "79fbb1f35e02a74d7bd39f258a5ee7ec9d9b80bc9232c34a583a180eed12e292",
+    "sha256_in_prefix": "79fbb1f35e02a74d7bd39f258a5ee7ec9d9b80bc9232c34a583a180eed12e292",
+    "size_in_bytes": 6589
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_filep_create.html",
+    "path_type": "hardlink",
+    "sha256": "79fbb1f35e02a74d7bd39f258a5ee7ec9d9b80bc9232c34a583a180eed12e292",
+    "sha256_in_prefix": "79fbb1f35e02a74d7bd39f258a5ee7ec9d9b80bc9232c34a583a180eed12e292",
+    "size_in_bytes": 6589
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_free.html",
+    "path_type": "hardlink",
+    "sha256": "ed81e23ac57d4d374f1bd32a078f83f9f60e9a9f3606c5b61d9a661b4779d022",
+    "sha256_in_prefix": "ed81e23ac57d4d374f1bd32a078f83f9f60e9a9f3606c5b61d9a661b4779d022",
+    "size_in_bytes": 4535
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_function.html",
+    "path_type": "hardlink",
+    "sha256": "d500bf03f51803982534fff38f412bd370e53dfc154620be276a064dd12788ca",
+    "sha256_in_prefix": "d500bf03f51803982534fff38f412bd370e53dfc154620be276a064dd12788ca",
+    "size_in_bytes": 19863
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_function_create.html",
+    "path_type": "hardlink",
+    "sha256": "d500bf03f51803982534fff38f412bd370e53dfc154620be276a064dd12788ca",
+    "sha256_in_prefix": "d500bf03f51803982534fff38f412bd370e53dfc154620be276a064dd12788ca",
+    "size_in_bytes": 19863
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_is_deleted.html",
+    "path_type": "hardlink",
+    "sha256": "0d57b535b8c7d81636f4897de2af444f0144cbe11071550beb9790970993fd75",
+    "sha256_in_prefix": "0d57b535b8c7d81636f4897de2af444f0144cbe11071550beb9790970993fd75",
+    "size_in_bytes": 4325
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_is_seekable.html",
+    "path_type": "hardlink",
+    "sha256": "1d1b007535db1cdac9e3b073007696a8b1605ccd87c7bafafa028f29ee9ef03a",
+    "sha256_in_prefix": "1d1b007535db1cdac9e3b073007696a8b1605ccd87c7bafafa028f29ee9ef03a",
+    "size_in_bytes": 4360
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_keep.html",
+    "path_type": "hardlink",
+    "sha256": "18b83868d7c8c3de017e24dc62467b99cd78581c1cf027fa46f98258f19c393d",
+    "sha256_in_prefix": "18b83868d7c8c3de017e24dc62467b99cd78581c1cf027fa46f98258f19c393d",
+    "size_in_bytes": 4075
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_layered.html",
+    "path_type": "hardlink",
+    "sha256": "3c6516abd91d6dcc1d09c3b68923f7fe3eb11b42c49af3c9c1e498c54ada288b",
+    "sha256_in_prefix": "3c6516abd91d6dcc1d09c3b68923f7fe3eb11b42c49af3c9c1e498c54ada288b",
+    "size_in_bytes": 10302
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_layered_create.html",
+    "path_type": "hardlink",
+    "sha256": "3c6516abd91d6dcc1d09c3b68923f7fe3eb11b42c49af3c9c1e498c54ada288b",
+    "sha256_in_prefix": "3c6516abd91d6dcc1d09c3b68923f7fe3eb11b42c49af3c9c1e498c54ada288b",
+    "size_in_bytes": 10302
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_make_command_bitmap.html",
+    "path_type": "hardlink",
+    "sha256": "31ca7a6d9168b35f25a61f54da3d30842a5ea5997e75f0bd46f0828e6a5c0ffb",
+    "sha256_in_prefix": "31ca7a6d9168b35f25a61f54da3d30842a5ea5997e75f0bd46f0828e6a5c0ffb",
+    "size_in_bytes": 4344
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_open.html",
+    "path_type": "hardlink",
+    "sha256": "76c9039df7865c8ee008fa0136fd3106adf30c3e491f710a8929c8dfe281a0e4",
+    "sha256_in_prefix": "76c9039df7865c8ee008fa0136fd3106adf30c3e491f710a8929c8dfe281a0e4",
+    "size_in_bytes": 4606
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_read.html",
+    "path_type": "hardlink",
+    "sha256": "82c9b0c51bbff21674e71c03389ff13c427b544f43cb7c083a66ab6259e1c6b0",
+    "sha256_in_prefix": "82c9b0c51bbff21674e71c03389ff13c427b544f43cb7c083a66ab6259e1c6b0",
+    "size_in_bytes": 5027
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_rollback_write.html",
+    "path_type": "hardlink",
+    "sha256": "374b0257b14439abfeb40be90a1a90a72e29836643b3e8fd4eff01a55a25f7d7",
+    "sha256_in_prefix": "374b0257b14439abfeb40be90a1a90a72e29836643b3e8fd4eff01a55a25f7d7",
+    "size_in_bytes": 4615
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_seek.html",
+    "path_type": "hardlink",
+    "sha256": "2bcd0d299fed47f30fd42d7176142bc45a690ef212ea52700bf0e285f32d90a1",
+    "sha256_in_prefix": "2bcd0d299fed47f30fd42d7176142bc45a690ef212ea52700bf0e285f32d90a1",
+    "size_in_bytes": 5304
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_seek_compute_offset.html",
+    "path_type": "hardlink",
+    "sha256": "088b3328ff02ed5b6f8a09ee9a6cf2f157846468da6dbc4c40b1238eb874cc85",
+    "sha256_in_prefix": "088b3328ff02ed5b6f8a09ee9a6cf2f157846468da6dbc4c40b1238eb874cc85",
+    "size_in_bytes": 5366
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_seek_write.html",
+    "path_type": "hardlink",
+    "sha256": "f4b01176f3e50a7fde434cea4bc94ce682cc94a9a4141b14c8d250246c8bd1ad",
+    "sha256_in_prefix": "f4b01176f3e50a7fde434cea4bc94ce682cc94a9a4141b14c8d250246c8bd1ad",
+    "size_in_bytes": 5545
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_stat.html",
+    "path_type": "hardlink",
+    "sha256": "69e5bccfe066b0a482f3c78badd803cdd2c187955941b63c5f4f623eea4222f7",
+    "sha256_in_prefix": "69e5bccfe066b0a482f3c78badd803cdd2c187955941b63c5f4f623eea4222f7",
+    "size_in_bytes": 7510
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_tell.html",
+    "path_type": "hardlink",
+    "sha256": "1ec5274f7a86640827d5b3bcb82328770b4a21b2af462b0b0ba55627d67a1a35",
+    "sha256_in_prefix": "1ec5274f7a86640827d5b3bcb82328770b4a21b2af462b0b0ba55627d67a1a35",
+    "size_in_bytes": 4693
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_tell_write.html",
+    "path_type": "hardlink",
+    "sha256": "fe4463e4123e859cd5d96461734cdf83ebff464111f78afdb1dddd1e69361b48",
+    "sha256_in_prefix": "fe4463e4123e859cd5d96461734cdf83ebff464111f78afdb1dddd1e69361b48",
+    "size_in_bytes": 5003
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_win32a.html",
+    "path_type": "hardlink",
+    "sha256": "0b9cf6957bec4985f457799a218109e2ef05a58669a47c835cc1e9ad641f1716",
+    "sha256_in_prefix": "0b9cf6957bec4985f457799a218109e2ef05a58669a47c835cc1e9ad641f1716",
+    "size_in_bytes": 7050
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_win32a_create.html",
+    "path_type": "hardlink",
+    "sha256": "0b9cf6957bec4985f457799a218109e2ef05a58669a47c835cc1e9ad641f1716",
+    "sha256_in_prefix": "0b9cf6957bec4985f457799a218109e2ef05a58669a47c835cc1e9ad641f1716",
+    "size_in_bytes": 7050
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_win32handle.html",
+    "path_type": "hardlink",
+    "sha256": "a267d071984e18a96a333d1e7ebe8a0a5b8c5263bc5c902bdb259836cffebb80",
+    "sha256_in_prefix": "a267d071984e18a96a333d1e7ebe8a0a5b8c5263bc5c902bdb259836cffebb80",
+    "size_in_bytes": 6627
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_win32handle_create.html",
+    "path_type": "hardlink",
+    "sha256": "a267d071984e18a96a333d1e7ebe8a0a5b8c5263bc5c902bdb259836cffebb80",
+    "sha256_in_prefix": "a267d071984e18a96a333d1e7ebe8a0a5b8c5263bc5c902bdb259836cffebb80",
+    "size_in_bytes": 6627
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_win32w.html",
+    "path_type": "hardlink",
+    "sha256": "7aa2919278b68866ece11117afc9b4c6475282e4990e52f33d185b6e281c0c94",
+    "sha256_in_prefix": "7aa2919278b68866ece11117afc9b4c6475282e4990e52f33d185b6e281c0c94",
+    "size_in_bytes": 7009
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_win32w_create.html",
+    "path_type": "hardlink",
+    "sha256": "7aa2919278b68866ece11117afc9b4c6475282e4990e52f33d185b6e281c0c94",
+    "sha256_in_prefix": "7aa2919278b68866ece11117afc9b4c6475282e4990e52f33d185b6e281c0c94",
+    "size_in_bytes": 7009
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_window_create.html",
+    "path_type": "hardlink",
+    "sha256": "917905da054413ddc84c13d41080bb4c30916e73a5ea59c392a381e5edf26be8",
+    "sha256_in_prefix": "917905da054413ddc84c13d41080bb4c30916e73a5ea59c392a381e5edf26be8",
+    "size_in_bytes": 5798
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_write.html",
+    "path_type": "hardlink",
+    "sha256": "6658b76240be074db5339884987db1b03b0f7761c57680ce09a78b49a9fd4376",
+    "sha256_in_prefix": "6658b76240be074db5339884987db1b03b0f7761c57680ce09a78b49a9fd4376",
+    "size_in_bytes": 5160
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_zip.html",
+    "path_type": "hardlink",
+    "sha256": "21648bc2182ead984b413994e5afdf8bce7d548aac6e40a02a3258cb3d8a1965",
+    "sha256_in_prefix": "21648bc2182ead984b413994e5afdf8bce7d548aac6e40a02a3258cb3d8a1965",
+    "size_in_bytes": 8164
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_zip_create.html",
+    "path_type": "hardlink",
+    "sha256": "21648bc2182ead984b413994e5afdf8bce7d548aac6e40a02a3258cb3d8a1965",
+    "sha256_in_prefix": "21648bc2182ead984b413994e5afdf8bce7d548aac6e40a02a3258cb3d8a1965",
+    "size_in_bytes": 8164
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_zip_file.html",
+    "path_type": "hardlink",
+    "sha256": "22cda95170c8194aab321b31935ecdcf3044ef3ddb5c04b8c9fe0893fca6f879",
+    "sha256_in_prefix": "22cda95170c8194aab321b31935ecdcf3044ef3ddb5c04b8c9fe0893fca6f879",
+    "size_in_bytes": 8480
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_source_zip_file_create.html",
+    "path_type": "hardlink",
+    "sha256": "22cda95170c8194aab321b31935ecdcf3044ef3ddb5c04b8c9fe0893fca6f879",
+    "sha256_in_prefix": "22cda95170c8194aab321b31935ecdcf3044ef3ddb5c04b8c9fe0893fca6f879",
+    "size_in_bytes": 8480
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_stat.html",
+    "path_type": "hardlink",
+    "sha256": "2d0a45e2125ff3fb0bcb508c56980c1d06d73b4f67c44cc5c2fcda9e4e345c47",
+    "sha256_in_prefix": "2d0a45e2125ff3fb0bcb508c56980c1d06d73b4f67c44cc5c2fcda9e4e345c47",
+    "size_in_bytes": 9673
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_stat_index.html",
+    "path_type": "hardlink",
+    "sha256": "2d0a45e2125ff3fb0bcb508c56980c1d06d73b4f67c44cc5c2fcda9e4e345c47",
+    "sha256_in_prefix": "2d0a45e2125ff3fb0bcb508c56980c1d06d73b4f67c44cc5c2fcda9e4e345c47",
+    "size_in_bytes": 9673
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_stat_init.html",
+    "path_type": "hardlink",
+    "sha256": "6237b2470115f07d1cf1b6f32bb7fae376086b88924fb17f3c8a19f7808af7cd",
+    "sha256_in_prefix": "6237b2470115f07d1cf1b6f32bb7fae376086b88924fb17f3c8a19f7808af7cd",
+    "size_in_bytes": 4703
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_strerror.html",
+    "path_type": "hardlink",
+    "sha256": "7f14f9ccd1802e48ebc890398a2417fd3fb71e902d446ed8a2cd4aec0be693cc",
+    "sha256_in_prefix": "7f14f9ccd1802e48ebc890398a2417fd3fb71e902d446ed8a2cd4aec0be693cc",
+    "size_in_bytes": 5047
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_unchange.html",
+    "path_type": "hardlink",
+    "sha256": "a3ca3a910c7634335cc4b751a92332d393733685404305045fa18a2f0cf16c93",
+    "sha256_in_prefix": "a3ca3a910c7634335cc4b751a92332d393733685404305045fa18a2f0cf16c93",
+    "size_in_bytes": 5104
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_unchange_all.html",
+    "path_type": "hardlink",
+    "sha256": "c286a81df08ada10a81c28356f0af8370e2675a7cfe063eefceb971eb6d68cc5",
+    "sha256_in_prefix": "c286a81df08ada10a81c28356f0af8370e2675a7cfe063eefceb971eb6d68cc5",
+    "size_in_bytes": 4332
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zip_unchange_archive.html",
+    "path_type": "hardlink",
+    "sha256": "f91256d772fc66efcea65a10c5580070e510b8bb158f2b1f7409ee5878b25e5b",
+    "sha256_in_prefix": "f91256d772fc66efcea65a10c5580070e510b8bb158f2b1f7409ee5878b25e5b",
+    "size_in_bytes": 4396
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zipcmp.html",
+    "path_type": "hardlink",
+    "sha256": "9e2f0dc8bc57552b96872d00f02518c205dae7ac78fd516f06f9cfbea02538c8",
+    "sha256_in_prefix": "9e2f0dc8bc57552b96872d00f02518c205dae7ac78fd516f06f9cfbea02538c8",
+    "size_in_bytes": 5959
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/zipmerge.html",
+    "path_type": "hardlink",
+    "sha256": "ff6eef9bf64ad4398b524c85babbe4894f77e9b569c6617b7485887632e669bf",
+    "sha256_in_prefix": "ff6eef9bf64ad4398b524c85babbe4894f77e9b569c6617b7485887632e669bf",
+    "size_in_bytes": 6341
+   },
+   {
+    "_path": "Library/share/doc/libzip/libzip/ziptool.html",
+    "path_type": "hardlink",
+    "sha256": "d5048f1c267c6f75fa937e00fe0fa2af5977402c64e1a8a3a389d0a83638e888",
+    "sha256_in_prefix": "d5048f1c267c6f75fa937e00fe0fa2af5977402c64e1a8a3a389d0a83638e888",
+    "size_in_bytes": 19354
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "8ed49d8aa0ff908e16c82f92154174027c8906429e8b63d71f0b27ecc987b43e",
+ "size": 146856,
+ "subdir": "win-64",
+ "timestamp": 1730442305000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/libzip-1.11.2-h3135430_0.conda",
+ "version": "1.11.2"
+}

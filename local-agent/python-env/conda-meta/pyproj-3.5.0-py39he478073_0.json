@@ -1,0 +1,607 @@
+{
+ "build": "py39he478073_0",
+ "build_number": 0,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "certifi",
+  "proj >=9.1.1,<9.1.2.0a0",
+  "python >=3.9,<3.10.0a0",
+  "python_abi 3.9.* *_cp39",
+  "ucrt >=10.0.20348.0",
+  "vc >=14.2,<15",
+  "vs2015_runtime >=14.29.30139"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Lib/site-packages/pyproj-3.5.0.dist-info/INSTALLER",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/LICENSE",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/LICENSE_proj",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/METADATA",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/RECORD",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/REQUESTED",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/WHEEL",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/direct_url.json",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/entry_points.txt",
+  "Lib/site-packages/pyproj-3.5.0.dist-info/top_level.txt",
+  "Lib/site-packages/pyproj/__init__.py",
+  "Lib/site-packages/pyproj/__main__.py",
+  "Lib/site-packages/pyproj/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/__main__.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/_show_versions.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/aoi.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/datadir.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/enums.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/exceptions.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/geod.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/network.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/proj.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/sync.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/transformer.cpython-39.pyc",
+  "Lib/site-packages/pyproj/__pycache__/utils.cpython-39.pyc",
+  "Lib/site-packages/pyproj/_compat.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/_compat.pyi",
+  "Lib/site-packages/pyproj/_crs.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/_crs.pyi",
+  "Lib/site-packages/pyproj/_datadir.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/_datadir.pyi",
+  "Lib/site-packages/pyproj/_geod.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/_geod.pyi",
+  "Lib/site-packages/pyproj/_network.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/_network.pyi",
+  "Lib/site-packages/pyproj/_show_versions.py",
+  "Lib/site-packages/pyproj/_sync.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/_sync.pyi",
+  "Lib/site-packages/pyproj/_transformer.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/_transformer.pyi",
+  "Lib/site-packages/pyproj/aoi.py",
+  "Lib/site-packages/pyproj/crs/__init__.py",
+  "Lib/site-packages/pyproj/crs/__pycache__/__init__.cpython-39.pyc",
+  "Lib/site-packages/pyproj/crs/__pycache__/_cf1x8.cpython-39.pyc",
+  "Lib/site-packages/pyproj/crs/__pycache__/coordinate_operation.cpython-39.pyc",
+  "Lib/site-packages/pyproj/crs/__pycache__/coordinate_system.cpython-39.pyc",
+  "Lib/site-packages/pyproj/crs/__pycache__/crs.cpython-39.pyc",
+  "Lib/site-packages/pyproj/crs/__pycache__/datum.cpython-39.pyc",
+  "Lib/site-packages/pyproj/crs/__pycache__/enums.cpython-39.pyc",
+  "Lib/site-packages/pyproj/crs/_cf1x8.py",
+  "Lib/site-packages/pyproj/crs/coordinate_operation.py",
+  "Lib/site-packages/pyproj/crs/coordinate_system.py",
+  "Lib/site-packages/pyproj/crs/crs.py",
+  "Lib/site-packages/pyproj/crs/datum.py",
+  "Lib/site-packages/pyproj/crs/enums.py",
+  "Lib/site-packages/pyproj/database.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/database.pyi",
+  "Lib/site-packages/pyproj/datadir.py",
+  "Lib/site-packages/pyproj/enums.py",
+  "Lib/site-packages/pyproj/exceptions.py",
+  "Lib/site-packages/pyproj/geod.py",
+  "Lib/site-packages/pyproj/list.cp39-win_amd64.pyd",
+  "Lib/site-packages/pyproj/list.pyi",
+  "Lib/site-packages/pyproj/network.py",
+  "Lib/site-packages/pyproj/proj.py",
+  "Lib/site-packages/pyproj/py.typed",
+  "Lib/site-packages/pyproj/sync.py",
+  "Lib/site-packages/pyproj/transformer.py",
+  "Lib/site-packages/pyproj/utils.py",
+  "Scripts/pyproj-script.py",
+  "Scripts/pyproj.exe"
+ ],
+ "fn": "pyproj-3.5.0-py39he478073_0.conda",
+ "license": "MIT",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "197c280eeeca1f2a978505b4bb23dacf",
+ "name": "pyproj",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/INSTALLER",
+    "path_type": "hardlink",
+    "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+    "size_in_bytes": 5
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/LICENSE",
+    "path_type": "hardlink",
+    "sha256": "b3f4b194e9dd8c0371fc77bce65954d1774f7af510870dac48c6feb2e6559544",
+    "sha256_in_prefix": "b3f4b194e9dd8c0371fc77bce65954d1774f7af510870dac48c6feb2e6559544",
+    "size_in_bytes": 1118
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/LICENSE_proj",
+    "path_type": "hardlink",
+    "sha256": "ac9caff7979c906774d756815d1d473145284ba7ba9a5ef1c5fa77e6a30cef82",
+    "sha256_in_prefix": "ac9caff7979c906774d756815d1d473145284ba7ba9a5ef1c5fa77e6a30cef82",
+    "size_in_bytes": 1720
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/METADATA",
+    "path_type": "hardlink",
+    "sha256": "e693417f379b6b2470bc3c8e04b1b369091b0deb0f21945dd8f4f235e0ba6e69",
+    "sha256_in_prefix": "e693417f379b6b2470bc3c8e04b1b369091b0deb0f21945dd8f4f235e0ba6e69",
+    "size_in_bytes": 28956
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/RECORD",
+    "path_type": "hardlink",
+    "sha256": "2efb57df4ff61e8324f76fd7a79b5855f59be0ac895cc41b9f4f4e6834e002dd",
+    "sha256_in_prefix": "2efb57df4ff61e8324f76fd7a79b5855f59be0ac895cc41b9f4f4e6834e002dd",
+    "size_in_bytes": 4989
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/REQUESTED",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/WHEEL",
+    "path_type": "hardlink",
+    "sha256": "79ea7a4161058907e0db071c96cb1bfd663e0f7dc09cb60b9c428603d467f955",
+    "sha256_in_prefix": "79ea7a4161058907e0db071c96cb1bfd663e0f7dc09cb60b9c428603d467f955",
+    "size_in_bytes": 100
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/direct_url.json",
+    "path_type": "hardlink",
+    "sha256": "bd516f06d8abe04970768ec3749864ef0acd6e453e66440eacec9872810e73e3",
+    "sha256_in_prefix": "bd516f06d8abe04970768ec3749864ef0acd6e453e66440eacec9872810e73e3",
+    "size_in_bytes": 67
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/entry_points.txt",
+    "path_type": "hardlink",
+    "sha256": "f2daab7ae22ad145c846c30291634e92cd31e84818536967c95f6694f3b3b3b9",
+    "sha256_in_prefix": "f2daab7ae22ad145c846c30291634e92cd31e84818536967c95f6694f3b3b3b9",
+    "size_in_bytes": 48
+   },
+   {
+    "_path": "Lib/site-packages/pyproj-3.5.0.dist-info/top_level.txt",
+    "path_type": "hardlink",
+    "sha256": "d4337e6e4f28c268b5c035332fbbc72a0a9d533d0387d38eb05338a2ea5e65bb",
+    "sha256_in_prefix": "d4337e6e4f28c268b5c035332fbbc72a0a9d533d0387d38eb05338a2ea5e65bb",
+    "size_in_bytes": 7
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "495df2d354e124ff78a04dba5b28be9ee8b67895beb372876801d4a3787a0787",
+    "sha256_in_prefix": "495df2d354e124ff78a04dba5b28be9ee8b67895beb372876801d4a3787a0787",
+    "size_in_bytes": 2920
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__main__.py",
+    "path_type": "hardlink",
+    "sha256": "a061915b881a1f17e1fc996b27da88319e1928deaeff0f3ba7ef6124d36946a6",
+    "sha256_in_prefix": "a061915b881a1f17e1fc996b27da88319e1928deaeff0f3ba7ef6124d36946a6",
+    "size_in_bytes": 6351
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "3df329f670b8c182abe01efb4aeb4b5bc1b4c259096a5c18b5939d5e24139561",
+    "sha256_in_prefix": "3df329f670b8c182abe01efb4aeb4b5bc1b4c259096a5c18b5939d5e24139561",
+    "size_in_bytes": 2584
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/__main__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "58093ca647c97a9f1c835f939e14b80d2da4d385ae86cadce1d7121a39bbcaf7",
+    "sha256_in_prefix": "58093ca647c97a9f1c835f939e14b80d2da4d385ae86cadce1d7121a39bbcaf7",
+    "size_in_bytes": 4894
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/_show_versions.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "f2c44a99f7ac84dc036dff4e3147aa24f20b555cf4897be8d4917f9d7ca27447",
+    "sha256_in_prefix": "f2c44a99f7ac84dc036dff4e3147aa24f20b555cf4897be8d4917f9d7ca27447",
+    "size_in_bytes": 3048
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/aoi.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "049566f8d2532f15207a3761f7a9a6f9a2bccf22ca108a0b61aefd8e48b15bdf",
+    "sha256_in_prefix": "049566f8d2532f15207a3761f7a9a6f9a2bccf22ca108a0b61aefd8e48b15bdf",
+    "size_in_bytes": 3431
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/datadir.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "be3796e820e2547fa14d0398c4b9e8f4b1910bbe55a5b371acd44d8eb0bf4505",
+    "sha256_in_prefix": "be3796e820e2547fa14d0398c4b9e8f4b1910bbe55a5b371acd44d8eb0bf4505",
+    "size_in_bytes": 3015
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/enums.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "ed8a6e6e0e83a45bbd1c30b111939cb6615178de2a438a9acd422ef8dd811d09",
+    "sha256_in_prefix": "ed8a6e6e0e83a45bbd1c30b111939cb6615178de2a438a9acd422ef8dd811d09",
+    "size_in_bytes": 4111
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/exceptions.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "f92490400ba1ff87a23d5bfeae03714fffb8885ecf6f6f5135abf702089ebe59",
+    "sha256_in_prefix": "f92490400ba1ff87a23d5bfeae03714fffb8885ecf6f6f5135abf702089ebe59",
+    "size_in_bytes": 1300
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/geod.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "afefb6f7ab3829305351f5000a8b26b485d67259d943578eb91a8ca439ba66f7",
+    "sha256_in_prefix": "afefb6f7ab3829305351f5000a8b26b485d67259d943578eb91a8ca439ba66f7",
+    "size_in_bytes": 37996
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/network.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "4c503fde3b5bf6db1ea5eabaefddde88e7f893ad0b6f96abe45d0a9173ade06a",
+    "sha256_in_prefix": "4c503fde3b5bf6db1ea5eabaefddde88e7f893ad0b6f96abe45d0a9173ade06a",
+    "size_in_bytes": 1794
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/proj.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "2b0b1e20a4d1e89f8f441606fb44018741e4f167815bcfb97e59d4954ab3b54f",
+    "sha256_in_prefix": "2b0b1e20a4d1e89f8f441606fb44018741e4f167815bcfb97e59d4954ab3b54f",
+    "size_in_bytes": 10405
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/sync.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "35119c2dceda40285bc74c4906dc808a5ddc1756062f490dd293fcb7c0a24ba8",
+    "sha256_in_prefix": "35119c2dceda40285bc74c4906dc808a5ddc1756062f490dd293fcb7c0a24ba8",
+    "size_in_bytes": 6938
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/transformer.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "4f9127f4be6448257d923afce77f64ea6b975b5ca62c3c58731d1cf46f4fbb6d",
+    "sha256_in_prefix": "4f9127f4be6448257d923afce77f64ea6b975b5ca62c3c58731d1cf46f4fbb6d",
+    "size_in_bytes": 42036
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/__pycache__/utils.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "394f71583f0ab140e872d1d279d02a59c7c175715a3076af43c4f6b09ace45a5",
+    "sha256_in_prefix": "394f71583f0ab140e872d1d279d02a59c7c175715a3076af43c4f6b09ace45a5",
+    "size_in_bytes": 4029
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_compat.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "92ed701b3baf43641cd226b405952758b6489938a1551476b4e68385c9c1de1a",
+    "sha256_in_prefix": "92ed701b3baf43641cd226b405952758b6489938a1551476b4e68385c9c1de1a",
+    "size_in_bytes": 26624
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_compat.pyi",
+    "path_type": "hardlink",
+    "sha256": "8a765f8f5e3abe79964bdd7a8ee9289fa5128a144bf600a5a7f69077e5d81e59",
+    "sha256_in_prefix": "8a765f8f5e3abe79964bdd7a8ee9289fa5128a144bf600a5a7f69077e5d81e59",
+    "size_in_bytes": 41
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_crs.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "0af3b30906a0a538d713772bcdf1b545423dae1213913f96a517d8116c416c8f",
+    "sha256_in_prefix": "0af3b30906a0a538d713772bcdf1b545423dae1213913f96a517d8116c416c8f",
+    "size_in_bytes": 325632
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_crs.pyi",
+    "path_type": "hardlink",
+    "sha256": "5bd72281a4d46451cb1ac9e5e47eb5fb3de3b58b6647f3271ca45c1cbe76ee60",
+    "sha256_in_prefix": "5bd72281a4d46451cb1ac9e5e47eb5fb3de3b58b6647f3271ca45c1cbe76ee60",
+    "size_in_bytes": 7843
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_datadir.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "22fd41860b84ffdb7139b4a00c15377f5d822f87f68a1a845f2709425c372982",
+    "sha256_in_prefix": "22fd41860b84ffdb7139b4a00c15377f5d822f87f68a1a845f2709425c372982",
+    "size_in_bytes": 51200
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_datadir.pyi",
+    "path_type": "hardlink",
+    "sha256": "a6a4059093fc86a9f2fc281b6da0fb1380dc25a2d7dc3176a89c14db08f01a90",
+    "sha256_in_prefix": "a6a4059093fc86a9f2fc281b6da0fb1380dc25a2d7dc3176a89c14db08f01a90",
+    "size_in_bytes": 328
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_geod.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "bf562f03b6264147f6654d33b23f3ce0e95831f553e312e604e20af7ed1da09e",
+    "sha256_in_prefix": "bf562f03b6264147f6654d33b23f3ce0e95831f553e312e604e20af7ed1da09e",
+    "size_in_bytes": 84480
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_geod.pyi",
+    "path_type": "hardlink",
+    "sha256": "b1ec0ac4f11df1c67faeefd43897d953398d4f6e91c318385edcd1de86d527fc",
+    "sha256_in_prefix": "b1ec0ac4f11df1c67faeefd43897d953398d4f6e91c318385edcd1de86d527fc",
+    "size_in_bytes": 2073
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_network.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "f047d080508141bb33f0b1ccad6d1ab6cb635eb06d503791a7b49ed32ecb03e3",
+    "sha256_in_prefix": "f047d080508141bb33f0b1ccad6d1ab6cb635eb06d503791a7b49ed32ecb03e3",
+    "size_in_bytes": 29184
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_network.pyi",
+    "path_type": "hardlink",
+    "sha256": "e376f71c764a049418fd0f5c45cd7a9702c877bb9bf811759c8b8731859a3d2a",
+    "sha256_in_prefix": "e376f71c764a049418fd0f5c45cd7a9702c877bb9bf811759c8b8731859a3d2a",
+    "size_in_bytes": 193
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_show_versions.py",
+    "path_type": "hardlink",
+    "sha256": "5de646c57593dcf7528a6168b5e8e1f7d167c2dff9db74f4ca535ca90d79707e",
+    "sha256_in_prefix": "5de646c57593dcf7528a6168b5e8e1f7d167c2dff9db74f4ca535ca90d79707e",
+    "size_in_bytes": 2955
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_sync.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "d102945561d8a7c8540e3ee23470ffa82fafda1dbcc4e20d6a08b4a47d5560dc",
+    "sha256_in_prefix": "d102945561d8a7c8540e3ee23470ffa82fafda1dbcc4e20d6a08b4a47d5560dc",
+    "size_in_bytes": 18944
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_sync.pyi",
+    "path_type": "hardlink",
+    "sha256": "8eb6f502464b1abb001067af7ad91b105c1df92f65b5f07419aba5da14f6f180",
+    "sha256_in_prefix": "8eb6f502464b1abb001067af7ad91b105c1df92f65b5f07419aba5da14f6f180",
+    "size_in_bytes": 36
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_transformer.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "2a859599058bdb64b704f33e83fc988afdd5a8bfdb7edb1b15480a63a731c9c6",
+    "sha256_in_prefix": "2a859599058bdb64b704f33e83fc988afdd5a8bfdb7edb1b15480a63a731c9c6",
+    "size_in_bytes": 133632
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/_transformer.pyi",
+    "path_type": "hardlink",
+    "sha256": "1dd37d6bf78b919c9d904145506acd2dce394df2b4ada20b9b86c132c0bede2e",
+    "sha256_in_prefix": "1dd37d6bf78b919c9d904145506acd2dce394df2b4ada20b9b86c132c0bede2e",
+    "size_in_bytes": 3783
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/aoi.py",
+    "path_type": "hardlink",
+    "sha256": "2843964e84cb960a3242d3e369f66abd85d399bbf8caf40eaff46c05e69979e7",
+    "sha256_in_prefix": "2843964e84cb960a3242d3e369f66abd85d399bbf8caf40eaff46c05e69979e7",
+    "size_in_bytes": 3447
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__init__.py",
+    "path_type": "hardlink",
+    "sha256": "df38a544851130ad39cd0ae8b823beeb23931ee45c4f83289772cd47cd9079a3",
+    "sha256_in_prefix": "df38a544851130ad39cd0ae8b823beeb23931ee45c4f83289772cd47cd9079a3",
+    "size_in_bytes": 665
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__pycache__/__init__.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "f9c129ada586a57eef7a68b59b8e1da1d418e46c7f24c4ccbebd8c1447b6207e",
+    "sha256_in_prefix": "f9c129ada586a57eef7a68b59b8e1da1d418e46c7f24c4ccbebd8c1447b6207e",
+    "size_in_bytes": 755
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__pycache__/_cf1x8.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "48b79f5176e62561f3759abc6e94a8eeb72b78d51a4a0a0656a2530f002b7660",
+    "sha256_in_prefix": "48b79f5176e62561f3759abc6e94a8eeb72b78d51a4a0a0656a2530f002b7660",
+    "size_in_bytes": 15590
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__pycache__/coordinate_operation.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "452088df7990dd5a2f7e991c5ab9204344e0f5f6641bd186ec00d65b4a93ad9b",
+    "sha256_in_prefix": "452088df7990dd5a2f7e991c5ab9204344e0f5f6641bd186ec00d65b4a93ad9b",
+    "size_in_bytes": 32790
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__pycache__/coordinate_system.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "ad3e8847249e984b3fab2eb31a2420471b1ae3fc009a2ee998d6ac1152132ccc",
+    "sha256_in_prefix": "ad3e8847249e984b3fab2eb31a2420471b1ae3fc009a2ee998d6ac1152132ccc",
+    "size_in_bytes": 5459
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__pycache__/crs.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "aa850eddd496293593d2e8bcd33b6b46cb84e3f55d0ab47cb3d2dd82e08579fd",
+    "sha256_in_prefix": "aa850eddd496293593d2e8bcd33b6b46cb84e3f55d0ab47cb3d2dd82e08579fd",
+    "size_in_bytes": 53450
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__pycache__/datum.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "5aa073efc965259e95cf8650deb57b2ff61737aa571ca0ea4ac35c75db41bb60",
+    "sha256_in_prefix": "5aa073efc965259e95cf8650deb57b2ff61737aa571ca0ea4ac35c75db41bb60",
+    "size_in_bytes": 3631
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/__pycache__/enums.cpython-39.pyc",
+    "path_type": "hardlink",
+    "sha256": "e8eaae31928f393d93ff5fdc32c9122b048e9485ea4dd80203938719c21c8f8c",
+    "sha256_in_prefix": "e8eaae31928f393d93ff5fdc32c9122b048e9485ea4dd80203938719c21c8f8c",
+    "size_in_bytes": 4007
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/_cf1x8.py",
+    "path_type": "hardlink",
+    "sha256": "0fdc01c9ec56df1d6093f82738e5c099da22e22ac08cc6a482ac02eba4cabe23",
+    "sha256_in_prefix": "0fdc01c9ec56df1d6093f82738e5c099da22e22ac08cc6a482ac02eba4cabe23",
+    "size_in_bytes": 27038
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/coordinate_operation.py",
+    "path_type": "hardlink",
+    "sha256": "d63422a8608d944d30a190e338809daa718a81a6a13b15ceaf030a8b504cf112",
+    "sha256_in_prefix": "d63422a8608d944d30a190e338809daa718a81a6a13b15ceaf030a8b504cf112",
+    "size_in_bytes": 57878
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/coordinate_system.py",
+    "path_type": "hardlink",
+    "sha256": "aecc5c3f1efbd42cf902b80efc2ca52f12f2adb238da880b6c63722ba74bf19b",
+    "sha256_in_prefix": "aecc5c3f1efbd42cf902b80efc2ca52f12f2adb238da880b6c63722ba74bf19b",
+    "size_in_bytes": 10092
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/crs.py",
+    "path_type": "hardlink",
+    "sha256": "f423c05de4ea885fda27eb5ab696bfbe00bafb66c01c4a44d32fec4441936484",
+    "sha256_in_prefix": "f423c05de4ea885fda27eb5ab696bfbe00bafb66c01c4a44d32fec4441936484",
+    "size_in_bytes": 63344
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/datum.py",
+    "path_type": "hardlink",
+    "sha256": "f86692cf790c28b9fcba74746d594ca454715f2fc2fa588a3bfc752e1f472423",
+    "sha256_in_prefix": "f86692cf790c28b9fcba74746d594ca454715f2fc2fa588a3bfc752e1f472423",
+    "size_in_bytes": 3722
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/crs/enums.py",
+    "path_type": "hardlink",
+    "sha256": "158996bcc13e1de9528d5073b5966572e32de2c8f07e46f94de308862a134f7c",
+    "sha256_in_prefix": "158996bcc13e1de9528d5073b5966572e32de2c8f07e46f94de308862a134f7c",
+    "size_in_bytes": 3672
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/database.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "a010a80bd36790f9718324ba4bb5026b5e1108d47ba67b9ba7c6f41a7fc07a3b",
+    "sha256_in_prefix": "a010a80bd36790f9718324ba4bb5026b5e1108d47ba67b9ba7c6f41a7fc07a3b",
+    "size_in_bytes": 78848
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/database.pyi",
+    "path_type": "hardlink",
+    "sha256": "89fdfc4021a1c8c58cc627b054be5eb00ede5823513adf0c60f6adaee6c1ef84",
+    "sha256_in_prefix": "89fdfc4021a1c8c58cc627b054be5eb00ede5823513adf0c60f6adaee6c1ef84",
+    "size_in_bytes": 1296
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/datadir.py",
+    "path_type": "hardlink",
+    "sha256": "975442e2e0bd7c484826eee217b86040b86de4ea872a10c8c2a85ba3c958c821",
+    "sha256_in_prefix": "975442e2e0bd7c484826eee217b86040b86de4ea872a10c8c2a85ba3c958c821",
+    "size_in_bytes": 3876
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/enums.py",
+    "path_type": "hardlink",
+    "sha256": "f9f7d9ecd056aaba1ec1669153e2b71cbee1fceb4ae0a161aeddbceb5401a5f8",
+    "sha256_in_prefix": "f9f7d9ecd056aaba1ec1669153e2b71cbee1fceb4ae0a161aeddbceb5401a5f8",
+    "size_in_bytes": 4091
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/exceptions.py",
+    "path_type": "hardlink",
+    "sha256": "20b07ce77c669cbe61ff7f4e48d1eb949d5b21ba2d84af0271fe3485effe9faf",
+    "sha256_in_prefix": "20b07ce77c669cbe61ff7f4e48d1eb949d5b21ba2d84af0271fe3485effe9faf",
+    "size_in_bytes": 693
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/geod.py",
+    "path_type": "hardlink",
+    "sha256": "45def56e19c61f91872d7672582278a672ebd93286408c4162335fe8e7b0a7f6",
+    "sha256_in_prefix": "45def56e19c61f91872d7672582278a672ebd93286408c4162335fe8e7b0a7f6",
+    "size_in_bytes": 44041
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/list.cp39-win_amd64.pyd",
+    "path_type": "hardlink",
+    "sha256": "0c07e6f2067a5764c35e82277ce991a89cbbb67d0cae2bacb9b538b35b87eb34",
+    "sha256_in_prefix": "0c07e6f2067a5764c35e82277ce991a89cbbb67d0cae2bacb9b538b35b87eb34",
+    "size_in_bytes": 28160
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/list.pyi",
+    "path_type": "hardlink",
+    "sha256": "5658e4fa7d3e0ebae48a34184b8202672ab3fb51b4e7931c5d3f4415fcf40957",
+    "sha256_in_prefix": "5658e4fa7d3e0ebae48a34184b8202672ab3fb51b4e7931c5d3f4415fcf40957",
+    "size_in_bytes": 187
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/network.py",
+    "path_type": "hardlink",
+    "sha256": "4c4089a79c10366d48fe4fc53cae80b6d2e986c6e2378582ea4c3ab80bb008f1",
+    "sha256_in_prefix": "4c4089a79c10366d48fe4fc53cae80b6d2e986c6e2378582ea4c3ab80bb008f1",
+    "size_in_bytes": 1915
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/proj.py",
+    "path_type": "hardlink",
+    "sha256": "07040cde5b6c84fd8e1bd1577cf2b34063f738d2b6ca5c152fd950f21ac90da7",
+    "sha256_in_prefix": "07040cde5b6c84fd8e1bd1577cf2b34063f738d2b6ca5c152fd950f21ac90da7",
+    "size_in_bytes": 11267
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/py.typed",
+    "path_type": "hardlink",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_in_bytes": 0
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/sync.py",
+    "path_type": "hardlink",
+    "sha256": "1329232e8e90bb47adba49c42dbfd0adb29b221ff176ec5a531fe0d1bd157197",
+    "sha256_in_prefix": "1329232e8e90bb47adba49c42dbfd0adb29b221ff176ec5a531fe0d1bd157197",
+    "size_in_bytes": 8701
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/transformer.py",
+    "path_type": "hardlink",
+    "sha256": "025e18ae6f30a334ec6c90b12a69df2f374001866f65ac2376f7f8bfc6c69068",
+    "sha256_in_prefix": "025e18ae6f30a334ec6c90b12a69df2f374001866f65ac2376f7f8bfc6c69068",
+    "size_in_bytes": 44644
+   },
+   {
+    "_path": "Lib/site-packages/pyproj/utils.py",
+    "path_type": "hardlink",
+    "sha256": "d16ab2873085d213af88f0740d392c6590acfb085242d3d215beceb2cf38e48b",
+    "sha256_in_prefix": "d16ab2873085d213af88f0740d392c6590acfb085242d3d215beceb2cf38e48b",
+    "size_in_bytes": 4480
+   },
+   {
+    "_path": "Scripts/pyproj-script.py",
+    "path_type": "hardlink",
+    "sha256": "511b98b14b61b42afdf09530e95f1cd924d88d27011659ba6c5944b4cba33aa2",
+    "sha256_in_prefix": "511b98b14b61b42afdf09530e95f1cd924d88d27011659ba6c5944b4cba33aa2",
+    "size_in_bytes": 209
+   },
+   {
+    "_path": "Scripts/pyproj.exe",
+    "path_type": "hardlink",
+    "sha256": "5ea569f2b5bc9c273351641a1a3c52821ce2a9370bc8202f0247c793ebd8a618",
+    "sha256_in_prefix": "5ea569f2b5bc9c273351641a1a3c52821ce2a9370bc8202f0247c793ebd8a618",
+    "size_in_bytes": 41984
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "c24d4855fea41d96c57c3a364c01f52cd9017961bf9dd4d09160054762f678cb",
+ "size": 386200,
+ "subdir": "win-64",
+ "timestamp": 1680038170000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/pyproj-3.5.0-py39he478073_0.conda",
+ "version": "3.5.0"
+}

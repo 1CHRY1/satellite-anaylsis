@@ -1,0 +1,1298 @@
+{
+ "build": "nompi_h57737ce_101",
+ "build_number": 101,
+ "channel": "https://conda.anaconda.org/conda-forge/win-64",
+ "constrains": [],
+ "depends": [
+  "libaec >=1.0.6,<2.0a0",
+  "libcurl >=7.86.0,<9.0a0",
+  "libzlib >=1.2.13,<2.0.0a0",
+  "openssl >=3.0.7,<4.0a0",
+  "vc >=14.1,<15",
+  "vs2015_runtime >=14.16.27033"
+ ],
+ "extracted_package_dir": "",
+ "files": [
+  "Library/USING_HDF5_CMake.txt",
+  "Library/USING_HDF5_VS.txt",
+  "Library/bin/gif2h5-shared.exe",
+  "Library/bin/gif2h5.exe",
+  "Library/bin/h52gif-shared.exe",
+  "Library/bin/h52gif.exe",
+  "Library/bin/h5clear-shared.exe",
+  "Library/bin/h5clear.exe",
+  "Library/bin/h5copy-shared.exe",
+  "Library/bin/h5copy.exe",
+  "Library/bin/h5debug-shared.exe",
+  "Library/bin/h5debug.exe",
+  "Library/bin/h5diff-shared.exe",
+  "Library/bin/h5diff.exe",
+  "Library/bin/h5dump-shared.exe",
+  "Library/bin/h5dump.exe",
+  "Library/bin/h5format_convert-shared.exe",
+  "Library/bin/h5format_convert.exe",
+  "Library/bin/h5import-shared.exe",
+  "Library/bin/h5import.exe",
+  "Library/bin/h5jam-shared.exe",
+  "Library/bin/h5jam.exe",
+  "Library/bin/h5ls-shared.exe",
+  "Library/bin/h5ls.exe",
+  "Library/bin/h5mkgrp-shared.exe",
+  "Library/bin/h5mkgrp.exe",
+  "Library/bin/h5perf_serial.exe",
+  "Library/bin/h5repack-shared.exe",
+  "Library/bin/h5repack.exe",
+  "Library/bin/h5repart-shared.exe",
+  "Library/bin/h5repart.exe",
+  "Library/bin/h5stat-shared.exe",
+  "Library/bin/h5stat.exe",
+  "Library/bin/h5unjam-shared.exe",
+  "Library/bin/h5unjam.exe",
+  "Library/bin/h5watch-shared.exe",
+  "Library/bin/h5watch.exe",
+  "Library/bin/hdf5.dll",
+  "Library/bin/hdf5_cpp.dll",
+  "Library/bin/hdf5_hl.dll",
+  "Library/bin/hdf5_hl_cpp.dll",
+  "Library/bin/hdf5_tools.dll",
+  "Library/bin/mirror_server.exe",
+  "Library/bin/mirror_server_stop.exe",
+  "Library/cmake/hdf5-config-version.cmake",
+  "Library/cmake/hdf5-config.cmake",
+  "Library/cmake/hdf5-targets-release.cmake",
+  "Library/cmake/hdf5-targets.cmake",
+  "Library/include/H5ACpublic.h",
+  "Library/include/H5AbstractDs.h",
+  "Library/include/H5Alltypes.h",
+  "Library/include/H5Apublic.h",
+  "Library/include/H5ArrayType.h",
+  "Library/include/H5AtomType.h",
+  "Library/include/H5Attribute.h",
+  "Library/include/H5Classes.h",
+  "Library/include/H5CommonFG.h",
+  "Library/include/H5CompType.h",
+  "Library/include/H5Cpp.h",
+  "Library/include/H5CppDoc.h",
+  "Library/include/H5Cpublic.h",
+  "Library/include/H5DOpublic.h",
+  "Library/include/H5DSpublic.h",
+  "Library/include/H5DaccProp.h",
+  "Library/include/H5DataSet.h",
+  "Library/include/H5DataSpace.h",
+  "Library/include/H5DataType.h",
+  "Library/include/H5DcreatProp.h",
+  "Library/include/H5Dpublic.h",
+  "Library/include/H5DxferProp.h",
+  "Library/include/H5ESpublic.h",
+  "Library/include/H5EnumType.h",
+  "Library/include/H5Epubgen.h",
+  "Library/include/H5Epublic.h",
+  "Library/include/H5Exception.h",
+  "Library/include/H5FDcore.h",
+  "Library/include/H5FDdirect.h",
+  "Library/include/H5FDfamily.h",
+  "Library/include/H5FDhdfs.h",
+  "Library/include/H5FDlog.h",
+  "Library/include/H5FDmirror.h",
+  "Library/include/H5FDmpi.h",
+  "Library/include/H5FDmpio.h",
+  "Library/include/H5FDmulti.h",
+  "Library/include/H5FDpublic.h",
+  "Library/include/H5FDros3.h",
+  "Library/include/H5FDs3comms.h",
+  "Library/include/H5FDsec2.h",
+  "Library/include/H5FDsplitter.h",
+  "Library/include/H5FDstdio.h",
+  "Library/include/H5FDwindows.h",
+  "Library/include/H5FaccProp.h",
+  "Library/include/H5FcreatProp.h",
+  "Library/include/H5File.h",
+  "Library/include/H5FloatType.h",
+  "Library/include/H5Fpublic.h",
+  "Library/include/H5Gpublic.h",
+  "Library/include/H5Group.h",
+  "Library/include/H5IMpublic.h",
+  "Library/include/H5IdComponent.h",
+  "Library/include/H5Include.h",
+  "Library/include/H5IntType.h",
+  "Library/include/H5Ipublic.h",
+  "Library/include/H5LDpublic.h",
+  "Library/include/H5LTpublic.h",
+  "Library/include/H5LaccProp.h",
+  "Library/include/H5LcreatProp.h",
+  "Library/include/H5Library.h",
+  "Library/include/H5Location.h",
+  "Library/include/H5Lpublic.h",
+  "Library/include/H5MMpublic.h",
+  "Library/include/H5Mpublic.h",
+  "Library/include/H5Object.h",
+  "Library/include/H5OcreatProp.h",
+  "Library/include/H5Opublic.h",
+  "Library/include/H5PLextern.h",
+  "Library/include/H5PLpublic.h",
+  "Library/include/H5PTpublic.h",
+  "Library/include/H5PacketTable.h",
+  "Library/include/H5Ppublic.h",
+  "Library/include/H5PredType.h",
+  "Library/include/H5PropList.h",
+  "Library/include/H5Rpublic.h",
+  "Library/include/H5Spublic.h",
+  "Library/include/H5StrType.h",
+  "Library/include/H5TBpublic.h",
+  "Library/include/H5Tpublic.h",
+  "Library/include/H5VLconnector.h",
+  "Library/include/H5VLconnector_passthru.h",
+  "Library/include/H5VLnative.h",
+  "Library/include/H5VLpassthru.h",
+  "Library/include/H5VLpublic.h",
+  "Library/include/H5VarLenType.h",
+  "Library/include/H5Zpublic.h",
+  "Library/include/H5api_adpt.h",
+  "Library/include/H5overflow.h",
+  "Library/include/H5pubconf.h",
+  "Library/include/H5public.h",
+  "Library/include/H5version.h",
+  "Library/include/hdf5.h",
+  "Library/include/hdf5_hl.h",
+  "Library/lib/hdf5.lib",
+  "Library/lib/hdf5_cpp.lib",
+  "Library/lib/hdf5_hl.lib",
+  "Library/lib/hdf5_hl_cpp.lib",
+  "Library/lib/hdf5_tools.lib",
+  "Library/lib/libhdf5.lib",
+  "Library/lib/libhdf5.settings",
+  "Library/lib/libhdf5_cpp.lib",
+  "Library/lib/libhdf5_hl.lib",
+  "Library/lib/libhdf5_hl_cpp.lib",
+  "Library/lib/libhdf5_tools.lib",
+  "Library/lib/pkgconfig/hdf5.pc",
+  "Library/lib/pkgconfig/hdf5_cpp.pc",
+  "Library/lib/pkgconfig/hdf5_hl.pc",
+  "Library/lib/pkgconfig/hdf5_hl_cpp.pc"
+ ],
+ "fn": "hdf5-1.12.2-nompi_h57737ce_101.conda",
+ "license": "LicenseRef-HDF5",
+ "link": {
+  "source": "",
+  "type": 1
+ },
+ "md5": "3e2b84f2f7bcf6915d1baa21e5b1a862",
+ "name": "hdf5",
+ "package_tarball_full_path": "",
+ "paths_data": {
+  "paths": [
+   {
+    "_path": "Library/USING_HDF5_CMake.txt",
+    "path_type": "hardlink",
+    "sha256": "3f485b1a3773aa039f006f4f382581c704b0f0d5c4aed622e2c28b359814b628",
+    "sha256_in_prefix": "3f485b1a3773aa039f006f4f382581c704b0f0d5c4aed622e2c28b359814b628",
+    "size_in_bytes": 10609
+   },
+   {
+    "_path": "Library/USING_HDF5_VS.txt",
+    "path_type": "hardlink",
+    "sha256": "2a0a79800aa20a4859da27f92986fa33479b7a590bb3cbbbaa620bec5ddac10c",
+    "sha256_in_prefix": "2a0a79800aa20a4859da27f92986fa33479b7a590bb3cbbbaa620bec5ddac10c",
+    "size_in_bytes": 3853
+   },
+   {
+    "_path": "Library/bin/gif2h5-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "cc450e56c0bf627f0d44673f718ec7ed36c82d0c54d9d34767bb1dcf8b5eb1f7",
+    "sha256_in_prefix": "cc450e56c0bf627f0d44673f718ec7ed36c82d0c54d9d34767bb1dcf8b5eb1f7",
+    "size_in_bytes": 20480
+   },
+   {
+    "_path": "Library/bin/gif2h5.exe",
+    "path_type": "hardlink",
+    "sha256": "8a864bec145f395017214a17c9e60f120fb16b3243b10f1c22a8920e38a5e240",
+    "sha256_in_prefix": "8a864bec145f395017214a17c9e60f120fb16b3243b10f1c22a8920e38a5e240",
+    "size_in_bytes": 2787328
+   },
+   {
+    "_path": "Library/bin/h52gif-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "1eb4bc7b4ddc008e4391006da99eac9362e55b3f64fca3f4d17fbb35f0f44391",
+    "sha256_in_prefix": "1eb4bc7b4ddc008e4391006da99eac9362e55b3f64fca3f4d17fbb35f0f44391",
+    "size_in_bytes": 16896
+   },
+   {
+    "_path": "Library/bin/h52gif.exe",
+    "path_type": "hardlink",
+    "sha256": "0ca64dd62836eb6816acb737450a3f823d91d508ab8000533351ed7377662b25",
+    "sha256_in_prefix": "0ca64dd62836eb6816acb737450a3f823d91d508ab8000533351ed7377662b25",
+    "size_in_bytes": 2776576
+   },
+   {
+    "_path": "Library/bin/h5clear-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "fb5ded77f98657d31be5523b0d3397c220197aef9e4f787040de603419c49936",
+    "sha256_in_prefix": "fb5ded77f98657d31be5523b0d3397c220197aef9e4f787040de603419c49936",
+    "size_in_bytes": 15872
+   },
+   {
+    "_path": "Library/bin/h5clear.exe",
+    "path_type": "hardlink",
+    "sha256": "59dc942696e615dfe27e89be2eda930fae7fac213aed0ba3bc9815a31223c25b",
+    "sha256_in_prefix": "59dc942696e615dfe27e89be2eda930fae7fac213aed0ba3bc9815a31223c25b",
+    "size_in_bytes": 2774016
+   },
+   {
+    "_path": "Library/bin/h5copy-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "d59e9269b01339e8c5f18ab2b777e1ec8114ae7fd77f72141ed73c13847a8c1a",
+    "sha256_in_prefix": "d59e9269b01339e8c5f18ab2b777e1ec8114ae7fd77f72141ed73c13847a8c1a",
+    "size_in_bytes": 20480
+   },
+   {
+    "_path": "Library/bin/h5copy.exe",
+    "path_type": "hardlink",
+    "sha256": "f1afe1c87c015e5de2a1fef14ca2f1abdcb1fa5026aa24610f584bb3d0b21951",
+    "sha256_in_prefix": "f1afe1c87c015e5de2a1fef14ca2f1abdcb1fa5026aa24610f584bb3d0b21951",
+    "size_in_bytes": 2790400
+   },
+   {
+    "_path": "Library/bin/h5debug-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "9dc94013a2e1a2442895aa10f4ad588e35273a088a3eedcb57c5e4fe2e2eeef9",
+    "sha256_in_prefix": "9dc94013a2e1a2442895aa10f4ad588e35273a088a3eedcb57c5e4fe2e2eeef9",
+    "size_in_bytes": 24064
+   },
+   {
+    "_path": "Library/bin/h5debug.exe",
+    "path_type": "hardlink",
+    "sha256": "af16d838b26b28deb9097bb7e14c86d047b20228a6f2c11ccc891a88ff1dbba8",
+    "sha256_in_prefix": "af16d838b26b28deb9097bb7e14c86d047b20228a6f2c11ccc891a88ff1dbba8",
+    "size_in_bytes": 2708992
+   },
+   {
+    "_path": "Library/bin/h5diff-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "819e3e853bbe430b1fdb08169314043dde79f9af0edc9e1cd660d9af75d2d338",
+    "sha256_in_prefix": "819e3e853bbe430b1fdb08169314043dde79f9af0edc9e1cd660d9af75d2d338",
+    "size_in_bytes": 31744
+   },
+   {
+    "_path": "Library/bin/h5diff.exe",
+    "path_type": "hardlink",
+    "sha256": "be3b22651b01424b0630a358a957c3507c4897eb78b44bf05806b9a7b1683b86",
+    "sha256_in_prefix": "be3b22651b01424b0630a358a957c3507c4897eb78b44bf05806b9a7b1683b86",
+    "size_in_bytes": 2951680
+   },
+   {
+    "_path": "Library/bin/h5dump-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "195636e106cd108fb9bafd9e5fc1dca479eb1e9bc363efa6c720f11bab215b53",
+    "sha256_in_prefix": "195636e106cd108fb9bafd9e5fc1dca479eb1e9bc363efa6c720f11bab215b53",
+    "size_in_bytes": 114176
+   },
+   {
+    "_path": "Library/bin/h5dump.exe",
+    "path_type": "hardlink",
+    "sha256": "3299220cd637e6dcd916360b2085edafddf4516c125e9c718015f533bbb9bc8a",
+    "sha256_in_prefix": "3299220cd637e6dcd916360b2085edafddf4516c125e9c718015f533bbb9bc8a",
+    "size_in_bytes": 3069440
+   },
+   {
+    "_path": "Library/bin/h5format_convert-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "194bdbc5a5f8e6c089bb3840d0eae91b1c5e1b731e3ad51b5369d85e23fbc9bb",
+    "sha256_in_prefix": "194bdbc5a5f8e6c089bb3840d0eae91b1c5e1b731e3ad51b5369d85e23fbc9bb",
+    "size_in_bytes": 16896
+   },
+   {
+    "_path": "Library/bin/h5format_convert.exe",
+    "path_type": "hardlink",
+    "sha256": "55708658334b16be04f54d412c1b714acb5e764d1544062ba04cbce4042bd6b1",
+    "sha256_in_prefix": "55708658334b16be04f54d412c1b714acb5e764d1544062ba04cbce4042bd6b1",
+    "size_in_bytes": 2786816
+   },
+   {
+    "_path": "Library/bin/h5import-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "e16a4a2593f1e7b6a47bd3f975771f33da2e394771021acbd6d37d18f5820f7b",
+    "sha256_in_prefix": "e16a4a2593f1e7b6a47bd3f975771f33da2e394771021acbd6d37d18f5820f7b",
+    "size_in_bytes": 69120
+   },
+   {
+    "_path": "Library/bin/h5import.exe",
+    "path_type": "hardlink",
+    "sha256": "1c20165fd8dfb3c778cb3a44eac8b44a5af4f07b36dd87fbe0d66123605d8e5c",
+    "sha256_in_prefix": "1c20165fd8dfb3c778cb3a44eac8b44a5af4f07b36dd87fbe0d66123605d8e5c",
+    "size_in_bytes": 2823680
+   },
+   {
+    "_path": "Library/bin/h5jam-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "837af590b3aa8e421f064b82210222cd622c1a0e816e8a3d957e1f8ea93d0c2b",
+    "sha256_in_prefix": "837af590b3aa8e421f064b82210222cd622c1a0e816e8a3d957e1f8ea93d0c2b",
+    "size_in_bytes": 16384
+   },
+   {
+    "_path": "Library/bin/h5jam.exe",
+    "path_type": "hardlink",
+    "sha256": "23455cdc1e9bb01c7342d689916f5e8640a979e18fc43ce990d9558ff2f4064c",
+    "sha256_in_prefix": "23455cdc1e9bb01c7342d689916f5e8640a979e18fc43ce990d9558ff2f4064c",
+    "size_in_bytes": 2754048
+   },
+   {
+    "_path": "Library/bin/h5ls-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "076432d68c2fe148c98056ed68b9d9b64c15a16145ab4824cfe2d6754307c18f",
+    "sha256_in_prefix": "076432d68c2fe148c98056ed68b9d9b64c15a16145ab4824cfe2d6754307c18f",
+    "size_in_bytes": 58368
+   },
+   {
+    "_path": "Library/bin/h5ls.exe",
+    "path_type": "hardlink",
+    "sha256": "baf4cd35dd76d29b373fe79913cba40611bb66642621608b99267de79b1dbd61",
+    "sha256_in_prefix": "baf4cd35dd76d29b373fe79913cba40611bb66642621608b99267de79b1dbd61",
+    "size_in_bytes": 2985472
+   },
+   {
+    "_path": "Library/bin/h5mkgrp-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "fdacb1e1dbf1594020812556d1400a9dfc8401bcd32970c5e1edb23d1fcb7979",
+    "sha256_in_prefix": "fdacb1e1dbf1594020812556d1400a9dfc8401bcd32970c5e1edb23d1fcb7979",
+    "size_in_bytes": 15360
+   },
+   {
+    "_path": "Library/bin/h5mkgrp.exe",
+    "path_type": "hardlink",
+    "sha256": "3699a2cac989978b4a763e977ef604f184fdd89635142e6cdd17ba6219cbc2a9",
+    "sha256_in_prefix": "3699a2cac989978b4a763e977ef604f184fdd89635142e6cdd17ba6219cbc2a9",
+    "size_in_bytes": 2777600
+   },
+   {
+    "_path": "Library/bin/h5perf_serial.exe",
+    "path_type": "hardlink",
+    "sha256": "53336fe22b6d854556ec38cbb16ff30000a2c56ee2c257590a68d7aabb7d726a",
+    "sha256_in_prefix": "53336fe22b6d854556ec38cbb16ff30000a2c56ee2c257590a68d7aabb7d726a",
+    "size_in_bytes": 2798592
+   },
+   {
+    "_path": "Library/bin/h5repack-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "0576c78da702738f6c9fe808ad752fbb3baeb2398658dea61b8b97ca0a9f0c07",
+    "sha256_in_prefix": "0576c78da702738f6c9fe808ad752fbb3baeb2398658dea61b8b97ca0a9f0c07",
+    "size_in_bytes": 127488
+   },
+   {
+    "_path": "Library/bin/h5repack.exe",
+    "path_type": "hardlink",
+    "sha256": "5c0258e6e133d793809bcbe61459044824940542f9205c7e35346e4a408dac48",
+    "sha256_in_prefix": "5c0258e6e133d793809bcbe61459044824940542f9205c7e35346e4a408dac48",
+    "size_in_bytes": 2980864
+   },
+   {
+    "_path": "Library/bin/h5repart-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "d6605200e1a2bb3aae8d35fe3cfc0b03f4641208d104d8990387bb8fe5efdcf3",
+    "sha256_in_prefix": "d6605200e1a2bb3aae8d35fe3cfc0b03f4641208d104d8990387bb8fe5efdcf3",
+    "size_in_bytes": 15872
+   },
+   {
+    "_path": "Library/bin/h5repart.exe",
+    "path_type": "hardlink",
+    "sha256": "6d2f0b35b0e5f2785c960ed45a49e8d5e207cb3be8b7130246dac4c4eeac3bf6",
+    "sha256_in_prefix": "6d2f0b35b0e5f2785c960ed45a49e8d5e207cb3be8b7130246dac4c4eeac3bf6",
+    "size_in_bytes": 2646016
+   },
+   {
+    "_path": "Library/bin/h5stat-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "c352a42280b8b9ac7df47f3178d9e7cb342e7920e8d4bd9b8c614cc637566f65",
+    "sha256_in_prefix": "c352a42280b8b9ac7df47f3178d9e7cb342e7920e8d4bd9b8c614cc637566f65",
+    "size_in_bytes": 36864
+   },
+   {
+    "_path": "Library/bin/h5stat.exe",
+    "path_type": "hardlink",
+    "sha256": "8cc4c4e1cd1e1f27ccb328889e17fb142ea13874165a8d649bdd4c92df1c82ef",
+    "sha256_in_prefix": "8cc4c4e1cd1e1f27ccb328889e17fb142ea13874165a8d649bdd4c92df1c82ef",
+    "size_in_bytes": 2818560
+   },
+   {
+    "_path": "Library/bin/h5unjam-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "6218e514cb67e9e4e80638cd50e71bfbc95365da38b2498fb0f7d4c7140e2658",
+    "sha256_in_prefix": "6218e514cb67e9e4e80638cd50e71bfbc95365da38b2498fb0f7d4c7140e2658",
+    "size_in_bytes": 16384
+   },
+   {
+    "_path": "Library/bin/h5unjam.exe",
+    "path_type": "hardlink",
+    "sha256": "1b2efdb999c9cbe413bbce9308df26765cc5412515ea7097f8428b980fec694f",
+    "sha256_in_prefix": "1b2efdb999c9cbe413bbce9308df26765cc5412515ea7097f8428b980fec694f",
+    "size_in_bytes": 2754048
+   },
+   {
+    "_path": "Library/bin/h5watch-shared.exe",
+    "path_type": "hardlink",
+    "sha256": "68c38c1b77b0efdf83f057850ef7e5d58d3f4f0862f842c5e162b8ec0c65e96a",
+    "sha256_in_prefix": "68c38c1b77b0efdf83f057850ef7e5d58d3f4f0862f842c5e162b8ec0c65e96a",
+    "size_in_bytes": 24064
+   },
+   {
+    "_path": "Library/bin/h5watch.exe",
+    "path_type": "hardlink",
+    "sha256": "8e812fea2f64f0f87a86f38fdee930793283b701d511a9b1d31d9d97a945f59a",
+    "sha256_in_prefix": "8e812fea2f64f0f87a86f38fdee930793283b701d511a9b1d31d9d97a945f59a",
+    "size_in_bytes": 2871296
+   },
+   {
+    "_path": "Library/bin/hdf5.dll",
+    "path_type": "hardlink",
+    "sha256": "645beea43d26806060f249d8b3ec4d131ad7540e4e61b2572564914fa63facdb",
+    "sha256_in_prefix": "645beea43d26806060f249d8b3ec4d131ad7540e4e61b2572564914fa63facdb",
+    "size_in_bytes": 3548672
+   },
+   {
+    "_path": "Library/bin/hdf5_cpp.dll",
+    "path_type": "hardlink",
+    "sha256": "0e9be4c1e5729a3b330329a0614cef6586e56dfbc20ec0ed3a2719653ccf47cd",
+    "sha256_in_prefix": "0e9be4c1e5729a3b330329a0614cef6586e56dfbc20ec0ed3a2719653ccf47cd",
+    "size_in_bytes": 345600
+   },
+   {
+    "_path": "Library/bin/hdf5_hl.dll",
+    "path_type": "hardlink",
+    "sha256": "706447451d4a61212e7251b2fdb076cdc1a6b888db36cedd79b71193a8ac79d8",
+    "sha256_in_prefix": "706447451d4a61212e7251b2fdb076cdc1a6b888db36cedd79b71193a8ac79d8",
+    "size_in_bytes": 116736
+   },
+   {
+    "_path": "Library/bin/hdf5_hl_cpp.dll",
+    "path_type": "hardlink",
+    "sha256": "b096c8ab2461f9fc9a500d017b72552c386270ded7da7036814626bb40273222",
+    "sha256_in_prefix": "b096c8ab2461f9fc9a500d017b72552c386270ded7da7036814626bb40273222",
+    "size_in_bytes": 14848
+   },
+   {
+    "_path": "Library/bin/hdf5_tools.dll",
+    "path_type": "hardlink",
+    "sha256": "94eb1a36f266e70405fe0268f8fe972f90b80d06123d47a201fde2e34bbba370",
+    "sha256_in_prefix": "94eb1a36f266e70405fe0268f8fe972f90b80d06123d47a201fde2e34bbba370",
+    "size_in_bytes": 232960
+   },
+   {
+    "_path": "Library/bin/mirror_server.exe",
+    "path_type": "hardlink",
+    "sha256": "c66ec39565cab4c4f2914bc245ed856b038c1ffd384023544fde9fb17123c5fe",
+    "sha256_in_prefix": "c66ec39565cab4c4f2914bc245ed856b038c1ffd384023544fde9fb17123c5fe",
+    "size_in_bytes": 9728
+   },
+   {
+    "_path": "Library/bin/mirror_server_stop.exe",
+    "path_type": "hardlink",
+    "sha256": "85302d75c5e8745c75f9ea1ed604604acf6ce7fe7ca361e5c30be05940d5567b",
+    "sha256_in_prefix": "85302d75c5e8745c75f9ea1ed604604acf6ce7fe7ca361e5c30be05940d5567b",
+    "size_in_bytes": 9728
+   },
+   {
+    "_path": "Library/cmake/hdf5-config-version.cmake",
+    "path_type": "hardlink",
+    "sha256": "83325190cfeb67592b692e2b55b8aeec042b391b4b9c4ad28d18891d5fa50633",
+    "sha256_in_prefix": "83325190cfeb67592b692e2b55b8aeec042b391b4b9c4ad28d18891d5fa50633",
+    "size_in_bytes": 3884
+   },
+   {
+    "_path": "Library/cmake/hdf5-config.cmake",
+    "path_type": "hardlink",
+    "sha256": "b6b40a14bb45824f9b6ee62af163df377b7e5a7792649b88bdf4fae129954504",
+    "sha256_in_prefix": "b6b40a14bb45824f9b6ee62af163df377b7e5a7792649b88bdf4fae129954504",
+    "size_in_bytes": 9910
+   },
+   {
+    "_path": "Library/cmake/hdf5-targets-release.cmake",
+    "path_type": "hardlink",
+    "sha256": "50dab07d1d52de77b3806177bb40f4ce011a2795c3fee7a828704df53cc00310",
+    "sha256_in_prefix": "50dab07d1d52de77b3806177bb40f4ce011a2795c3fee7a828704df53cc00310",
+    "size_in_bytes": 20882
+   },
+   {
+    "_path": "Library/cmake/hdf5-targets.cmake",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/hdf5_split_1671624031008/_h_env",
+    "sha256": "9c453817231bdd911f6a439a7c68b5ef82e1fe92de4fee1e6b658eb24f5c6bb2",
+    "sha256_in_prefix": "a180e0293d5a5e66a9b7798c6c549b3f9ff5c9e33c897f06dd721c1416972173",
+    "size_in_bytes": 10710
+   },
+   {
+    "_path": "Library/include/H5ACpublic.h",
+    "path_type": "hardlink",
+    "sha256": "a4d6ed0737579d9b920ebc884a321e4d11fdd60e3b34121b6bc54bf161f135be",
+    "sha256_in_prefix": "a4d6ed0737579d9b920ebc884a321e4d11fdd60e3b34121b6bc54bf161f135be",
+    "size_in_bytes": 38213
+   },
+   {
+    "_path": "Library/include/H5AbstractDs.h",
+    "path_type": "hardlink",
+    "sha256": "506a7512863ebfbb333d5a414f8b98384e83473d984e42127e1fa21dbd368775",
+    "sha256_in_prefix": "506a7512863ebfbb333d5a414f8b98384e83473d984e42127e1fa21dbd368775",
+    "size_in_bytes": 3042
+   },
+   {
+    "_path": "Library/include/H5Alltypes.h",
+    "path_type": "hardlink",
+    "sha256": "6c49e5efddb10e82fa18f1b5e538f8ff2e84d83e6d1779939e3b352d7f147382",
+    "sha256_in_prefix": "6c49e5efddb10e82fa18f1b5e538f8ff2e84d83e6d1779939e3b352d7f147382",
+    "size_in_bytes": 1379
+   },
+   {
+    "_path": "Library/include/H5Apublic.h",
+    "path_type": "hardlink",
+    "sha256": "64fa17280dc78c678bb2a7f763da0e3850ee65afbbe8ebb924406f0d0393fd38",
+    "sha256_in_prefix": "64fa17280dc78c678bb2a7f763da0e3850ee65afbbe8ebb924406f0d0393fd38",
+    "size_in_bytes": 38942
+   },
+   {
+    "_path": "Library/include/H5ArrayType.h",
+    "path_type": "hardlink",
+    "sha256": "fd1fb17a6622dba17ed51936607553896375be1f2a212bd539e4a76fb2595353",
+    "sha256_in_prefix": "fd1fb17a6622dba17ed51936607553896375be1f2a212bd539e4a76fb2595353",
+    "size_in_bytes": 2750
+   },
+   {
+    "_path": "Library/include/H5AtomType.h",
+    "path_type": "hardlink",
+    "sha256": "ddff51645f7a7edce593cec68aa7e1e0ce86751d7d63acced709651f74bd86ca",
+    "sha256_in_prefix": "ddff51645f7a7edce593cec68aa7e1e0ce86751d7d63acced709651f74bd86ca",
+    "size_in_bytes": 3071
+   },
+   {
+    "_path": "Library/include/H5Attribute.h",
+    "path_type": "hardlink",
+    "sha256": "f475612a9133bd577757b94f7a6616b5a7702211539d5dc1aeace735f2fbe63a",
+    "sha256_in_prefix": "f475612a9133bd577757b94f7a6616b5a7702211539d5dc1aeace735f2fbe63a",
+    "size_in_bytes": 4214
+   },
+   {
+    "_path": "Library/include/H5Classes.h",
+    "path_type": "hardlink",
+    "sha256": "c3770df6fa190443abc7a66c4db80ca456ce92c95f386c7aab4657c1b6f63dbe",
+    "sha256_in_prefix": "c3770df6fa190443abc7a66c4db80ca456ce92c95f386c7aab4657c1b6f63dbe",
+    "size_in_bytes": 1572
+   },
+   {
+    "_path": "Library/include/H5CommonFG.h",
+    "path_type": "hardlink",
+    "sha256": "135e151d71fa60813547e7ec20ad92d56a6099d17fe74ca4a19566104ebbc115",
+    "sha256_in_prefix": "135e151d71fa60813547e7ec20ad92d56a6099d17fe74ca4a19566104ebbc115",
+    "size_in_bytes": 3621
+   },
+   {
+    "_path": "Library/include/H5CompType.h",
+    "path_type": "hardlink",
+    "sha256": "e5f55fed85e8841129232c6dd950321641ff55d904a78ec2e0eff9a14c26ab96",
+    "sha256_in_prefix": "e5f55fed85e8841129232c6dd950321641ff55d904a78ec2e0eff9a14c26ab96",
+    "size_in_bytes": 4882
+   },
+   {
+    "_path": "Library/include/H5Cpp.h",
+    "path_type": "hardlink",
+    "sha256": "388021912587a48c3173e913c6c4701b9e11f89dd99c1992c3cdeda103da913d",
+    "sha256_in_prefix": "388021912587a48c3173e913c6c4701b9e11f89dd99c1992c3cdeda103da913d",
+    "size_in_bytes": 1835
+   },
+   {
+    "_path": "Library/include/H5CppDoc.h",
+    "path_type": "hardlink",
+    "sha256": "7fc25111569682c5e6d602cb3e0637324dea9c5a84978ffe245e37b792502d9c",
+    "sha256_in_prefix": "7fc25111569682c5e6d602cb3e0637324dea9c5a84978ffe245e37b792502d9c",
+    "size_in_bytes": 3628
+   },
+   {
+    "_path": "Library/include/H5Cpublic.h",
+    "path_type": "hardlink",
+    "sha256": "8401bdb72c7e3887ff16b2caa5d640014243fabdf8bdabb30937140314117ace",
+    "sha256_in_prefix": "8401bdb72c7e3887ff16b2caa5d640014243fabdf8bdabb30937140314117ace",
+    "size_in_bytes": 2319
+   },
+   {
+    "_path": "Library/include/H5DOpublic.h",
+    "path_type": "hardlink",
+    "sha256": "634e856e0812e2db545c430ba4d3f0ae840b7d82c34c6a499a6d1a3f740c3a18",
+    "sha256_in_prefix": "634e856e0812e2db545c430ba4d3f0ae840b7d82c34c6a499a6d1a3f740c3a18",
+    "size_in_bytes": 2006
+   },
+   {
+    "_path": "Library/include/H5DSpublic.h",
+    "path_type": "hardlink",
+    "sha256": "882ecf7ea8ccf381d5a3f8f71983da3559b544a85a7cb14f65677ae5deca7c0f",
+    "sha256_in_prefix": "882ecf7ea8ccf381d5a3f8f71983da3559b544a85a7cb14f65677ae5deca7c0f",
+    "size_in_bytes": 2221
+   },
+   {
+    "_path": "Library/include/H5DaccProp.h",
+    "path_type": "hardlink",
+    "sha256": "5c169754dae8ba9f7ce8726034856537c15d12611ad860395df08bf4d869ff81",
+    "sha256_in_prefix": "5c169754dae8ba9f7ce8726034856537c15d12611ad860395df08bf4d869ff81",
+    "size_in_bytes": 2726
+   },
+   {
+    "_path": "Library/include/H5DataSet.h",
+    "path_type": "hardlink",
+    "sha256": "e16a29f3d46dd15cfc76b3bd1dab6ad8b98f615773a7adf984bb2f509785756f",
+    "sha256_in_prefix": "e16a29f3d46dd15cfc76b3bd1dab6ad8b98f615773a7adf984bb2f509785756f",
+    "size_in_bytes": 7337
+   },
+   {
+    "_path": "Library/include/H5DataSpace.h",
+    "path_type": "hardlink",
+    "sha256": "c79ab5bad03aea5488fc68a0d409998f70de78398b5bdff64fd24efb2d65a188",
+    "sha256_in_prefix": "c79ab5bad03aea5488fc68a0d409998f70de78398b5bdff64fd24efb2d65a188",
+    "size_in_bytes": 5542
+   },
+   {
+    "_path": "Library/include/H5DataType.h",
+    "path_type": "hardlink",
+    "sha256": "163bb208067cf26f84207977a8059b2201247f1c1b7b535cfbda17a54fe0a83d",
+    "sha256_in_prefix": "163bb208067cf26f84207977a8059b2201247f1c1b7b535cfbda17a54fe0a83d",
+    "size_in_bytes": 7076
+   },
+   {
+    "_path": "Library/include/H5DcreatProp.h",
+    "path_type": "hardlink",
+    "sha256": "3f4c607993c01a3c74e19709921ef5f484fb85b32740df57c5db6864c7f99f26",
+    "sha256_in_prefix": "3f4c607993c01a3c74e19709921ef5f484fb85b32740df57c5db6864c7f99f26",
+    "size_in_bytes": 6311
+   },
+   {
+    "_path": "Library/include/H5Dpublic.h",
+    "path_type": "hardlink",
+    "sha256": "f3bcbe6b1f14153dbe04360218c1b61865041f046931cf1a0e250c169d9be609",
+    "sha256_in_prefix": "f3bcbe6b1f14153dbe04360218c1b61865041f046931cf1a0e250c169d9be609",
+    "size_in_bytes": 64343
+   },
+   {
+    "_path": "Library/include/H5DxferProp.h",
+    "path_type": "hardlink",
+    "sha256": "e0d9a18530a3c41152ad28bd7ef7504d8c29472d0ae1d7e29c8be9fd562e05d8",
+    "sha256_in_prefix": "e0d9a18530a3c41152ad28bd7ef7504d8c29472d0ae1d7e29c8be9fd562e05d8",
+    "size_in_bytes": 5234
+   },
+   {
+    "_path": "Library/include/H5ESpublic.h",
+    "path_type": "hardlink",
+    "sha256": "81bd7a1c3bada3440aa3bcc1ec3d55dd0c5e257b8d2198cb994f638a3b194233",
+    "sha256_in_prefix": "81bd7a1c3bada3440aa3bcc1ec3d55dd0c5e257b8d2198cb994f638a3b194233",
+    "size_in_bytes": 1869
+   },
+   {
+    "_path": "Library/include/H5EnumType.h",
+    "path_type": "hardlink",
+    "sha256": "490f689a9fc4d6cfd92d95f67b1204d5639acff4c656e94ed30009d653b74acb",
+    "sha256_in_prefix": "490f689a9fc4d6cfd92d95f67b1204d5639acff4c656e94ed30009d653b74acb",
+    "size_in_bytes": 3456
+   },
+   {
+    "_path": "Library/include/H5Epubgen.h",
+    "path_type": "hardlink",
+    "sha256": "49ead079a7127874e53ef844ef1e488ed3706e2ca0e0714ba94b0fa890466b0a",
+    "sha256_in_prefix": "49ead079a7127874e53ef844ef1e488ed3706e2ca0e0714ba94b0fa890466b0a",
+    "size_in_bytes": 22687
+   },
+   {
+    "_path": "Library/include/H5Epublic.h",
+    "path_type": "hardlink",
+    "sha256": "d3de45197748b7d03aaab251d9d56258804505c1deeaecb65db5386349f97dd9",
+    "sha256_in_prefix": "d3de45197748b7d03aaab251d9d56258804505c1deeaecb65db5386349f97dd9",
+    "size_in_bytes": 39703
+   },
+   {
+    "_path": "Library/include/H5Exception.h",
+    "path_type": "hardlink",
+    "sha256": "960ed890fbb2cc371f28fae6143d08c9cb97e599a4024570fd33b1642b7abc19",
+    "sha256_in_prefix": "960ed890fbb2cc371f28fae6143d08c9cb97e599a4024570fd33b1642b7abc19",
+    "size_in_bytes": 6530
+   },
+   {
+    "_path": "Library/include/H5FDcore.h",
+    "path_type": "hardlink",
+    "sha256": "2f290d070761b588b760a56e391182d49f5a574f370ad6ff0c5ad716c45a6020",
+    "sha256_in_prefix": "2f290d070761b588b760a56e391182d49f5a574f370ad6ff0c5ad716c45a6020",
+    "size_in_bytes": 3940
+   },
+   {
+    "_path": "Library/include/H5FDdirect.h",
+    "path_type": "hardlink",
+    "sha256": "907a0410727ddaf893288bfa2872f2af14b56671d8b749c021398e7f11e1627d",
+    "sha256_in_prefix": "907a0410727ddaf893288bfa2872f2af14b56671d8b749c021398e7f11e1627d",
+    "size_in_bytes": 4274
+   },
+   {
+    "_path": "Library/include/H5FDfamily.h",
+    "path_type": "hardlink",
+    "sha256": "896fe7bb51d67af79c9a32e27b565fe1681196aad27ca98c4005a0cd651629e5",
+    "sha256_in_prefix": "896fe7bb51d67af79c9a32e27b565fe1681196aad27ca98c4005a0cd651629e5",
+    "size_in_bytes": 3241
+   },
+   {
+    "_path": "Library/include/H5FDhdfs.h",
+    "path_type": "hardlink",
+    "sha256": "18ba92b58adce86012bfcc8bfcd35a852d41c64abe6bad1b6668406b198e04f4",
+    "sha256_in_prefix": "18ba92b58adce86012bfcc8bfcd35a852d41c64abe6bad1b6668406b198e04f4",
+    "size_in_bytes": 3848
+   },
+   {
+    "_path": "Library/include/H5FDlog.h",
+    "path_type": "hardlink",
+    "sha256": "fa210d4f4035ee6095097a6209f45cb145f00bc273568fb704f47e67516d00f6",
+    "sha256_in_prefix": "fa210d4f4035ee6095097a6209f45cb145f00bc273568fb704f47e67516d00f6",
+    "size_in_bytes": 14638
+   },
+   {
+    "_path": "Library/include/H5FDmirror.h",
+    "path_type": "hardlink",
+    "sha256": "516c44d96119448468cac41828dd084a7c7bf2301e977f3a38461a0f2156a3c9",
+    "sha256_in_prefix": "516c44d96119448468cac41828dd084a7c7bf2301e977f3a38461a0f2156a3c9",
+    "size_in_bytes": 2891
+   },
+   {
+    "_path": "Library/include/H5FDmpi.h",
+    "path_type": "hardlink",
+    "sha256": "39cf568e68a7592f094950bef962306e805b4ec02d073a576fd17e9c0952a46b",
+    "sha256_in_prefix": "39cf568e68a7592f094950bef962306e805b4ec02d073a576fd17e9c0952a46b",
+    "size_in_bytes": 2587
+   },
+   {
+    "_path": "Library/include/H5FDmpio.h",
+    "path_type": "hardlink",
+    "sha256": "3eba2d4234723f7c00464dfe54c425e81d8fee3cb0b24ad305a10a3e97cc930b",
+    "sha256_in_prefix": "3eba2d4234723f7c00464dfe54c425e81d8fee3cb0b24ad305a10a3e97cc930b",
+    "size_in_bytes": 10222
+   },
+   {
+    "_path": "Library/include/H5FDmulti.h",
+    "path_type": "hardlink",
+    "sha256": "4f9744486a74d2f6e469bc0f9da3e910fb021f44899ecd4eb54c6e1ba45665f7",
+    "sha256_in_prefix": "4f9744486a74d2f6e469bc0f9da3e910fb021f44899ecd4eb54c6e1ba45665f7",
+    "size_in_bytes": 10642
+   },
+   {
+    "_path": "Library/include/H5FDpublic.h",
+    "path_type": "hardlink",
+    "sha256": "b1354b9aab34771cbb8ae74a72aedcb92705c7df36a3d58e99d9a484711fff80",
+    "sha256_in_prefix": "b1354b9aab34771cbb8ae74a72aedcb92705c7df36a3d58e99d9a484711fff80",
+    "size_in_bytes": 22470
+   },
+   {
+    "_path": "Library/include/H5FDros3.h",
+    "path_type": "hardlink",
+    "sha256": "088c3cd8cb570f0e1dcfc8070e790c536372ed6596846208c169e67910131492",
+    "sha256_in_prefix": "088c3cd8cb570f0e1dcfc8070e790c536372ed6596846208c169e67910131492",
+    "size_in_bytes": 3413
+   },
+   {
+    "_path": "Library/include/H5FDs3comms.h",
+    "path_type": "hardlink",
+    "sha256": "77ddaf3b4d2bffa097f20bb3207aa72d2428e890b602eec1737a1d2270572be7",
+    "sha256_in_prefix": "77ddaf3b4d2bffa097f20bb3207aa72d2428e890b602eec1737a1d2270572be7",
+    "size_in_bytes": 18062
+   },
+   {
+    "_path": "Library/include/H5FDsec2.h",
+    "path_type": "hardlink",
+    "sha256": "6c177a5e4c2dfd83740713a06ac2ef3d88aff6fb17d246072bf83981423458f2",
+    "sha256_in_prefix": "6c177a5e4c2dfd83740713a06ac2ef3d88aff6fb17d246072bf83981423458f2",
+    "size_in_bytes": 1321
+   },
+   {
+    "_path": "Library/include/H5FDsplitter.h",
+    "path_type": "hardlink",
+    "sha256": "e305022c382ab67c3647a7ec536ef91b7d4a48c5e3e8f7f06c852a9b9752cb46",
+    "sha256_in_prefix": "e305022c382ab67c3647a7ec536ef91b7d4a48c5e3e8f7f06c852a9b9752cb46",
+    "size_in_bytes": 3991
+   },
+   {
+    "_path": "Library/include/H5FDstdio.h",
+    "path_type": "hardlink",
+    "sha256": "372a5d83843631da390b0090320f7e7a788c94d60209f7e45aeafbdbbc82f347",
+    "sha256_in_prefix": "372a5d83843631da390b0090320f7e7a788c94d60209f7e45aeafbdbbc82f347",
+    "size_in_bytes": 1605
+   },
+   {
+    "_path": "Library/include/H5FDwindows.h",
+    "path_type": "hardlink",
+    "sha256": "c2e5d5521804a1c0e32a6bcb35a2c7f972777c56deb638ef8aae90113465f0a0",
+    "sha256_in_prefix": "c2e5d5521804a1c0e32a6bcb35a2c7f972777c56deb638ef8aae90113465f0a0",
+    "size_in_bytes": 2525
+   },
+   {
+    "_path": "Library/include/H5FaccProp.h",
+    "path_type": "hardlink",
+    "sha256": "fefc97b1847912475561f135a9f98301f50eb04bdb9a809d40b6a5bbac0b7011",
+    "sha256_in_prefix": "fefc97b1847912475561f135a9f98301f50eb04bdb9a809d40b6a5bbac0b7011",
+    "size_in_bytes": 6810
+   },
+   {
+    "_path": "Library/include/H5FcreatProp.h",
+    "path_type": "hardlink",
+    "sha256": "df0ba7f939fa97b53e3de83d9f36429026ab3defee45ca0bd27ec48c5ab807b6",
+    "sha256_in_prefix": "df0ba7f939fa97b53e3de83d9f36429026ab3defee45ca0bd27ec48c5ab807b6",
+    "size_in_bytes": 4419
+   },
+   {
+    "_path": "Library/include/H5File.h",
+    "path_type": "hardlink",
+    "sha256": "7ccca6346bed96508ecab7f211bc40539f728e7de0fc8a54256925d37fd47bcb",
+    "sha256_in_prefix": "7ccca6346bed96508ecab7f211bc40539f728e7de0fc8a54256925d37fd47bcb",
+    "size_in_bytes": 5431
+   },
+   {
+    "_path": "Library/include/H5FloatType.h",
+    "path_type": "hardlink",
+    "sha256": "1e12144fce479ce1255702e662e086fe085493c7ac832a45e9ac65da4ababac5",
+    "sha256_in_prefix": "1e12144fce479ce1255702e662e086fe085493c7ac832a45e9ac65da4ababac5",
+    "size_in_bytes": 3398
+   },
+   {
+    "_path": "Library/include/H5Fpublic.h",
+    "path_type": "hardlink",
+    "sha256": "3d029e01abda307326b74dd4d3119b276606dc5f76dc643704cc8cde68398bbd",
+    "sha256_in_prefix": "3d029e01abda307326b74dd4d3119b276606dc5f76dc643704cc8cde68398bbd",
+    "size_in_bytes": 78138
+   },
+   {
+    "_path": "Library/include/H5Gpublic.h",
+    "path_type": "hardlink",
+    "sha256": "794f14cfa94e903301c691ef438fe400ba660db31806acab96d1e56f86e843b9",
+    "sha256_in_prefix": "794f14cfa94e903301c691ef438fe400ba660db31806acab96d1e56f86e843b9",
+    "size_in_bytes": 42140
+   },
+   {
+    "_path": "Library/include/H5Group.h",
+    "path_type": "hardlink",
+    "sha256": "4fc26a0b0ff1959afa01fbb5330299d787aabc804a892af2ab38f6c584a135aa",
+    "sha256_in_prefix": "4fc26a0b0ff1959afa01fbb5330299d787aabc804a892af2ab38f6c584a135aa",
+    "size_in_bytes": 3121
+   },
+   {
+    "_path": "Library/include/H5IMpublic.h",
+    "path_type": "hardlink",
+    "sha256": "ed2b50799a674fa5bcf5421e67ae891a9491480c018a7b565ad9925cc19700af",
+    "sha256_in_prefix": "ed2b50799a674fa5bcf5421e67ae891a9491480c018a7b565ad9925cc19700af",
+    "size_in_bytes": 2560
+   },
+   {
+    "_path": "Library/include/H5IdComponent.h",
+    "path_type": "hardlink",
+    "sha256": "5099eae64ed653c0a4307922f0973c747fd6397cfb5a982af87d1c6bef5f830d",
+    "sha256_in_prefix": "5099eae64ed653c0a4307922f0973c747fd6397cfb5a982af87d1c6bef5f830d",
+    "size_in_bytes": 3820
+   },
+   {
+    "_path": "Library/include/H5Include.h",
+    "path_type": "hardlink",
+    "sha256": "c8628b5b2a48a3178da50bcdaff2653ef1acb93b38ee588b4ca99501bab50dc9",
+    "sha256_in_prefix": "c8628b5b2a48a3178da50bcdaff2653ef1acb93b38ee588b4ca99501bab50dc9",
+    "size_in_bytes": 1621
+   },
+   {
+    "_path": "Library/include/H5IntType.h",
+    "path_type": "hardlink",
+    "sha256": "5ecfc5aeed8434b7055eff139b53e7d36034d55f201cb22b2833552e26fe9eb1",
+    "sha256_in_prefix": "5ecfc5aeed8434b7055eff139b53e7d36034d55f201cb22b2833552e26fe9eb1",
+    "size_in_bytes": 2526
+   },
+   {
+    "_path": "Library/include/H5Ipublic.h",
+    "path_type": "hardlink",
+    "sha256": "8b484dffac61c1361f69bc4614d6e96e1033e5baa6721a4347da9be93c269f5e",
+    "sha256_in_prefix": "8b484dffac61c1361f69bc4614d6e96e1033e5baa6721a4347da9be93c269f5e",
+    "size_in_bytes": 26710
+   },
+   {
+    "_path": "Library/include/H5LDpublic.h",
+    "path_type": "hardlink",
+    "sha256": "b8c8b855bc3efd0e36d2fab76aa792815a34a345c46b247b474704f15bf9ef7a",
+    "sha256_in_prefix": "b8c8b855bc3efd0e36d2fab76aa792815a34a345c46b247b474704f15bf9ef7a",
+    "size_in_bytes": 1389
+   },
+   {
+    "_path": "Library/include/H5LTpublic.h",
+    "path_type": "hardlink",
+    "sha256": "74dfa89a2da8e51194b093e11ca649fdf6d9893b52645090e7c7a6020bf849d2",
+    "sha256_in_prefix": "74dfa89a2da8e51194b093e11ca649fdf6d9893b52645090e7c7a6020bf849d2",
+    "size_in_bytes": 11051
+   },
+   {
+    "_path": "Library/include/H5LaccProp.h",
+    "path_type": "hardlink",
+    "sha256": "c7d1b40cb7d52545a8780566165d09dd6cd29eb3f8bb5eff15dc70763dc8ee93",
+    "sha256_in_prefix": "c7d1b40cb7d52545a8780566165d09dd6cd29eb3f8bb5eff15dc70763dc8ee93",
+    "size_in_bytes": 2646
+   },
+   {
+    "_path": "Library/include/H5LcreatProp.h",
+    "path_type": "hardlink",
+    "sha256": "a5c3131423d7b57f7789beb4c43fdb853abcadedd87d4ec3b499d94a612a225c",
+    "sha256_in_prefix": "a5c3131423d7b57f7789beb4c43fdb853abcadedd87d4ec3b499d94a612a225c",
+    "size_in_bytes": 2923
+   },
+   {
+    "_path": "Library/include/H5Library.h",
+    "path_type": "hardlink",
+    "sha256": "05c358bfe9f3d42a4be2af258117bbd51b016ca12ac511d9ba4ec5e765e9f956",
+    "sha256_in_prefix": "05c358bfe9f3d42a4be2af258117bbd51b016ca12ac511d9ba4ec5e765e9f956",
+    "size_in_bytes": 2798
+   },
+   {
+    "_path": "Library/include/H5Location.h",
+    "path_type": "hardlink",
+    "sha256": "e698010274f2cba83a3ed7ff47b859f64579b9e74a8eaa882e2b1c9770a1f07c",
+    "sha256_in_prefix": "e698010274f2cba83a3ed7ff47b859f64579b9e74a8eaa882e2b1c9770a1f07c",
+    "size_in_bytes": 19150
+   },
+   {
+    "_path": "Library/include/H5Lpublic.h",
+    "path_type": "hardlink",
+    "sha256": "fb8d9189f0f2e0aea056fbf8b96ced08de2b8197e296f6f329502eb0bb773021",
+    "sha256_in_prefix": "fb8d9189f0f2e0aea056fbf8b96ced08de2b8197e296f6f329502eb0bb773021",
+    "size_in_bytes": 94582
+   },
+   {
+    "_path": "Library/include/H5MMpublic.h",
+    "path_type": "hardlink",
+    "sha256": "c561d9283c0695ed5769959923bb72a2c7920c169b493382c916dc2189b2532b",
+    "sha256_in_prefix": "c561d9283c0695ed5769959923bb72a2c7920c169b493382c916dc2189b2532b",
+    "size_in_bytes": 1870
+   },
+   {
+    "_path": "Library/include/H5Mpublic.h",
+    "path_type": "hardlink",
+    "sha256": "75af61e1cfaa8325863c220bfe70a400c88461c6e104c09651ac4de1be7253f4",
+    "sha256_in_prefix": "75af61e1cfaa8325863c220bfe70a400c88461c6e104c09651ac4de1be7253f4",
+    "size_in_bytes": 14700
+   },
+   {
+    "_path": "Library/include/H5Object.h",
+    "path_type": "hardlink",
+    "sha256": "cd29383e473c352c0e30fcfcf5d36a3fbf3f07d8739697aa3bf6a65fbe3fc4d8",
+    "sha256_in_prefix": "cd29383e473c352c0e30fcfcf5d36a3fbf3f07d8739697aa3bf6a65fbe3fc4d8",
+    "size_in_bytes": 5662
+   },
+   {
+    "_path": "Library/include/H5OcreatProp.h",
+    "path_type": "hardlink",
+    "sha256": "730b06f1b933df497a06f636db4983e404ad73075cf08654497e5c32b56eeae7",
+    "sha256_in_prefix": "730b06f1b933df497a06f636db4983e404ad73075cf08654497e5c32b56eeae7",
+    "size_in_bytes": 2933
+   },
+   {
+    "_path": "Library/include/H5Opublic.h",
+    "path_type": "hardlink",
+    "sha256": "947ec85a62e4432699aedfc23e5bb1436cf71079cd85edcaca888b7751df93cf",
+    "sha256_in_prefix": "947ec85a62e4432699aedfc23e5bb1436cf71079cd85edcaca888b7751df93cf",
+    "size_in_bytes": 104012
+   },
+   {
+    "_path": "Library/include/H5PLextern.h",
+    "path_type": "hardlink",
+    "sha256": "0cc6ec3e17ad54d85e3fe94ac623e4e5923c585bdcfdef532605efe6e3fd6fb2",
+    "sha256_in_prefix": "0cc6ec3e17ad54d85e3fe94ac623e4e5923c585bdcfdef532605efe6e3fd6fb2",
+    "size_in_bytes": 1514
+   },
+   {
+    "_path": "Library/include/H5PLpublic.h",
+    "path_type": "hardlink",
+    "sha256": "3623c4a346857a664d59fedc295293dfb5081ce273ff41b26c73652fec0bb78d",
+    "sha256_in_prefix": "3623c4a346857a664d59fedc295293dfb5081ce273ff41b26c73652fec0bb78d",
+    "size_in_bytes": 8770
+   },
+   {
+    "_path": "Library/include/H5PTpublic.h",
+    "path_type": "hardlink",
+    "sha256": "a327e177558bb76b111254f6dde8420f11988e0667aa2c3d2d0ab7ad10a5d4f5",
+    "sha256_in_prefix": "a327e177558bb76b111254f6dde8420f11988e0667aa2c3d2d0ab7ad10a5d4f5",
+    "size_in_bytes": 3768
+   },
+   {
+    "_path": "Library/include/H5PacketTable.h",
+    "path_type": "hardlink",
+    "sha256": "8a6293e134e9bfc7b3eed572765f2ea7e479f4249f22b3576390c696b47b63de",
+    "sha256_in_prefix": "8a6293e134e9bfc7b3eed572765f2ea7e479f4249f22b3576390c696b47b63de",
+    "size_in_bytes": 7732
+   },
+   {
+    "_path": "Library/include/H5Ppublic.h",
+    "path_type": "hardlink",
+    "sha256": "b3714959a0d6dd7083f96e610235d0f2e1166171326d7d87c18c1f8fff9af258",
+    "sha256_in_prefix": "b3714959a0d6dd7083f96e610235d0f2e1166171326d7d87c18c1f8fff9af258",
+    "size_in_bytes": 404225
+   },
+   {
+    "_path": "Library/include/H5PredType.h",
+    "path_type": "hardlink",
+    "sha256": "e5e7a45e8f141fc7d02cdeb61993273eec73f3b240117455685329af48f25ace",
+    "sha256_in_prefix": "e5e7a45e8f141fc7d02cdeb61993273eec73f3b240117455685329af48f25ace",
+    "size_in_bytes": 12641
+   },
+   {
+    "_path": "Library/include/H5PropList.h",
+    "path_type": "hardlink",
+    "sha256": "d23e957f3b8b10b75b3c9aa77e1286bc3fcb1b24cbfcb6f1cb2bcd323108c27d",
+    "sha256_in_prefix": "d23e957f3b8b10b75b3c9aa77e1286bc3fcb1b24cbfcb6f1cb2bcd323108c27d",
+    "size_in_bytes": 5623
+   },
+   {
+    "_path": "Library/include/H5Rpublic.h",
+    "path_type": "hardlink",
+    "sha256": "3976f7169422bc07789698170d2ec597c41434091a00ffcc4e8ea2718aaf7beb",
+    "sha256_in_prefix": "3976f7169422bc07789698170d2ec597c41434091a00ffcc4e8ea2718aaf7beb",
+    "size_in_bytes": 34946
+   },
+   {
+    "_path": "Library/include/H5Spublic.h",
+    "path_type": "hardlink",
+    "sha256": "05db382ca7a2ccca0aa1c12fb6ad8b5e3cc58f434030589dcaa73543b9b8138c",
+    "sha256_in_prefix": "05db382ca7a2ccca0aa1c12fb6ad8b5e3cc58f434030589dcaa73543b9b8138c",
+    "size_in_bytes": 53221
+   },
+   {
+    "_path": "Library/include/H5StrType.h",
+    "path_type": "hardlink",
+    "sha256": "eee8b9dfba9534852da9c12df5b0d3c203f5011df1554a5304793efaf6d681c4",
+    "sha256_in_prefix": "eee8b9dfba9534852da9c12df5b0d3c203f5011df1554a5304793efaf6d681c4",
+    "size_in_bytes": 2961
+   },
+   {
+    "_path": "Library/include/H5TBpublic.h",
+    "path_type": "hardlink",
+    "sha256": "1abd29dc06964c109c99b2ba4f4f9a963f42fa9b86d40a427fea9d33f9087ad0",
+    "sha256_in_prefix": "1abd29dc06964c109c99b2ba4f4f9a963f42fa9b86d40a427fea9d33f9087ad0",
+    "size_in_bytes": 6275
+   },
+   {
+    "_path": "Library/include/H5Tpublic.h",
+    "path_type": "hardlink",
+    "sha256": "58c670ffdfbc1f981ef2fa60a5ddefbb741e10bbfd2cc9873244a7b471fa775f",
+    "sha256_in_prefix": "58c670ffdfbc1f981ef2fa60a5ddefbb741e10bbfd2cc9873244a7b471fa775f",
+    "size_in_bytes": 100031
+   },
+   {
+    "_path": "Library/include/H5VLconnector.h",
+    "path_type": "hardlink",
+    "sha256": "8fd6a28dcabb6b5832b7f6efec30166fb9e18282f2bb48052737593d0af9a9b9",
+    "sha256_in_prefix": "8fd6a28dcabb6b5832b7f6efec30166fb9e18282f2bb48052737593d0af9a9b9",
+    "size_in_bytes": 26090
+   },
+   {
+    "_path": "Library/include/H5VLconnector_passthru.h",
+    "path_type": "hardlink",
+    "sha256": "d8eb90170d9f87b013426598244d767213eedaf8c34122faa23e3f9ddab6c29a",
+    "sha256_in_prefix": "d8eb90170d9f87b013426598244d767213eedaf8c34122faa23e3f9ddab6c29a",
+    "size_in_bytes": 15101
+   },
+   {
+    "_path": "Library/include/H5VLnative.h",
+    "path_type": "hardlink",
+    "sha256": "4201259ec195dd7c6db9978028e7ef7dd255aa3a45ffaa7dcd18690d403f39b2",
+    "sha256_in_prefix": "4201259ec195dd7c6db9978028e7ef7dd255aa3a45ffaa7dcd18690d403f39b2",
+    "size_in_bytes": 7521
+   },
+   {
+    "_path": "Library/include/H5VLpassthru.h",
+    "path_type": "hardlink",
+    "sha256": "df389dda82f15dde4f67be02daa61a43688d41cbaa42b178c2a2fb0de9d0db2b",
+    "sha256_in_prefix": "df389dda82f15dde4f67be02daa61a43688d41cbaa42b178c2a2fb0de9d0db2b",
+    "size_in_bytes": 1765
+   },
+   {
+    "_path": "Library/include/H5VLpublic.h",
+    "path_type": "hardlink",
+    "sha256": "f9fa3ef5dc2980b42a3e38cf8bcbd1e21fddca0e9eb2443f42e0b55af3b978ab",
+    "sha256_in_prefix": "f9fa3ef5dc2980b42a3e38cf8bcbd1e21fddca0e9eb2443f42e0b55af3b978ab",
+    "size_in_bytes": 13170
+   },
+   {
+    "_path": "Library/include/H5VarLenType.h",
+    "path_type": "hardlink",
+    "sha256": "7f1427a276e8151b0dbb83a6ade45d7dd21e26fbbd085082f364f05eb2f1a7a5",
+    "sha256_in_prefix": "7f1427a276e8151b0dbb83a6ade45d7dd21e26fbbd085082f364f05eb2f1a7a5",
+    "size_in_bytes": 2433
+   },
+   {
+    "_path": "Library/include/H5Zpublic.h",
+    "path_type": "hardlink",
+    "sha256": "47c3c7433511b08631d7b745aa993dd12761e26e5e0dbe5fb6129695cf378978",
+    "sha256_in_prefix": "47c3c7433511b08631d7b745aa993dd12761e26e5e0dbe5fb6129695cf378978",
+    "size_in_bytes": 27779
+   },
+   {
+    "_path": "Library/include/H5api_adpt.h",
+    "path_type": "hardlink",
+    "sha256": "b686494a4f6260149d394463cd185536401dd2e8e8bce171093528e4c3d86152",
+    "sha256_in_prefix": "b686494a4f6260149d394463cd185536401dd2e8e8bce171093528e4c3d86152",
+    "size_in_bytes": 9269
+   },
+   {
+    "_path": "Library/include/H5overflow.h",
+    "path_type": "hardlink",
+    "sha256": "925e47053f21b63065d9e6a8eb4428be0002e9bff13dea79f1b18b9c5cbaee18",
+    "sha256_in_prefix": "925e47053f21b63065d9e6a8eb4428be0002e9bff13dea79f1b18b9c5cbaee18",
+    "size_in_bytes": 151494
+   },
+   {
+    "_path": "Library/include/H5pubconf.h",
+    "path_type": "hardlink",
+    "sha256": "11dc4f9524d4878251a513c2e2bbffa7b9b7de9a3f6cf78891990a89352a3b40",
+    "sha256_in_prefix": "11dc4f9524d4878251a513c2e2bbffa7b9b7de9a3f6cf78891990a89352a3b40",
+    "size_in_bytes": 25107
+   },
+   {
+    "_path": "Library/include/H5public.h",
+    "path_type": "hardlink",
+    "sha256": "8b2df1bc13327c4074b24ad0327072c9bbdb46261afa52205fe7c757b2817b3a",
+    "sha256_in_prefix": "8b2df1bc13327c4074b24ad0327072c9bbdb46261afa52205fe7c757b2817b3a",
+    "size_in_bytes": 37221
+   },
+   {
+    "_path": "Library/include/H5version.h",
+    "path_type": "hardlink",
+    "sha256": "6a2ba9d0b03768cdc0c0bc3c62a646c3e1180c9a639810613b231d25aa794ef7",
+    "sha256_in_prefix": "6a2ba9d0b03768cdc0c0bc3c62a646c3e1180c9a639810613b231d25aa794ef7",
+    "size_in_bytes": 29219
+   },
+   {
+    "_path": "Library/include/hdf5.h",
+    "path_type": "hardlink",
+    "sha256": "7a2d33beabdbba355a8abca7b12446d563053df141874f623e5c2fc419ebfbcd",
+    "sha256_in_prefix": "7a2d33beabdbba355a8abca7b12446d563053df141874f623e5c2fc419ebfbcd",
+    "size_in_bytes": 3741
+   },
+   {
+    "_path": "Library/include/hdf5_hl.h",
+    "path_type": "hardlink",
+    "sha256": "713e4c52b44d5c86b5210928dff097859cf715289e926c07c9752e40be9e707e",
+    "sha256_in_prefix": "713e4c52b44d5c86b5210928dff097859cf715289e926c07c9752e40be9e707e",
+    "size_in_bytes": 1537
+   },
+   {
+    "_path": "Library/lib/hdf5.lib",
+    "path_type": "hardlink",
+    "sha256": "90cf9323266e75ffa6134910dbd8323b47b1cc12aaa868448f22c172fba64618",
+    "sha256_in_prefix": "90cf9323266e75ffa6134910dbd8323b47b1cc12aaa868448f22c172fba64618",
+    "size_in_bytes": 720654
+   },
+   {
+    "_path": "Library/lib/hdf5_cpp.lib",
+    "path_type": "hardlink",
+    "sha256": "6c9b557d48f659913cf3b39fabb4157723a5751156e3966250ec8f1788661829",
+    "sha256_in_prefix": "6c9b557d48f659913cf3b39fabb4157723a5751156e3966250ec8f1788661829",
+    "size_in_bytes": 403950
+   },
+   {
+    "_path": "Library/lib/hdf5_hl.lib",
+    "path_type": "hardlink",
+    "sha256": "4102bcbd04f38ddbe082b51da9d81638fd53be7d3415bc39cb2691f09897417b",
+    "sha256_in_prefix": "4102bcbd04f38ddbe082b51da9d81638fd53be7d3415bc39cb2691f09897417b",
+    "size_in_bytes": 28802
+   },
+   {
+    "_path": "Library/lib/hdf5_hl_cpp.lib",
+    "path_type": "hardlink",
+    "sha256": "b28c7763ba109110563d0b6f4121514bf935da758d0dc3465aee8b128e52ae1f",
+    "sha256_in_prefix": "b28c7763ba109110563d0b6f4121514bf935da758d0dc3465aee8b128e52ae1f",
+    "size_in_bytes": 11804
+   },
+   {
+    "_path": "Library/lib/hdf5_tools.lib",
+    "path_type": "hardlink",
+    "sha256": "fe13e7c31ac69cffc263e6b8957d8e4981fe7d639b2d3440eb7d85870db3e57f",
+    "sha256_in_prefix": "fe13e7c31ac69cffc263e6b8957d8e4981fe7d639b2d3440eb7d85870db3e57f",
+    "size_in_bytes": 34438
+   },
+   {
+    "_path": "Library/lib/libhdf5.lib",
+    "path_type": "hardlink",
+    "sha256": "a5352ff7fc988bfb0322e512f92699bfc7a3d933a77e1310d935ec632a94d4c0",
+    "sha256_in_prefix": "a5352ff7fc988bfb0322e512f92699bfc7a3d933a77e1310d935ec632a94d4c0",
+    "size_in_bytes": 12780774
+   },
+   {
+    "_path": "Library/lib/libhdf5.settings",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/hdf5_split_1671624031008/_h_env",
+    "sha256": "924c442f68f779922fac65801f0fe633f50b30f1fc143a9b412148cb9debea70",
+    "sha256_in_prefix": "3814776ef5970979cfc374ca3e02ddc79402dbc4c8fad8731f27b82e999937f7",
+    "size_in_bytes": 3758
+   },
+   {
+    "_path": "Library/lib/libhdf5_cpp.lib",
+    "path_type": "hardlink",
+    "sha256": "361e6767e4cb28a97bc399e042ff6864aed51f3b957e13e8de4ee02531bea48c",
+    "sha256_in_prefix": "361e6767e4cb28a97bc399e042ff6864aed51f3b957e13e8de4ee02531bea48c",
+    "size_in_bytes": 3102020
+   },
+   {
+    "_path": "Library/lib/libhdf5_hl.lib",
+    "path_type": "hardlink",
+    "sha256": "3d20cdb2b35c8704178bfa223509851f123ec2ceaad8f733aadad2da65b1ab36",
+    "sha256_in_prefix": "3d20cdb2b35c8704178bfa223509851f123ec2ceaad8f733aadad2da65b1ab36",
+    "size_in_bytes": 305526
+   },
+   {
+    "_path": "Library/lib/libhdf5_hl_cpp.lib",
+    "path_type": "hardlink",
+    "sha256": "4f3ba026204dac1254f00967b741ab8191ad90d33a49c5810bac02817cb69ad1",
+    "sha256_in_prefix": "4f3ba026204dac1254f00967b741ab8191ad90d33a49c5810bac02817cb69ad1",
+    "size_in_bytes": 16984
+   },
+   {
+    "_path": "Library/lib/libhdf5_tools.lib",
+    "path_type": "hardlink",
+    "sha256": "6bc127be510efaea7822cc1181e311ed9fd3c15a5222821ac84ba23622fae698",
+    "sha256_in_prefix": "6bc127be510efaea7822cc1181e311ed9fd3c15a5222821ac84ba23622fae698",
+    "size_in_bytes": 733084
+   },
+   {
+    "_path": "Library/lib/pkgconfig/hdf5.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/hdf5_split_1671624031008/_h_env",
+    "sha256": "f36e88193f55dceacba7f8e9175c17d81b3103937809625f4753a72aeddbf8f2",
+    "sha256_in_prefix": "29508a4a1746eb250067e04e84eef031d77b096ac4b4e563937b7e5ad9ed250e",
+    "size_in_bytes": 596
+   },
+   {
+    "_path": "Library/lib/pkgconfig/hdf5_cpp.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/hdf5_split_1671624031008/_h_env",
+    "sha256": "f15f61ec81ec813cf49305852988624f719e18407c52a91c57da063fe08e6efa",
+    "sha256_in_prefix": "c69507db19338e55009fc09da81913dc9bf2039413ab5cce7dfafa70ebb7d1bf",
+    "size_in_bytes": 375
+   },
+   {
+    "_path": "Library/lib/pkgconfig/hdf5_hl.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/hdf5_split_1671624031008/_h_env",
+    "sha256": "59d4ce5f4ad66153f696c59bcbfbc2a456d056954197e610f14bc297b5a5d0bf",
+    "sha256_in_prefix": "952f6836601a06f6d09ca8c127ff79312c667639eb957f3f09168624369bff8d",
+    "size_in_bytes": 372
+   },
+   {
+    "_path": "Library/lib/pkgconfig/hdf5_hl_cpp.pc",
+    "file_mode": "text",
+    "path_type": "hardlink",
+    "prefix_placeholder": "D:/bld/hdf5_split_1671624031008/_h_env",
+    "sha256": "c2e38ff1f7d68ec787035b10922c4ee58b58a28fc4ad6da187eee08c137a7320",
+    "sha256_in_prefix": "6063582ba3868bd448d9f044936ce5ac9338c5080cae7c85bd38e00555234858",
+    "size_in_bytes": 390
+   }
+  ],
+  "paths_version": 1
+ },
+ "requested_spec": "None",
+ "sha256": "10e067f7a896dae8fcd114566dedb729a44a39de4a80c4cd7a61c9c48039a219",
+ "size": 11676383,
+ "subdir": "win-64",
+ "timestamp": 1671624983000,
+ "url": "https://conda.anaconda.org/conda-forge/win-64/hdf5-1.12.2-nompi_h57737ce_101.conda",
+ "version": "1.12.2"
+}

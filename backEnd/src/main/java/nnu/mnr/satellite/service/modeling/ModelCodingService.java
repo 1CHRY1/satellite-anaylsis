@@ -553,6 +553,7 @@ public class ModelCodingService {
             responseInfo = "Project " + projectId + " hasn't been Registered";
             return CodingProjectVO.builder().status(-1).info(responseInfo).projectId(projectId).build();
         }
+
         String containerId = project.getContainerId();
         try {
             if (!dockerService.checkContainerState(containerId)){
@@ -610,6 +611,7 @@ public class ModelCodingService {
             responseInfo = "Project " + projectId + " hasn't been Registered";
             return CodingProjectVO.builder().status(-1).info(responseInfo).projectId(projectId).build();
         }
+
         String containerId = project.getContainerId();
         String common = "kill -INT `pidof python`";
         dockerService.runCMDInContainer(userId, projectId, containerId, common);

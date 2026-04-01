@@ -13,7 +13,9 @@ import nnu.mnr.satellite.model.pojo.modeling.ModelServerProperties;
 import nnu.mnr.satellite.model.pojo.modeling.SRModelServerProperties;
 import nnu.mnr.satellite.model.vo.common.CommonResultVO;
 import nnu.mnr.satellite.model.vo.modeling.NoCloudConfigVO;
+import nnu.mnr.satellite.model.pojo.modeling.TilerProperties;
 import nnu.mnr.satellite.service.resources.*;
+import nnu.mnr.satellite.service.websocket.LocalAgentSocketService;
 import nnu.mnr.satellite.utils.common.ProcessUtil;
 import nnu.mnr.satellite.service.common.BandMapperGenerator;
 import nnu.mnr.satellite.utils.dt.RedisUtil;
@@ -99,6 +101,12 @@ public class ModelExampleService {
 
     @Autowired
     SRModelServerProperties SRModelServerProperties;
+
+    @Autowired
+    LocalAgentSocketService localAgentSocketService;
+
+    @Autowired
+    TilerProperties tilerProperties;
 
     public CommonResultVO runModelServerModel(String url, JSONObject param, long expirationTime) {
         try {
@@ -228,13 +236,20 @@ public class ModelExampleService {
         // 构建边界信息
         Geometry boundary = getGridsBoundaryByTilesAndResolution(tileIds, resolution);
 
-        // 请求modelServer
+        // 构建参数
         JSONObject noCloudParam = JSONObject.of("tiles", tileIds, "scenes", modelServerSceneDTOs, "cloud", noCloudFetchDTO.getCloud(), "resolution", resolution, "bandList", bandList);
         JSONObject caseJsonObj = JSONObject.of("boundary", boundary, "address", address, "resolution", resolution, "sceneIds", sceneIds, "dataSet", noCloudFetchDTO.getDataSet());
         caseJsonObj.put("regionId", regionId);
         caseJsonObj.put("bandList", bandList);
         caseJsonObj.put("userId", userId);
         caseJsonObj.put("type", "noCloud");
+
+        // Local agent execution mode
+        if ("local".equals(noCloudFetchDTO.getExecutionMode())) {
+            return runNoCloudOnLocalAgent(userId, noCloudParam, caseJsonObj);
+        }
+
+        // Cluster execution mode (default) — request modelServer
         String noCloudUrl;
         if (bandList.equals(Arrays.asList("Red", "Green", "Blue"))) {
             noCloudUrl = modelServerProperties.getAddress() + modelServerProperties.getApis().get("noCloud");
@@ -245,6 +260,45 @@ public class ModelExampleService {
 
         long expirationTime = 60 * 60 * 24;
         return runModelServerModel(noCloudUrl, noCloudParam, expirationTime, caseJsonObj);
+    }
+
+    private CommonResultVO runNoCloudOnLocalAgent(String userId, JSONObject noCloudParam, JSONObject caseJsonObj) {
+        if (!localAgentSocketService.isAgentOnline(userId)) {
+            return CommonResultVO.builder().status(-1).message("Local agent not connected").build();
+        }
+
+        // Generate taskId locally
+        String taskId = UUID.randomUUID().toString();
+
+        // Persist case record
+        caseDataService.addCaseFromParamAndCaseId(taskId, caseJsonObj);
+
+        // Set Redis status
+        JSONObject modelCase = JSONObject.of("status", "RUNNING", "start", LocalDateTime.now());
+        redisUtil.addJsonDataWithExpiration(taskId, modelCase, 60 * 60 * 24);
+
+        // Build message for agent
+        JSONObject msg = new JSONObject();
+        msg.put("type", "nocloud_execute");
+        msg.put("taskId", taskId);
+        msg.put("params", noCloudParam);
+        // MinIO config so agent knows where to read/upload
+        JSONObject minioConfig = new JSONObject();
+        minioConfig.put("endpoint", minioProperties.getUrl());
+        minioConfig.put("access_key", minioProperties.getAccessKey());
+        minioConfig.put("secret_key", minioProperties.getSecretKey());
+        minioConfig.put("secure", false);
+        msg.put("minioConfig", minioConfig);
+        msg.put("titilerEndpoint", tilerProperties.getEndPoint());
+
+        // Track and send
+        localAgentSocketService.trackNoCloudTask(userId, taskId);
+        boolean sent = localAgentSocketService.sendToAgent(userId, msg.toJSONString());
+        if (!sent) {
+            return CommonResultVO.builder().status(-1).message("Failed to send to local agent").build();
+        }
+
+        return CommonResultVO.builder().status(1).message("success").data(taskId).build();
     }
 
     // NDVI指数计算

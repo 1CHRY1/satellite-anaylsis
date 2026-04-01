@@ -1,0 +1,12 @@
+prefix=D:/bld/bld/rattler-build_libpng_1770691504/h_env/Library
+exec_prefix=D:/bld/bld/rattler-build_libpng_1770691504/h_env/Library
+libdir=D:/bld/bld/rattler-build_libpng_1770691504/h_env/Library/lib
+includedir=D:/bld/bld/rattler-build_libpng_1770691504/h_env/Library/include/libpng16
+
+Name: libpng
+Description: Loads and saves PNG files
+Version: 1.6.55
+Requires.private: zlib
+Libs: -L${libdir} -lpng16
+Libs.private: -lz
+Cflags: -I${includedir}
