@@ -3,8 +3,7 @@ import json
 import traceback
 import websockets
 
-# from agent.nocloud_executor import NoCloudExecutor  # 原版，测试完恢复
-from agent.nocloud_executor_benchmark import NoCloudBenchmarkExecutor as NoCloudExecutor
+from agent.nocloud_executor import NoCloudExecutor
 
 
 class AgentWebSocketClient:

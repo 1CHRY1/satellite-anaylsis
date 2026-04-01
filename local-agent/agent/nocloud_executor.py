@@ -1,25 +1,31 @@
 """
 Cloud-free mosaic executor for local agent.
-Adapted from modelServer/dataProcessing/model/cloud/calc_no_cloud.py
-with Ray replaced by concurrent.futures.ProcessPoolExecutor.
+
+Algorithm migrated from process_grid.py v3:
+  - Four-level sorting: cloud_cover -> resolution -> date -> sensor
+  - Read cloud mask FIRST, skip if all-invalid (I/O optimization)
+  - Sensor-specific cloud mask normalized to binary (1=valid, 0=invalid)
+  - Three-layer mask post-processing: small hole fill, cloud edge erosion, image edge erosion
+  - Two-round greedy fill with preferred sensor
+  - 100% early termination
+  - Canvas resolution = best resolution across all intersecting scenes
+  - Output: EPSG:4326, LZW
 """
 import asyncio
 import gc
-import json
 import math
 import os
+import re
 import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 import requests
-import rasterio
-from minio import Minio
 from rasterio.io import MemoryFile
-from rasterio.transform import from_bounds
-from rasterio.warp import transform_bounds
+from rasterio.transform import from_bounds as transform_from_bounds
 from rio_tiler.io import COGReader
+from scipy.ndimage import label, sum_labels, distance_transform_edt
 from shapely.geometry import shape, box
 
 
@@ -40,6 +46,11 @@ class NoCloudExecutor:
         minio_config = msg.get("minioConfig", {})
         titiler_endpoint = msg.get("titilerEndpoint", "")
 
+        preferred_sensor = params.get("preferredSensor", None)
+        cloud_erosion_pixels = params.get("cloudErosionPx", 3)
+        edge_erosion_pixels = params.get("edgeErosionPx", 5)
+        small_cloud_threshold = params.get("smallCloudThreshold", 100)
+
         print(f"[NoCloud] Starting task {task_id}")
 
         try:
@@ -48,7 +59,6 @@ class NoCloudExecutor:
             scenes = params.get("scenes", [])
             band_list = params.get("bandList", ["Red", "Green", "Blue"])
 
-            # Ensure endpoint has scheme but avoid double http://
             endpoint = minio_config['endpoint']
             minio_endpoint = endpoint if endpoint.startswith("http") else f"http://{endpoint}"
             temp_bucket = "temp-files"
@@ -98,6 +108,10 @@ class NoCloudExecutor:
                     minio_config=minio_config,
                     temp_bucket=temp_bucket,
                     task_id=task_id,
+                    preferred_sensor=preferred_sensor,
+                    cloud_erosion_pixels=cloud_erosion_pixels,
+                    edge_erosion_pixels=edge_erosion_pixels,
+                    small_cloud_threshold=small_cloud_threshold,
                 )
                 futures[future] = grid_label
 
@@ -125,7 +139,7 @@ class NoCloudExecutor:
 
             results.sort(key=lambda x: x["gridLabel"])
 
-            # Generate MosaicJSON via customized TiTiler (has /mosaic/create route)
+            # Generate MosaicJSON via TiTiler
             mosaic_create_url = f"{titiler_endpoint}/mosaic/create"
             file_urls = [
                 f"{minio_endpoint}/{item['bucket']}/{item['tifPath']}"
@@ -170,146 +184,50 @@ class NoCloudExecutor:
             executor.shutdown(wait=False, cancel_futures=True)
 
 
-# ---- Standalone functions for ProcessPoolExecutor (must be picklable) ----
+# =============================================================================
+# Standalone functions (must be picklable for ProcessPoolExecutor)
+# =============================================================================
 
-def _process_grid(grid_bbox, grid_label, scenes, scene_band_paths,
-                  minio_endpoint, minio_config, temp_bucket, task_id):
-    """Process a single grid tile for cloud-free compositing."""
-    try:
-        target_H = None
-        target_W = None
-        img = None
-        need_fill_mask = None
-        first_shape_set = False
-        filled_ratio = 0.0
+# ---- Sorting ----
 
-        sorted_scenes = sorted(
-            scenes,
-            key=lambda s: float(s["resolution"].replace("m", "")),
-            reverse=False,
-        )
+def _extract_date_from_scene(scene):
+    """Extract 8-digit date from scene metadata or sceneId."""
+    for key in ("acquisitionDate", "sceneTime"):
+        val = scene.get(key, "")
+        if val:
+            match = re.search(r'(\d{8})', str(val))
+            if match:
+                return match.group(1)
+    scene_id = scene.get("sceneId", "")
+    match = re.search(r'(\d{8})', scene_id)
+    return match.group(1) if match else "19700101"
 
-        for scene in sorted_scenes:
-            nodata = scene.get("noData", 0)
-            if not _is_grid_intersected(scene, grid_bbox):
-                continue
 
-            cloud_band_path = scene.get("cloudPath")
-            scene_id = scene["sceneId"]
-            paths = scene_band_paths.get(scene_id)
-            if not paths:
-                continue
+def _sort_scenes(scenes):
+    """Four-level sort: cloud_cover -> resolution -> date (newest first) -> sensor."""
+    def sort_key(s):
+        cloud = float(s.get("cloud", 100))
+        res = float(s["resolution"].replace("m", ""))
+        try:
+            date_val = int(_extract_date_from_scene(s))
+        except (ValueError, TypeError):
+            date_val = 0
+        sensor = s.get("sensorName", "")
+        return (cloud, res, -date_val, sensor)
+    return sorted(scenes, key=sort_key)
 
-            first_band_path = next(iter(paths.values()))
-            full_path = f"{minio_endpoint}/{scene['bucket']}/{first_band_path}"
 
-            if not cloud_band_path:
-                # No cloud mask — assume all valid, only check nodata
-                with COGReader(full_path, options={"nodata": int(nodata)}) as reader:
-                    if not first_shape_set:
-                        temp = reader.part(bbox=grid_bbox, dst_crs="EPSG:3857", indexes=[1])
-                        target_H, target_W = temp.data[0].shape
-                        img = np.zeros((3, target_H, target_W), dtype=np.uint8)
-                        need_fill_mask = np.ones((target_H, target_W), dtype=bool)
-                        first_shape_set = True
+def _split_by_preferred_sensor(sorted_scenes, preferred_sensor):
+    """Split scenes into preferred and fallback groups by sensor prefix match."""
+    if not preferred_sensor:
+        return sorted_scenes, []
+    prefix = preferred_sensor.upper()
+    preferred = [s for s in sorted_scenes if s.get("sensorName", "").upper().startswith(prefix)]
+    fallback = [s for s in sorted_scenes if not s.get("sensorName", "").upper().startswith(prefix)]
+    return preferred, fallback
 
-                    current = reader.part(bbox=grid_bbox, dst_crs="EPSG:3857",
-                                         indexes=[1], height=target_H, width=target_W)
-                    current_data = current.data[0]
-                    nodata_mask = current.mask
 
-                valid_mask = nodata_mask.astype(np.bool_, copy=False)
-                np.not_equal(current_data, 0, out=valid_mask, where=valid_mask)
-            else:
-                # Has cloud mask — apply sensor-specific cloud detection
-                with COGReader(full_path, options={"nodata": int(nodata)}) as ctx:
-                    if not first_shape_set:
-                        temp = ctx.part(bbox=grid_bbox, dst_crs="EPSG:3857", indexes=[1])
-                        target_H, target_W = temp.data[0].shape
-                        img = np.zeros((3, target_H, target_W), dtype=np.uint8)
-                        need_fill_mask = np.ones((target_H, target_W), dtype=bool)
-                        first_shape_set = True
-
-                    img_data = ctx.part(bbox=grid_bbox, dst_crs="EPSG:3857",
-                                       indexes=[1], height=target_H, width=target_W)
-                    image_data = img_data.data[0]
-                    nodata_mask = img_data.mask
-
-                sensor_name = scene.get("sensorName", "")
-                if "Landsat" in sensor_name or "Landset" in sensor_name:
-                    cloud_mask = (image_data & (1 << 3)) > 0
-                elif "MODIS" in sensor_name:
-                    cloud_state = image_data & 0b11
-                    cloud_mask = (cloud_state == 0) | (cloud_state == 1)
-                elif "GF" in sensor_name:
-                    cloud_mask = image_data == 2
-                else:
-                    continue
-
-                valid_mask = nodata_mask.astype(np.bool_, copy=False)
-                valid_mask &= ~cloud_mask
-                np.not_equal(image_data, 0, out=valid_mask, where=valid_mask)
-
-            fill_mask = valid_mask
-            fill_mask &= need_fill_mask
-
-            if np.any(fill_mask):
-                band_paths = list(paths.values())
-                for i, bp in enumerate(band_paths[:3]):
-                    band_temp = _read_band(bp, scene["bucket"], grid_bbox,
-                                           target_H, target_W, minio_endpoint)
-                    np.copyto(img[i], band_temp, where=fill_mask)
-                    del band_temp
-
-                np.putmask(need_fill_mask, fill_mask, False)
-                filled_ratio = 1.0 - (np.count_nonzero(need_fill_mask) / need_fill_mask.size)
-
-            if not np.any(need_fill_mask) or filled_ratio > 0.995:
-                break
-
-        gc.collect()
-
-        if img is None:
-            return None
-
-        # Write COG to MinIO
-        grid_bbox_3857 = transform_bounds("EPSG:4326", "EPSG:3857", *grid_bbox)
-        transform = from_bounds(*grid_bbox_3857, img.shape[2], img.shape[1])
-
-        with MemoryFile() as memfile:
-            with memfile.open(
-                driver="COG",
-                height=img.shape[1],
-                width=img.shape[2],
-                count=3,
-                dtype=np.uint8,
-                nodata=0,
-                crs="EPSG:3857",
-                transform=transform,
-                BIGTIFF="YES",
-                NUM_THREADS="1",
-                BLOCKSIZE=512,
-                COMPRESS="ZSTD",
-                OVERVIEWS="AUTO",
-                OVERVIEW_RESAMPLING="NEAREST",
-            ) as dst:
-                dst.write(img)
-
-            memfile.seek(0)
-            minio_key = f"{task_id}/{grid_label}.tif"
-
-            _upload_mem_file(memfile, temp_bucket, minio_key, minio_config)
-
-            return {
-                "gridLabel": grid_label,
-                "bucket": temp_bucket,
-                "tifPath": minio_key,
-            }
-
-    except Exception as e:
-        print(f"[NoCloud] Grid {grid_label} error: {e}")
-        return None
-
+# ---- Spatial filtering ----
 
 def _is_grid_intersected(scene, grid_bbox):
     scene_geom = scene.get("bbox", {}).get("geometry")
@@ -320,38 +238,91 @@ def _is_grid_intersected(scene, grid_bbox):
     return polygon.intersects(bbox_polygon)
 
 
+# ---- Cloud mask ----
+
+def _normalize_cloud_mask(cloud_data, sensor_name, nodata_mask):
+    """
+    Convert sensor-specific cloud QA data to unified binary mask.
+    Output: 1=valid (cloud-free), 0=invalid (cloud/nodata).
+    """
+    if "Landsat" in sensor_name or "Landset" in sensor_name:
+        cloud = (cloud_data & (1 << 3)) > 0
+        valid = (~cloud).astype(np.uint8)
+    elif "MODIS" in sensor_name:
+        cloud_state = cloud_data & 0b11
+        cloud = (cloud_state == 0) | (cloud_state == 1)
+        valid = (~cloud).astype(np.uint8)
+    elif "GF" in sensor_name:
+        valid = (cloud_data != 2).astype(np.uint8)
+    else:
+        valid = np.ones_like(cloud_data, dtype=np.uint8)
+
+    valid[~nodata_mask.astype(bool)] = 0
+    valid[cloud_data == 0] = 0
+    return valid
+
+
+def _build_valid_mask(cloud_mask, cloud_erosion_pixels=3, edge_erosion_pixels=5,
+                      small_cloud_area_threshold=100):
+    """
+    Build final boolean valid mask from binary cloud mask.
+    Layer 1: Small invalid region cleanup (connected components)
+    Layer 2: Cloud edge erosion (distance transform)
+    Layer 3: Image edge erosion (distance transform)
+    """
+    valid_mask = (cloud_mask == 1)
+
+    if not np.any(valid_mask):
+        return valid_mask
+
+    raw_valid = valid_mask.copy()
+
+    # Layer 1: Small invalid region cleanup
+    if small_cloud_area_threshold > 0:
+        invalid_region = ~valid_mask
+        labeled, num_features = label(invalid_region)
+        if num_features > 0:
+            areas = sum_labels(invalid_region, labeled, range(num_features + 1))
+            small_labels = np.where(
+                (areas < small_cloud_area_threshold) & (np.arange(len(areas)) > 0)
+            )[0]
+            if len(small_labels) > 0:
+                to_fill = np.isin(labeled, small_labels)
+                valid_mask = valid_mask.copy()
+                valid_mask[to_fill] = True
+
+    # Layer 2: Cloud edge erosion
+    if cloud_erosion_pixels > 0 and np.any(valid_mask):
+        dist = distance_transform_edt(valid_mask)
+        valid_mask = dist > cloud_erosion_pixels
+
+    # Layer 3: Image edge erosion
+    if edge_erosion_pixels > 0 and np.any(valid_mask):
+        dist_from_edge = distance_transform_edt(raw_valid)
+        edge_zone = dist_from_edge <= edge_erosion_pixels
+        valid_mask = valid_mask & (~edge_zone)
+
+    return valid_mask
+
+
+# ---- Band reading ----
+
 def _read_band(band_path, scene_bucket, grid_bbox, target_H, target_W, minio_endpoint):
+    """Read a single band from MinIO COG with bilinear resampling."""
     full_path = f"{minio_endpoint}/{scene_bucket}/{band_path}"
     with COGReader(full_path, options={"nodata": 0}) as reader:
-        data_part = reader.part(bbox=grid_bbox, indexes=[1], height=target_H, width=target_W)
-        arr = data_part.data[0]
-        dtype = arr.dtype
+        data_part = reader.part(
+            bbox=grid_bbox, indexes=[1],
+            height=target_H, width=target_W,
+            resampling_method="bilinear",
+        )
+        return data_part.data[0]
 
-        if dtype == np.uint8:
-            return arr
-        if dtype == np.uint16:
-            f_arr = arr.astype(np.float32)
-            np.multiply(f_arr, 0.00389099, out=f_arr)
-            return f_arr.astype(np.uint8)
-        if np.issubdtype(dtype, np.floating):
-            d_min, d_max = np.min(arr), np.max(arr)
-            if d_min >= 0 and d_max <= 255:
-                return arr.astype(np.uint8)
-            if d_min >= 0 and d_max <= 65535:
-                np.multiply(arr, 0.00389099, out=arr)
-                return arr.astype(np.uint8)
-            if d_max > d_min:
-                scale = 255.0 / (d_max - d_min)
-                np.subtract(arr, d_min, out=arr)
-                np.multiply(arr, scale, out=arr)
-                return arr.astype(np.uint8)
-            return np.zeros_like(arr, dtype=np.uint8)
 
-        return arr.astype(np.uint8)
-
+# ---- MinIO upload ----
 
 def _upload_mem_file(source, bucket_name, object_name, minio_config):
-    # Minio client expects host:port without scheme
+    from minio import Minio
     endpoint = minio_config["endpoint"]
     endpoint = endpoint.replace("http://", "").replace("https://", "")
     client = Minio(
@@ -374,6 +345,217 @@ def _upload_mem_file(source, bucket_name, object_name, minio_config):
     source.seek(0)
     client.put_object(bucket_name, object_name, source, data_length)
 
+
+# ---- Greedy fill loop ----
+
+def _greedy_fill(canvas, is_filled, scene_list, scene_band_paths, grid_bbox,
+                 target_H, target_W, target_bands, minio_endpoint,
+                 cloud_erosion_pixels, edge_erosion_pixels, small_cloud_threshold,
+                 round_label):
+    """Greedy best-first fill for a sorted list of scenes. Returns scenes used count."""
+    scenes_used = 0
+
+    for i, scene in enumerate(scene_list):
+        if np.all(is_filled):
+            print(f"[NoCloud] [{round_label}] Canvas 100% filled, stopping early.")
+            break
+
+        scene_id = scene["sceneId"]
+        sensor_name = scene.get("sensorName", "")
+
+        if not _is_grid_intersected(scene, grid_bbox):
+            continue
+
+        cloud_band_path = scene.get("cloudPath")
+        if not cloud_band_path:
+            continue
+
+        paths = scene_band_paths.get(scene_id)
+        if not paths:
+            continue
+
+        nodata = scene.get("noData", 0)
+
+        # Step 1: Read cloud mask FIRST (single band, lightweight)
+        cloud_full_path = f"{minio_endpoint}/{scene['bucket']}/{cloud_band_path}"
+        try:
+            with COGReader(cloud_full_path, options={"nodata": int(nodata)}) as reader:
+                cloud_part = reader.part(
+                    bbox=grid_bbox, indexes=[1],
+                    height=target_H, width=target_W,
+                    resampling_method="nearest",
+                )
+                cloud_data = cloud_part.data[0]
+                nodata_mask = cloud_part.mask
+        except Exception as e:
+            print(f"[NoCloud] Failed to read cloud mask for {scene_id}: {e}")
+            continue
+
+        binary_mask = _normalize_cloud_mask(cloud_data, sensor_name, nodata_mask)
+
+        if not np.any(binary_mask == 1):
+            continue
+
+        # Step 2: Three-layer mask post-processing
+        valid_mask = _build_valid_mask(
+            cloud_mask=binary_mask,
+            cloud_erosion_pixels=cloud_erosion_pixels,
+            edge_erosion_pixels=edge_erosion_pixels,
+            small_cloud_area_threshold=small_cloud_threshold,
+        )
+
+        new_pixels = valid_mask & (~is_filled)
+        new_count = np.count_nonzero(new_pixels)
+
+        if new_count == 0:
+            continue
+
+        # Step 3: Read bands and fill canvas
+        band_paths = list(paths.values())
+        actual_bands = min(len(band_paths), target_bands)
+        for b in range(actual_bands):
+            bp = band_paths[b]
+            if bp is None:
+                continue
+            try:
+                band_data = _read_band(bp, scene["bucket"], grid_bbox,
+                                       target_H, target_W, minio_endpoint)
+                canvas[b][new_pixels] = band_data[new_pixels]
+                del band_data
+            except Exception as e:
+                print(f"[NoCloud] Failed to read band {b} for {scene_id}: {e}")
+
+        is_filled |= new_pixels
+        scenes_used += 1
+
+        fill_pct = np.count_nonzero(is_filled) / is_filled.size
+        print(f"[NoCloud] [{round_label}] Scene {i+1}/{len(scene_list)}: "
+              f"{sensor_name} | +{new_count}px | fill={fill_pct:.1%}")
+
+    return scenes_used
+
+
+# ---- Main grid processing ----
+
+def _process_grid(grid_bbox, grid_label, scenes, scene_band_paths,
+                  minio_endpoint, minio_config, temp_bucket, task_id,
+                  preferred_sensor=None,
+                  cloud_erosion_pixels=3,
+                  edge_erosion_pixels=5,
+                  small_cloud_threshold=100):
+    """
+    Process a single grid tile for cloud-free compositing.
+
+    Algorithm (from process_grid.py v3):
+      - Four-level sorting: cloud_cover -> resolution -> date -> sensor
+      - Cloud mask first, skip if all-invalid
+      - Three-layer mask post-processing
+      - Two-round greedy fill (preferred sensor + fallback)
+      - 100% early termination
+    """
+    try:
+        target_bands = 3
+
+        # Step 1: Filter scenes that intersect this grid
+        grid_scenes = [s for s in scenes if _is_grid_intersected(s, grid_bbox)]
+        if not grid_scenes:
+            return None
+
+        # Step 2: Canvas dimensions from best resolution
+        resolutions = [float(s["resolution"].replace("m", "")) for s in grid_scenes]
+        best_res = min(resolutions)
+
+        minx, miny, maxx, maxy = grid_bbox
+        mid_lat = (miny + maxy) / 2.0
+        deg_per_meter_x = 1.0 / (111320.0 * math.cos(math.radians(mid_lat)))
+        deg_per_meter_y = 1.0 / 110540.0
+        best_res_deg_x = best_res * deg_per_meter_x
+        best_res_deg_y = best_res * deg_per_meter_y
+        target_width = max(1, min(int(math.ceil((maxx - minx) / best_res_deg_x)), 20000))
+        target_height = max(1, min(int(math.ceil((maxy - miny) / best_res_deg_y)), 20000))
+
+        print(f"[NoCloud] Grid {grid_label}: {target_width}x{target_height}px, "
+              f"best_res={best_res}m, {len(grid_scenes)} scenes")
+
+        # Step 3: Sort
+        sorted_scenes = _sort_scenes(grid_scenes)
+
+        # Step 4: Split by preferred sensor
+        preferred_list, fallback_list = _split_by_preferred_sensor(sorted_scenes, preferred_sensor)
+
+        # Step 5: Initialize canvas
+        canvas_dtype = "uint16"
+        canvas = np.zeros((target_bands, target_height, target_width), dtype=canvas_dtype)
+        is_filled = np.zeros((target_height, target_width), dtype=bool)
+        total_used = 0
+
+        # Step 6: Round 1
+        r1_label = f"R1-{preferred_sensor}" if preferred_sensor else "R1"
+        if preferred_list:
+            total_used += _greedy_fill(
+                canvas, is_filled, preferred_list, scene_band_paths, grid_bbox,
+                target_height, target_width, target_bands, minio_endpoint,
+                cloud_erosion_pixels, edge_erosion_pixels, small_cloud_threshold,
+                round_label=r1_label,
+            )
+
+        # Step 7: Round 2 — fallback
+        if fallback_list and not np.all(is_filled):
+            gap = 1.0 - np.count_nonzero(is_filled) / is_filled.size
+            print(f"[NoCloud] Grid {grid_label}: R1 gap={gap:.1%}, starting R2")
+            total_used += _greedy_fill(
+                canvas, is_filled, fallback_list, scene_band_paths, grid_bbox,
+                target_height, target_width, target_bands, minio_endpoint,
+                cloud_erosion_pixels, edge_erosion_pixels, small_cloud_threshold,
+                round_label="R2-fallback",
+            )
+
+        final_fill = np.count_nonzero(is_filled) / is_filled.size
+        print(f"[NoCloud] Grid {grid_label}: final fill={final_fill:.1%}, "
+              f"scenes_used={total_used}")
+
+        if not np.any(is_filled):
+            return None
+
+        # Step 8: Write COG
+        out_transform = transform_from_bounds(minx, miny, maxx, maxy, target_width, target_height)
+
+        with MemoryFile() as memfile:
+            with memfile.open(
+                driver="COG",
+                height=target_height,
+                width=target_width,
+                count=target_bands,
+                dtype=canvas_dtype,
+                nodata=0,
+                crs="EPSG:4326",
+                transform=out_transform,
+                BIGTIFF="YES",
+                NUM_THREADS="1",
+                BLOCKSIZE=256,
+                COMPRESS="LZW",
+                OVERVIEWS="AUTO",
+                OVERVIEW_RESAMPLING="NEAREST",
+            ) as dst:
+                dst.write(canvas)
+
+            memfile.seek(0)
+            minio_key = f"{task_id}/{grid_label}.tif"
+            _upload_mem_file(memfile, temp_bucket, minio_key, minio_config)
+
+            return {
+                "gridLabel": grid_label,
+                "bucket": temp_bucket,
+                "tifPath": minio_key,
+            }
+
+    except Exception as e:
+        print(f"[NoCloud] Grid {grid_label} error: {e}")
+        traceback.print_exc()
+        return None
+
+
+# ---- Grid subdivision ----
 
 def _subdivide_grid_if_needed(grid_bbox, resolution_km, target_max_km=5):
     min_lng, min_lat, max_lng, max_lat = grid_bbox
