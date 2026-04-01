@@ -101,6 +101,6 @@ func TileHandler(c *gin.Context) {
 
 	// 7. 完美输出
 	// 设置强缓存策略，告诉浏览器这张瓦片 7 天内不用再请求后端了
-	c.Header("Cache-Control", "public, max-age=604800")
+	// c.Header("Cache-Control", "public, max-age=604800")
 	c.Data(http.StatusOK, "image/png", imgBytes)
 }

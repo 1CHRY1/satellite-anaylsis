@@ -19,6 +19,7 @@
             <button class="bg-red-500 p-5" @click="handleCreateMosaicJSONTiles">新交互式探索瓦片测试</button> -->
 
             <button class="bg-red-500 p-5" @click="handleGoTiles">Go 瓦片测试</button>
+            <button class="bg-red-500 p-5" @click="handleFastMosaicJsonTiles">快速MosaicJSON瓦片测试</button>
         </div>
     </div>
 </template>
@@ -213,6 +214,12 @@ const handleGoTiles = () => {
     // requestParams.append('scenes', 'SC21805mdgs')
     // const fullUrl = baseUrl + '?' + requestParams.toString()
     MapOperation.map_addNoCloudLayer(baseUrl)
+}
+
+const handleFastMosaicJsonTiles = () => {
+    let url = 'http://223.2.36.63:8000/collections/my_dataset_001/tiles/WebMercatorQuad/{z}/{x}/{y}.png?assets=asset'
+    MapOperation.map_addNoCloudLayer(url)
+
 }
 
 onMounted(() => {
