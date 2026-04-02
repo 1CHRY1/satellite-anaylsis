@@ -22,6 +22,7 @@ from shapely.geometry import shape, box
 import ray
 import requests
 
+from dataProcessing.Utils.inPgStacDB import ingest_to_pgstac
 from dataProcessing.Utils.osUtils import uploadLocalFile, uploadMemFile
 from dataProcessing.Utils.gridUtil import GridHelper
 from dataProcessing.model.task import Task
@@ -126,6 +127,8 @@ class calc_no_cloud(Task):
             "max_threads": 20
         }, headers={"Content-Type": "application/json"})
 
+        pg_status = ingest_to_pgstac(self.task_id, upload_results)
+
         print('=============No Cloud Task Has Finally Finished=================', flush=True)
         print('end time ', time.time())
         return response.json()
@@ -227,6 +230,17 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, minio_endpoint
                 "gridLabel": grid_label,
                 "bucket": CONFIG.MINIO_TEMP_FILES_BUCKET,
                 "tifPath": minio_key,
+                "bbox": [minx, miny, maxx, maxy],  # 新增：入库必备
+                "geometry": {  # 新增：入库必备
+                    "type": "Polygon",
+                    "coordinates": [[
+                        [minx, miny],
+                        [maxx, miny],
+                        [maxx, maxy],
+                        [minx, maxy],
+                        [minx, miny]
+                    ]]
+                }
             }
 
     except Exception as e:
