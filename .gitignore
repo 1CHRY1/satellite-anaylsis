@@ -57,4 +57,5 @@ window.dist/
 temp/
 
 .claude/
-.codex
+.codex"local-agent.zip" 
+"satellite-agent-env.tar.gz" 
