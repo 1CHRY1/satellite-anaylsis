@@ -168,7 +168,7 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, minio_endpoint
         preferred_list, fallback_list = split_by_preferred_sensor(sorted_scenes, preferred_sensor)
 
         # Step 5: Initialize canvas
-        canvas_dtype = "uint16"
+        canvas_dtype = np.uint8
         canvas = np.zeros((target_bands, target_height, target_width), dtype=canvas_dtype)
         is_filled = np.zeros((target_height, target_width), dtype=bool)
         total_used = 0
@@ -212,8 +212,8 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, minio_endpoint
                 transform=out_transform,
                 BIGTIFF="YES",
                 NUM_THREADS="1",
-                BLOCKSIZE=256,
-                COMPRESS="LZW",
+                BLOCKSIZE=512,
+                COMPRESS="ZSTD",
                 OVERVIEWS="AUTO",
                 OVERVIEW_RESAMPLING="NEAREST",
             ) as dst:
@@ -357,7 +357,7 @@ def build_valid_mask(cloud_mask, cloud_erosion_pixels=3, edge_erosion_pixels=5,
 # =============================================================================
 
 def read_band(band_path, scene_bucket, grid_bbox, target_H, target_W):
-    """Read a single band from MinIO COG with bilinear resampling."""
+    """Read a single band from MinIO COG with bilinear resampling, convert to uint8."""
     full_path = f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}/{scene_bucket}/{band_path}"
     with COGReader(full_path, options={"nodata": 0}) as reader:
         data_part = reader.part(
@@ -365,7 +365,30 @@ def read_band(band_path, scene_bucket, grid_bbox, target_H, target_W):
             height=target_H, width=target_W,
             resampling_method="bilinear",
         )
-        return data_part.data[0]
+        arr = data_part.data[0]
+        dtype = arr.dtype
+
+        if dtype == np.uint8:
+            return arr
+        if dtype == np.uint16:
+            f_arr = arr.astype(np.float32)
+            np.multiply(f_arr, 0.00389099, out=f_arr)  # 255/65535
+            return f_arr.astype(np.uint8)
+        if np.issubdtype(dtype, np.floating):
+            d_min, d_max = np.min(arr), np.max(arr)
+            if d_min >= 0 and d_max <= 255:
+                return arr.astype(np.uint8)
+            if d_min >= 0 and d_max <= 65535:
+                np.multiply(arr, 0.00389099, out=arr)
+                return arr.astype(np.uint8)
+            if d_max > d_min:
+                scale = 255.0 / (d_max - d_min)
+                np.subtract(arr, d_min, out=arr)
+                np.multiply(arr, scale, out=arr)
+                return arr.astype(np.uint8)
+            return np.zeros_like(arr, dtype=np.uint8)
+
+        return arr.astype(np.uint8)
 
 
 # =============================================================================
