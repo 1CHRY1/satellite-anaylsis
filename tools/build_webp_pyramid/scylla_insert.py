@@ -13,6 +13,8 @@ from urllib.parse import quote
 import concurrent.futures
 import multiprocessing
 import os
+import time
+from functools import wraps
 
 # ================= 配置区域 =================
 PG_CONN_STR = "dbname=ard_satellite user=postgres password=123456 host=223.2.34.8 port=31543"
@@ -26,19 +28,43 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(processName)s - 
 with open(BAND_CONFIG_PATH, 'r', encoding='utf-8') as f:
     BAND_CONFIG = json.load(f)
 
-# ==== 进程级全局变量（避免跨进程共享连接导致崩溃） ====
+# ==== 进程级全局变量 ====
 worker_pg_conn = None
 worker_scylla_session = None
 worker_insert_stmt = None
+
+# ================= 重试装饰器 =================
+def retry(max_retries=3, delay=2, backoff=2, exceptions=(Exception,)):
+    """
+    通用指数退避重试装饰器
+    :param max_retries: 最大重试次数
+    :param delay: 初始延迟秒数
+    :param backoff: 延迟时间的退避倍数 (例如2代表下次等待时间翻倍)
+    """
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            _delay = delay
+            for attempt in range(max_retries + 1):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions as e:
+                    if attempt == max_retries:
+                        logging.error(f"[{func.__name__}] 重试 {max_retries} 次后最终失败: {e}")
+                        raise
+                    logging.warning(f"[{func.__name__}] 发生错误: {e}。等待 {_delay} 秒后进行第 {attempt + 1} 次重试...")
+                    time.sleep(_delay)
+                    _delay *= backoff
+        return wrapper
+    return decorator
+
 
 def init_worker():
     """每个进程启动时初始化各自的数据库连接"""
     global worker_pg_conn, worker_scylla_session, worker_insert_stmt
     
-    # 1. 独立 PG 连接
     worker_pg_conn = psycopg2.connect(PG_CONN_STR)
     
-    # 2. 独立 ScyllaDB 连接
     cluster = Cluster(SCYLLA_HOSTS)
     worker_scylla_session = cluster.connect('ard_satellite')
     
@@ -53,8 +79,6 @@ def convert_to_uint8(data, original_dtype):
     if original_dtype == np.uint8 or original_dtype == 'uint8':
         return data.astype(np.uint8)
     elif original_dtype == np.uint16 or original_dtype == 'uint16':
-
-        # return (data / 65535.0 * 255.0).astype(np.uint8)
         return (data / 20000.0 * 255.0).astype(np.uint8)
     else:
         return np.uint8(np.floor(data.clip(0, 255)))
@@ -68,8 +92,27 @@ def get_raw_color(pil_img):
     avg_color = valid_pixels.mean(axis=0).astype(int)
     return f"{avg_color[0]},{avg_color[1]},{avg_color[2]},{avg_color[3]}"
 
+
+# ================= 数据库操作封装 (带重试) =================
+@retry(max_retries=3, delay=1, backoff=2)
+def fetch_image_records(scene_id, r_band_id, g_band_id, b_band_id):
+    """带重试的 PG 数据库查询"""
+    with worker_pg_conn.cursor() as pg_cursor:
+        pg_cursor.execute("""
+            SELECT band, bucket, tif_path
+            FROM ard_satellite.image_table
+            WHERE scene_id = %s AND band IN (%s, %s, %s)
+        """, (scene_id, r_band_id, g_band_id, b_band_id))
+        return pg_cursor.fetchall()
+
+@retry(max_retries=3, delay=1, backoff=2)
+def sync_insert_to_scylla_with_retry(params):
+    """用于异步插入失败时的同步兜底重试"""
+    worker_scylla_session.execute(worker_insert_stmt, params)
+
+
 def process_scene(scene_data):
-    """独立的核心处理逻辑，由各个 Worker 进程并行执行"""
+    """独立的核心处理逻辑"""
     scene_id, db_nodata, sensor_name = scene_data
     
     try:
@@ -89,13 +132,8 @@ def process_scene(scene_data):
         bands_req = BAND_CONFIG[config_sensor_key]
         r_band_id, g_band_id, b_band_id = bands_req["Red"], bands_req["Green"], bands_req["Blue"]
 
-        with worker_pg_conn.cursor() as pg_cursor:
-            pg_cursor.execute("""
-                SELECT band, bucket, tif_path
-                FROM ard_satellite.image_table
-                WHERE scene_id = %s AND band IN (%s, %s, %s)
-            """, (scene_id, r_band_id, g_band_id, b_band_id))
-            image_records = pg_cursor.fetchall()
+        # 1. 获取 PG 记录（使用带重试的函数）
+        image_records = fetch_image_records(scene_id, r_band_id, g_band_id, b_band_id)
 
         if len(image_records) < 3:
             logging.warning(f"Scene {scene_id} RGB 波段文件不全，跳过。")
@@ -111,8 +149,16 @@ def process_scene(scene_data):
         alpha_mask = None
         width_meters, x_min, y_min, x_max, y_max = 0, 0, 0, 0, 0
 
-        # ==== 开启 GDAL VSI 性能优化环境变量 ====
-        with Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif', VSI_CACHE=True):
+        # 2. 开启 GDAL VSI 性能优化及【原生 HTTP 重试】环境变量
+        gdal_env = Env(
+            GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', 
+            CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif', 
+            VSI_CACHE=True,
+            GDAL_HTTP_MAX_RETRY='4',         # 遇到 500/502/503 等错误时，GDAL 在底层最多重试 4 次
+            GDAL_HTTP_RETRY_DELAY='2'        # 每次重试的初始间隔（秒），GDAL 也会自动使用退避策略
+        )
+        
+        with gdal_env:
             for band_idx in [r_band_id, g_band_id, b_band_id]:
                 url = band_urls[band_idx]
                 with rasterio.open(url) as src:
@@ -149,8 +195,8 @@ def process_scene(scene_data):
 
         lod_levels = [256, 128, 64, 32, 16, 8, 4, 2, 1]
         
-        # 收集异步插入的 Future 对象
-        scylla_futures = []
+        # 记录 future 和对应的参数，方便失败时兜底
+        scylla_tasks = []
 
         for lod in lod_levels:
             img_resized = base_img.copy()
@@ -169,26 +215,31 @@ def process_scene(scene_data):
                 img_resized.save(img_byte_arr, format='WEBP', quality=80, method=6)
                 webp_binary = img_byte_arr.getvalue()
 
-            # ==== 极致优化：使用 execute_async 并发投递请求，不阻塞图片处理流程 ====
-            future = worker_scylla_session.execute_async(worker_insert_stmt, (
+            params = (
                 scene_id, lod, 
                 width_meters, x_min, y_min, x_max, y_max, 
                 is_raw, raw_color, webp_binary
-            ))
-            scylla_futures.append(future)
+            )
+            future = worker_scylla_session.execute_async(worker_insert_stmt, params)
+            scylla_tasks.append((future, params))
 
-        # 确保当前 Scene 的所有 LOD 层级都已成功写入数据库
-        for future in scylla_futures:
-            future.result() 
+        # 3. 检查异步执行结果，若失败则触发兜底的【同步+重试】机制
+        for future, params in scylla_tasks:
+            try:
+                future.result() 
+            except Exception as e:
+                lod = params[1]
+                logging.warning(f"Scene {scene_id} LOD-{lod} 异步写入失败: {e}。转入同步重试机制...")
+                sync_insert_to_scylla_with_retry(params)
 
         logging.info(f"Scene {scene_id} 处理完毕并成功存入 ScyllaDB。")
 
     except Exception as e:
-        logging.error(f"处理 Scene {scene_id} 时发生错误: {e}")
+        # 这里捕获的是即使经过所有重试后依然失败的严重错误
+        logging.error(f"❌ 彻底放弃处理 Scene {scene_id}，最终错误: {e}")
 
 
 def main():
-    # 主进程连接 PostgreSQL 获取任务列表
     pg_conn = psycopg2.connect(PG_CONN_STR)
     pg_cursor = pg_conn.cursor()
 
@@ -196,8 +247,8 @@ def main():
         SELECT s.scene_id, s.no_data, st.sensor_name
         FROM ard_satellite.scene_table s
         JOIN ard_satellite.sensor_table st ON s.sensor_id = st.sensor_id
-        WHERE st.sensor_name = %s   -- 【新增过滤条件】
-    """, (TARGET_SENSOR_NAME,))      # 【新增参数】
+        WHERE st.sensor_name = %s
+    """, (TARGET_SENSOR_NAME,))
     scenes = pg_cursor.fetchall()
     
     pg_cursor.close()
@@ -206,19 +257,14 @@ def main():
     total_scenes = len(scenes)
     logging.info(f"共获取到 {total_scenes} 个需要处理的 Scene。准备起飞...")
 
-    # 根据 CPU 核心数动态决定进程数量，留 2 个核心给系统和数据库保底
     max_workers = max(1, multiprocessing.cpu_count() - 2)
     logging.info(f"将使用 {max_workers} 个 Worker 进程进行极速狂飙！")
 
-    # 使用 ProcessPoolExecutor 开启多进程并发
     with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers, initializer=init_worker) as executor:
-        # map() 会自动将 scenes 列表分发到各个空闲的 Worker 进行处理
-        # list() 用于强制触发所有任务并等待其全部完成
         list(executor.map(process_scene, scenes))
 
     logging.info("🎉 所有并发任务已全部执行完毕！")
 
 if __name__ == "__main__":
-    # 多进程在某些系统（如 Windows/macOS）下需要这一句保护
     multiprocessing.freeze_support()
     main()

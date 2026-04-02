@@ -57,4 +57,4 @@ def fetch_and_view_pyramid(scene_id: str):
         conn.close()
 
 # 填入你刚才入库的 scene_id
-fetch_and_view_pyramid('SCevwncnglk')
+fetch_and_view_pyramid('SCspyo54r33')

@@ -434,7 +434,7 @@ def get_current_config():
     """获取当前环境的配置类"""
     return get_config(CURRENT_PROFILE)
 
-os.environ['APP_PROFILE'] = 'tripleLinux'  # 设置当前环境变量 - 这行代码可以放在入口文件中，或者通过外部环境变量设置覆盖
+os.environ['APP_PROFILE'] = 'slk'  # 设置当前环境变量 - 这行代码可以放在入口文件中，或者通过外部环境变量设置覆盖
 # 获取当前环境配置 - 类似Spring Boot的 spring.profiles.active
 CURRENT_PROFILE = os.getenv('APP_PROFILE', 'k8s')  # 默认使用k8s
 

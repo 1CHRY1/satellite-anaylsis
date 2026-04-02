@@ -18,10 +18,10 @@
       },
       "vmod": {
         "port": "8080",
-        "scylla_hosts": "172.31.13.21",
+        "scylla_hosts": "172.32.3.122",
         "scylla_keyspace": "ard_satellite",
         "create_no_cloud_config_url": "http://172.31.13.21:8999/api/v3/modeling/example/scenes/visualization",
-        "titiler_base_url": "http://172.31.13.21:8000/image_visualization"
+        "titiler_base_url": "http://172.31.13.21:5050/image_visualization"
       }
     },
   

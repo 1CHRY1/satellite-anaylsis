@@ -53,9 +53,9 @@ func DecideRouting(ctx context.Context, z int, sceneIDs []string) (string, []str
 	for _, id := range sceneIDs {
 		w, exists := widthMap[id]
 		if !exists {
-			// 防坑设计：查不到幅宽，保守起见强制触发 TiTiler 保底
-			useTiTiler = true
-			filteredIDs = append(filteredIDs, id)
+			// 【极致容错】：ScyllaDB 漏数据了。
+			// 坚决不因为这一张图去拖垮整体性能走 TiTiler！
+			// 既不触发 TiTiler，也不加入最终渲染列表，直接静默丢弃
 			continue
 		}
 

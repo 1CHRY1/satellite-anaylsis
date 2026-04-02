@@ -6,6 +6,7 @@ import { createApp, type ComponentInstance, ref, type Ref, reactive } from 'vue'
 import PopContent from '@/components/feature/map/popContent/popContent.vue'
 import Antd, { message } from 'ant-design-vue'
 import type { Expression } from 'mapbox-gl'
+import { getStaticTilesUrl } from '@/api/http/interactive-explore'
 // 定义回调函数的类型，方便组件传入业务逻辑
 type DrawCallback = (feature: GeoJSON.Feature) => void
 
@@ -33,10 +34,10 @@ export function draw_startPolygon(): void {
     mapManager.withDraw((d) => {
         // 1. 清除之前的绘制，避免混淆（可选，视需求而定）
         d.deleteAll()
-        
+
         // 2. 切换到多边形绘制模式
         d.changeMode('draw_polygon')
-        
+
         // 3. 给出提示
         message.info('请在地图上点击绘制多边形，双击结束绘制')
     })
@@ -49,32 +50,32 @@ export function draw_startPolygon(): void {
 export function bindDrawEvents(onDrawCreate: DrawCallback) {
     mapManager.withMap((map) => {
         // 移除旧的监听器以防重复绑定 (如果需要)
-        // map.off('draw.create', ...) 
-        
+        // map.off('draw.create', ...)
+
         // 监听绘制创建事件 (draw.create)
         map.on('draw.create', (e: any) => {
             const features = e.features
             if (features && features.length > 0) {
                 const geometry = features[0]
                 console.log('绘制的多边形数据:', geometry)
-                
+
                 // 执行回调，将数据传回组件
                 onDrawCreate(geometry)
-                
+
                 // 交互优化：绘制完成后，通常切回简单选择模式
                 // 也可以在这里调用 d.deleteAll() 然后用 map_addPolygonLayer 把它画成静态层
                 setTimeout(() => {
-                     mapManager.withDraw(d => d.changeMode('simple_select'))
+                    mapManager.withDraw((d) => d.changeMode('simple_select'))
                 }, 0)
             }
         })
 
         // 监听更新事件 (如果允许用户修改绘制后的多边形)
         map.on('draw.update', (e: any) => {
-             const features = e.features
-             if (features && features.length > 0) {
-                 onDrawCreate(features[0])
-             }
+            const features = e.features
+            if (features && features.length > 0) {
+                onDrawCreate(features[0])
+            }
         })
     })
 }
@@ -399,6 +400,37 @@ export function map_addSceneLayer(url: string) {
     })
 }
 
+export function switchStaticTilesWmsYear(year) {
+    const sourceId = 'static-tiles-wms-source'
+    const layerId = 'static-tiles-wms-layer'
+
+    // 1. 构造新的 Source 配置
+    const newSourceConfig = getStaticTilesUrl(year)
+    mapManager.withMap((m) => {
+        // 2. 如果图层已经存在，我们需要先移除旧的，再添加新的
+        // (Mapbox 目前不支持直接 setTiles，最稳妥的方法是重载 Source)
+        if (m.getLayer(layerId)) {
+            m.removeLayer(layerId)
+        }
+        if (m.getSource(sourceId)) {
+            m.removeSource(sourceId)
+        }
+
+        // 3. 添加新的数据源
+        m.addSource(sourceId, newSourceConfig)
+
+        // 4. 添加图层
+        m.addLayer({
+            id: layerId,
+            type: 'raster',
+            source: sourceId,
+            paint: {
+                'raster-fade-duration': 300, // 切换时的淡入淡出效果，让视觉更平滑
+            },
+        })
+    })
+}
+
 export function map_addRasterLayer(url: string) {
     console.log('影像可视化Url：', url)
     const id = 'scene-layer'
@@ -518,29 +550,29 @@ function getOrCreateVectorPopup(): Popup {
 function getPaintColorExpression(
     mode: 'discrete' | 'continuous',
     field: string,
-    attrList: { color: string; type: number | string | any }[]
+    attrList: { color: string; type: number | string | any }[],
 ): Expression {
-    const defaultColor = 'rgba(0,0,0,0)'; // 默认透明
+    const defaultColor = 'rgba(0,0,0,0)' // 默认透明
 
     if (!attrList || attrList.length === 0) {
-        return defaultColor as any;
+        return defaultColor as any
     }
 
     if (mode === 'continuous') {
         // --- 连续模式 (Continuous) ---
         // 使用 'case' 表达式处理区间判断
         // 格式要求 type 为 "min-max" (例如 "0-10")
-        
-        const expression: any[] = ['case'];
+
+        const expression: any[] = ['case']
 
         attrList.forEach((item) => {
-            const rangeStr = String(item.type);
+            const rangeStr = String(item.type)
             // 解析 "low-up" 字符串
-            const parts = rangeStr.split('-');
-            
+            const parts = rangeStr.split('-')
+
             if (parts.length === 2) {
-                const min = parseFloat(parts[0]);
-                const max = parseFloat(parts[1]);
+                const min = parseFloat(parts[0])
+                const max = parseFloat(parts[1])
 
                 if (!isNaN(min) && !isNaN(max)) {
                     // 构建判断条件: min <= value < max
@@ -548,28 +580,27 @@ function getPaintColorExpression(
                     const condition = [
                         'all',
                         ['>=', ['to-number', ['get', field]], min],
-                        ['<', ['to-number', ['get', field]], max]
-                    ];
-                    
-                    expression.push(condition, item.color);
+                        ['<', ['to-number', ['get', field]], max],
+                    ]
+
+                    expression.push(condition, item.color)
                 }
             }
-        });
+        })
 
         // 添加默认颜色作为兜底
-        expression.push(defaultColor);
-        return expression as Expression;
-
+        expression.push(defaultColor)
+        return expression as Expression
     } else {
         // --- 离散模式 (Discrete) ---
         // 使用 'match' 表达式进行精确匹配
-        
+
         return [
             'match',
             ['to-string', ['get', field]], // 强转 string 比较，兼容性更好
             ...attrList.flatMap((tc) => [String(tc.type), tc.color]),
             defaultColor,
-        ] as Expression;
+        ] as Expression
     }
 }
 
@@ -582,27 +613,27 @@ export function map_addMVTLayer(
     url: string,
     attrList: { color: string; type: number | string | any }[],
     field: string = 'type',
-    mode: 'discrete' | 'continuous' = 'discrete' // 新增参数，默认为离散
+    mode: 'discrete' | 'continuous' = 'discrete', // 新增参数，默认为离散
 ) {
-    const baseId = `${source_layer}-mvt-layer`;
-    const srcId = baseId + '-source';
+    const baseId = `${source_layer}-mvt-layer`
+    const srcId = baseId + '-source'
 
     // 获取颜色表达式
-    const matchColor = getPaintColorExpression(mode, field, attrList);
+    const matchColor = getPaintColorExpression(mode, field, attrList)
 
-    console.log(`Layer Mode: ${mode}, Field: ${field}`);
-    console.log(attrList);
+    console.log(`Layer Mode: ${mode}, Field: ${field}`)
+    console.log(attrList)
 
     mapManager.withMap((m) => {
         // 移除旧图层逻辑(可选，视你业务逻辑是否需要保留)
-        // ... 
+        // ...
 
         // 添加数据源
         if (!m.getSource(srcId)) {
-             m.addSource(srcId, {
+            m.addSource(srcId, {
                 type: 'vector',
                 tiles: [url],
-            });
+            })
         }
 
         // 添加面图层
@@ -620,7 +651,7 @@ export function map_addMVTLayer(
                     'fill-color': matchColor,
                     'fill-outline-color': '#004499',
                 },
-            });
+            })
         }
 
         // 添加线图层
@@ -639,12 +670,12 @@ export function map_addMVTLayer(
                     'line-width': 2,
                     'line-opacity': 0.8,
                 },
-            });
+            })
         }
 
         // 添加点图层
         if (!m.getLayer(`${baseId}-point`)) {
-             m.addLayer({
+            m.addLayer({
                 id: `${baseId}-point`,
                 type: 'circle',
                 source: srcId,
@@ -660,36 +691,40 @@ export function map_addMVTLayer(
                     'circle-stroke-color': '#ffffff',
                     'circle-stroke-width': 2,
                 },
-            });
+            })
         }
 
         // --- 事件处理逻辑保持不变 ---
-        const layerIds = [`${baseId}-fill`, `${baseId}-line`, `${baseId}-point`];
-        
+        const layerIds = [`${baseId}-fill`, `${baseId}-line`, `${baseId}-point`]
+
         layerIds.forEach((layerId) => {
-            if (!m.getLayer(layerId)) return;
+            if (!m.getLayer(layerId)) return
 
-            m.off('click', layerId as any);
+            m.off('click', layerId as any)
             m.on('click', layerId, (e) => {
-                const features = m.queryRenderedFeatures(e.point, { layers: [layerId] });
+                const features = m.queryRenderedFeatures(e.point, { layers: [layerId] })
                 if (features.length > 0) {
-                    const feature = features[0];
-                    const properties = feature.properties || {};
-                    const popup = getOrCreateVectorPopup();
-                    const content = createVectorPopupContent(properties);
-                    popup.setLngLat(e.lngLat).setHTML(content).addTo(m);
+                    const feature = features[0]
+                    const properties = feature.properties || {}
+                    const popup = getOrCreateVectorPopup()
+                    const content = createVectorPopupContent(properties)
+                    popup.setLngLat(e.lngLat).setHTML(content).addTo(m)
                 }
-            });
+            })
 
-            m.on('mouseenter', layerId, () => { m.getCanvas().style.cursor = 'pointer'; });
-            m.on('mouseleave', layerId, () => { m.getCanvas().style.cursor = ''; });
+            m.on('mouseenter', layerId, () => {
+                m.getCanvas().style.cursor = 'pointer'
+            })
+            m.on('mouseleave', layerId, () => {
+                m.getCanvas().style.cursor = ''
+            })
             m.on('contextmenu', layerId, (e) => {
-                e.preventDefault();
-                const existingPopup = ezStore.get('vectorPopup') as any;
-                if (existingPopup) existingPopup.remove();
-            });
-        });
-    });
+                e.preventDefault()
+                const existingPopup = ezStore.get('vectorPopup') as any
+                if (existingPopup) existingPopup.remove()
+            })
+        })
+    })
 }
 
 /**
@@ -700,34 +735,34 @@ export function map_updateMVTLayerStyle(
     source_layer: string,
     attrList: { color: string; type: number | string | any }[],
     field: string = 'type',
-    mode: 'discrete' | 'continuous' = 'discrete' // 新增参数
+    mode: 'discrete' | 'continuous' = 'discrete', // 新增参数
 ) {
-    const baseId = `${source_layer}-mvt-layer`;
-    
+    const baseId = `${source_layer}-mvt-layer`
+
     // 使用统一的辅助函数生成颜色表达式
-    const newPaintColor = getPaintColorExpression(mode, field, attrList);
+    const newPaintColor = getPaintColorExpression(mode, field, attrList)
 
     mapManager.withMap((m) => {
-        const fillId = `${baseId}-fill`;
-        const lineId = `${baseId}-line`;
-        const pointId = `${baseId}-point`;
+        const fillId = `${baseId}-fill`
+        const lineId = `${baseId}-line`
+        const pointId = `${baseId}-point`
 
         const layers = [
             { id: fillId, prop: 'fill-color' },
             { id: lineId, prop: 'line-color' },
-            { id: pointId, prop: 'circle-color' }
-        ];
+            { id: pointId, prop: 'circle-color' },
+        ]
 
         layers.forEach(({ id, prop }) => {
             if (m.getLayer(id)) {
                 try {
-                    m.setPaintProperty(id, prop as any, newPaintColor);
+                    m.setPaintProperty(id, prop as any, newPaintColor)
                 } catch (e) {
-                    console.error(`更新图层样式失败 [${id}]:`, e);
+                    console.error(`更新图层样式失败 [${id}]:`, e)
                 }
             }
-        });
-    });
+        })
+    })
 }
 
 /**
@@ -816,13 +851,23 @@ export function map_add2DDEMLayer(url: string | string[]) {
     const list = Array.isArray(url) ? url : [url]
     mapManager.withMap((m) => {
         // Fix: 加上 ?.layers
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
         list.forEach((u, i) => {
             const id = `${baseId}-${i}`
             m.addSource(id, { type: 'raster', tiles: [u], tileSize: 256 })
-            m.addLayer({ id, type: 'raster', source: id, metadata: { 'user-label': 'DEM图层' }, paint: {} })
+            m.addLayer({
+                id,
+                type: 'raster',
+                source: id,
+                metadata: { 'user-label': 'DEM图层' },
+                paint: {},
+            })
         })
     })
 }
@@ -831,9 +876,13 @@ export function map_destroy2DDEMLayer() {
     const baseId = '2d-dem-layer'
     mapManager.withMap((m) => {
         // Fix: 加上 ?.layers
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
     })
 }
 
@@ -842,13 +891,23 @@ export function map_addNDVIOrSVRLayer(url: string | string[]) {
     const baseId = 'ndvi-layer'
     const list = Array.isArray(url) ? url : [url]
     mapManager.withMap((m) => {
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
         list.forEach((u, i) => {
             const id = `${baseId}-${i}`
             m.addSource(id, { type: 'raster', tiles: [u], tileSize: 256 })
-            m.addLayer({ id, type: 'raster', source: id, metadata: { 'user-label': '图层' }, paint: {} })
+            m.addLayer({
+                id,
+                type: 'raster',
+                source: id,
+                metadata: { 'user-label': '图层' },
+                paint: {},
+            })
         })
     })
 }
@@ -856,9 +915,13 @@ export function map_addNDVIOrSVRLayer(url: string | string[]) {
 export function map_destroyNDVIOrSVRLayer() {
     const baseId = 'ndvi-layer'
     mapManager.withMap((m) => {
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
     })
 }
 
@@ -867,13 +930,23 @@ export function map_addOneBandLayer(url: string | string[]) {
     const baseId = 'oneband-layer'
     const list = Array.isArray(url) ? url : [url]
     mapManager.withMap((m) => {
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
         list.forEach((u, i) => {
             const id = `${baseId}-${i}`
             m.addSource(id, { type: 'raster', tiles: [u], tileSize: 256 })
-            m.addLayer({ id, type: 'raster', source: id, metadata: { 'user-label': '指标数据图层' }, paint: {} })
+            m.addLayer({
+                id,
+                type: 'raster',
+                source: id,
+                metadata: { 'user-label': '指标数据图层' },
+                paint: {},
+            })
         })
     })
 }
@@ -881,9 +954,13 @@ export function map_addOneBandLayer(url: string | string[]) {
 export function map_destroyOneBandLayer() {
     const baseId = 'oneband-layer'
     mapManager.withMap((m) => {
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
     })
 }
 
@@ -892,13 +969,23 @@ export function map_add3DLayer(url: string | string[]) {
     const baseId = '3d-layer'
     const list = Array.isArray(url) ? url : [url]
     mapManager.withMap((m) => {
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
         list.forEach((u, i) => {
             const id = `${baseId}-${i}`
             m.addSource(id, { type: 'raster', tiles: [u], tileSize: 256 })
-            m.addLayer({ id, type: 'raster', source: id, metadata: { 'user-label': baseId + '图层' }, paint: {} })
+            m.addLayer({
+                id,
+                type: 'raster',
+                source: id,
+                metadata: { 'user-label': baseId + '图层' },
+                paint: {},
+            })
         })
     })
 }
@@ -906,8 +993,12 @@ export function map_add3DLayer(url: string | string[]) {
 export function map_destroy3DLayer() {
     const baseId = '3d-layer'
     mapManager.withMap((m) => {
-        m.getStyle()?.layers?.filter(l => l.id.startsWith(baseId)).forEach(l => {
-            m.removeLayer(l.id); m.getSource(l.id) && m.removeSource(l.id)
-        })
+        m
+            .getStyle()
+            ?.layers?.filter((l) => l.id.startsWith(baseId))
+            .forEach((l) => {
+                m.removeLayer(l.id)
+                m.getSource(l.id) && m.removeSource(l.id)
+            })
     })
 }

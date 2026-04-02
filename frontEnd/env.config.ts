@@ -18,6 +18,7 @@ export interface FixedConfig {
     basemap: string
     demtiles: string,
     mvtbasemap: string,
+    statictiles: string,
 }
 
 export const ENV_CONFIG: Record<string, EnvConfig> = {
@@ -91,4 +92,5 @@ export const FIXED_CONFIG: FixedConfig = {
     basemap: 'http://172.31.13.21:5001/tiles', // 北京影像底图
     mvtbasemap: 'http://172.31.13.21:5002/tiles', // 北京矢量底图
     demtiles: 'http://223.2.34.8:30504/tiles', // 北京内网5004端口
+    statictiles: 'http://172.17.5.132:8083/Onemap2021_2m/wms?SRS=WGS84&'
 }
