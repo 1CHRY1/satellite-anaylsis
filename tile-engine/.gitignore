@@ -1,0 +1,11 @@
+# Go 编译输出
+/bin/
+/vendor/
+# 编辑器配置
+.idea/
+.vscode/
+# 环境变量
+.env
+# 日志临时文件
+*.log
+tmp/

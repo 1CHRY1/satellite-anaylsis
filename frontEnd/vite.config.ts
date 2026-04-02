@@ -61,6 +61,13 @@ const createProxyConfig = () => {
             secure: false,
             rewrite: (path: string) => path.replace(/^\/tiler/, ''),
         },
+        // Go Tiles
+        '/gotiles': {
+            target: currentEnv?.gotiles,
+            changeOrigin: true,
+            secure: false,
+            rewrite: (path: string) => path.replace(/^\/gotiles/, ''),
+        },
         '/minio': {
             target: currentEnv.minio,
             changeOrigin: true,

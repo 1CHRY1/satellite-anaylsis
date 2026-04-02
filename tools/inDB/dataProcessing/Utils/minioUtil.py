@@ -74,3 +74,13 @@ def upload_file_by_mc(file_path, bucket, object_prefix):
         for err in process.stderr:
             print(f"\033[91m[ERROR] {err}\033[0m", end="")  # line already has newline
     process.wait()
+
+
+def file_exists(bucketName, objectName):
+    client = getMinioClient()
+    try:
+        client.stat_object(bucketName, objectName)
+        return True
+    except S3Error as e:
+        # print(f"\033[91m[ERROR] File not found: {objectName}\033[0m")
+        return False

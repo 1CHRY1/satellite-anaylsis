@@ -3,7 +3,7 @@
         <MapComp class="flex-1" :style="'image'" :proj="'globe'" />
 
         <div class="absolute top-10 right-10 flex h-fit w-fit flex-col gap-5">
-            <button class="bg-amber-300 p-5" @click="localMvt">本地MVT</button>
+            <!-- <button class="bg-amber-300 p-5" @click="localMvt">本地MVT</button>
             <button class="bg-amber-300 p-5" @click="localImg">本地影像瓦片</button>
             <button class="bg-amber-300 p-5" @click="localTian">内网老版天地图</button>
             <button class="bg-amber-300 p-5" @click="locate">定位</button>
@@ -16,7 +16,10 @@
 
             <button class="bg-red-500 p-5" @click="handleCreateNoCloudTiles">无云一版图瓦片测试</button>
 
-            <button class="bg-red-500 p-5" @click="handleCreateMosaicJSONTiles">新交互式探索瓦片测试</button>
+            <button class="bg-red-500 p-5" @click="handleCreateMosaicJSONTiles">新交互式探索瓦片测试</button> -->
+
+            <button class="bg-red-500 p-5" @click="handleGoTiles">Go 瓦片测试</button>
+            <button class="bg-red-500 p-5" @click="handleFastMosaicJsonTiles">快速MosaicJSON瓦片测试</button>
         </div>
     </div>
 </template>
@@ -201,6 +204,22 @@ const addMosaicJsonLayer = () => {
     MapOperation.map_removeNocloudGridPreviewLayer()
     MapOperation.map_destroyNoCloudLayer()
     MapOperation.map_addNoCloudLayer(fullUrl)
+}
+
+const handleGoTiles = () => {
+    // http://localhost:8080/tiles/10/845/399.png?scenes=SC21805mdgs
+    let goEndPoint = 'http://localhost:8080'
+    let baseUrl = `${goEndPoint}/tiles/{z}/{x}/{y}.png`
+    // const requestParams = new URLSearchParams()
+    // requestParams.append('scenes', 'SC21805mdgs')
+    // const fullUrl = baseUrl + '?' + requestParams.toString()
+    MapOperation.map_addNoCloudLayer(baseUrl)
+}
+
+const handleFastMosaicJsonTiles = () => {
+    let url = 'http://223.2.36.63:8000/collections/my_dataset_001/tiles/WebMercatorQuad/{z}/{x}/{y}.png?assets=asset'
+    MapOperation.map_addNoCloudLayer(url)
+
 }
 
 onMounted(() => {
