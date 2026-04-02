@@ -46,13 +46,13 @@ export const ENV_CONFIG: Record<string, EnvConfig> = {
     },
     // HXF开发环境
     hxf: {
-        api: 'http://223.2.43.238:8999',
-        realtime: 'http://223.2.43.238:5001',
-        websocket: 'http://223.2.43.238:9888/model/websocket',
-        tiler: 'http://223.2.43.238:8000',
+        api: 'http://223.2.36.63:8999',
+        realtime: 'http://223.2.36.63:5001',
+        websocket: 'http://223.2.36.63:9888/model/websocket',
+        tiler: 'http://223.2.34.8:31800',
         proxymap: 'http://localhost:5003',
         minio: 'http://223.2.34.8:30900',
-        modelServer: 'http://223.2.34.8:31500',
+        modelServer: 'http://223.2.36.63:5000',
         gotiles: 'http://localhost:8080'
     },
     slk: {
