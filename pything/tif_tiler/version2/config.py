@@ -10,6 +10,9 @@ COMMON_CONFIG = {
     },
     "vmod": {
         "create_no_cloud_config_url": "http://172.31.13.21:8999/api/v3/modeling/example/scenes/visualization"
+    },
+    "tripleLinux": {
+        "create_no_cloud_config_url": "http://172.20.5.44:8999/api/v3/modeling/example/scenes/visualization"
     }
 }
 MINIO_CONFIG = {
@@ -34,10 +37,17 @@ MINIO_CONFIG = {
         "bucket": "temp-files",
         "dir": "mosaicjson",
     },
+    "tripleLinux": {
+        "endpoint": "172.20.5.46:9000",
+        "access_key": "OGMS",
+        "secret_key": "ogms250410",
+        "bucket": "temp-files",
+        "dir": "mosaicjson",
+    },
 }
 
 # 改这里
-CURRENT_ENV = "dev"  #
+CURRENT_ENV = "tripleLinux"  #
 minio_config = MINIO_CONFIG[CURRENT_ENV]
 common_config = COMMON_CONFIG[CURRENT_ENV]
 

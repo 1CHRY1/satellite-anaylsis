@@ -88,5 +88,10 @@ export async function cmdOperation(param: any): Promise<any> {
     return http.post<any>(`modeling/coding/project/environment`, param)
 }
 
+//----------------------------- local agent API -----------------------------//
+export async function getAgentStatus(userId: string): Promise<any> {
+    return http.get<any>(`agent/status/${userId}`)
+}
+
 //-----------------------------  -----------------------------//
 // 已迁移至 tools API：/tools/publish、/tools/unpublish、/tools/status

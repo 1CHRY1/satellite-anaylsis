@@ -39,6 +39,7 @@
                     size="small" :icon="h(ToolOutlined)" @click="openToolWizard">
                     发布为工具
                 </a-button>
+
             </a-space>
 
             <el-dialog title="发布为工具" v-model="toolWizardVisible" width="720px" class="tool-wizard-dialog"
@@ -630,7 +631,6 @@ const addedPackageInfo = ref({
 })
 const packageList = ref([])
 const isRunning = ref(false)
-
 
 const showPackageList = async () => {
     dialogVisible.value = true
