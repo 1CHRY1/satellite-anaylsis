@@ -131,7 +131,9 @@ class calc_no_cloud(Task):
 
         print('=============No Cloud Task Has Finally Finished=================', flush=True)
         print('end time ', time.time())
-        return response.json()
+        result_data = response.json()
+        result_data["task_id"] = self.task_id
+        return result_data
 
 
 # =============================================================================

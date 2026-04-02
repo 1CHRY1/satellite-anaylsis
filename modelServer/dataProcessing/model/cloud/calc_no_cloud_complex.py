@@ -13,6 +13,8 @@ from rio_cogeo.profiles import cog_profiles
 from rio_cogeo.cogeo import cog_translate, cog_info
 import ray
 import gc
+
+from dataProcessing.Utils.inPgStacDB import ingest_to_pgstac
 from dataProcessing.Utils.osUtils import uploadLocalFile, uploadMemFile
 from dataProcessing.Utils.gridUtil import GridHelper
 from dataProcessing.model.task import Task
@@ -160,6 +162,8 @@ class calc_no_cloud_complex(Task):
             "max_threads": 20
         }, headers={"Content-Type": "application/json"})
 
+        pg_status = ingest_to_pgstac(self.task_id, upload_results)
+
         # 打印请求的 URL、状态码和响应内容
         print("Request URL:", CONFIG.MOSAIC_CREATE_URL, flush=True)
         print("Status Code:", response.status_code, flush=True)
@@ -167,7 +171,9 @@ class calc_no_cloud_complex(Task):
         print("Response Text:", response.text, flush=True)
         print('=============No Cloud Complex Task Has Finally Finished=================', flush=True)
         print('end time ', time.time())
-        return response.json()
+        result_data = response.json()
+        result_data["task_id"] = self.task_id
+        return result_data
 
 
 @ray.remote(num_cpus=1, memory=CONFIG.RAY_MEMORY_PER_TASK, scheduling_strategy="SPREAD")
@@ -192,7 +198,7 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, band_list, ban
         need_fill_mask = None
         first_shape_set = False
         filled_ratio = 0.0
-
+        minx, miny, maxx, maxy = grid_bbox
         print('-' * 50, flush=True)
         print(f" start {grid_label}", flush=True)
 
@@ -398,7 +404,18 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, band_list, ban
             return {
                 "gridLabel": grid_label,
                 "bucket": CONFIG.MINIO_TEMP_FILES_BUCKET,
-                "tifPath": minio_key
+                "tifPath": minio_key,
+                "bbox": [minx, miny, maxx, maxy],  # 新增：入库必备
+                "geometry": {  # 新增：入库必备
+                    "type": "Polygon",
+                    "coordinates": [[
+                        [minx, miny],
+                        [maxx, miny],
+                        [maxx, maxy],
+                        [minx, maxy],
+                        [minx, miny]
+                    ]]
+                }
             }
 
     except Exception as e:
