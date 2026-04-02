@@ -1,0 +1,37 @@
+{
+    "active_env": "k8s",
+    
+    "environments": {
+      "dev": {
+        "port": "8080",
+        "scylla_hosts": "127.0.0.1",
+        "scylla_keyspace": "ard_satellite",
+        "create_no_cloud_config_url": "http://localhost:8999/api/v3/modeling/example/scenes/visualization",
+        "titiler_base_url": "http://localhost:8000/image_visualization"
+      },
+      "k8s": {
+        "port": "8080",
+        "scylla_hosts": "127.0.0.1",
+        "scylla_keyspace": "ard_satellite",
+        "create_no_cloud_config_url": "http://223.2.34.8:31584/api/v3/modeling/example/scenes/visualization",
+        "titiler_base_url": "http://223.2.34.8:31800/image_visualization"
+      },
+      "vmod": {
+        "port": "8080",
+        "scylla_hosts": "172.31.13.21",
+        "scylla_keyspace": "ard_satellite",
+        "create_no_cloud_config_url": "http://172.31.13.21:8999/api/v3/modeling/example/scenes/visualization",
+        "titiler_base_url": "http://172.31.13.21:8000/image_visualization"
+      }
+    },
+  
+    "global_settings": {
+      "meta_api_timeout_sec": 60,
+      "titiler_proxy_timeout_sec": 300,
+      "server_read_timeout_sec": 120,
+      "server_write_timeout_sec": 360,
+      "server_idle_timeout_sec": 720,
+      "threshold_df": 1.2,
+      "fallback_origin": "http://223.2.34.8:30573"
+    }
+  }

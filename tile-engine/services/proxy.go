@@ -6,15 +6,16 @@ import (
 	"io"
 	"net/http"
 	"strings"
-	"time"
 
 	"tile-engine/config"
 )
 
 // 专门给内部 TiTiler 准备的 HTTP 客户端
-var proxyClient = &http.Client{
-	Timeout: 5 * time.Minute,
-}
+//
+//	var proxyClient = &http.Client{
+//		Timeout: 5 * time.Minute,
+//	}
+var proxyClient = &http.Client{}
 
 // ProxyToTiTiler 负责将请求透传给内网的 TiTiler 服务
 func ProxyToTiTiler(ctx context.Context, z, x, y int, sensorName string, sceneIDs []string, auth, cookie string) ([]byte, error) {

@@ -2,93 +2,87 @@ package services
 
 import (
 	"context"
-	"fmt"
+	"sync"
 
 	"tile-engine/config"
 	"tile-engine/db"
 	"tile-engine/utils"
 )
 
-// 定义路由引擎的枚举常量
 const (
 	EngineWebP    = "WEBP"
 	EngineTiTiler = "TITILER"
-
-	// 失真度阈值 (Distortion Factor Threshold)
-	// DF = 1.0 表示影像完美占满 256x256。设为 1.2 允许轻微的 WebP 拉伸，换取极速的渲染性能。
-	ThresholdDF = 1.2
 )
 
 // DecideRouting 核心仲裁函数
-// 输入: 当前 Z 层级, 后端 API 返回的场景 ID 列表
-// 输出: 应该使用的引擎 (WEBP 或 TITILER), 经过亚像素剔除后的最终场景 ID 列表, 错误
-func DecideRouting(ctx context.Context, z int, sceneIDs []string) (string, []string, error) {
+// 返回: 引擎类型, 经过亚像素剔除后的最终场景ID列表, 幅宽字典(给后续WebP算LOD用), 错误
+func DecideRouting(ctx context.Context, z int, sceneIDs []string) (string, []string, map[string]float64, error) {
 	if len(sceneIDs) == 0 {
-		return EngineWebP, nil, nil
+		return EngineWebP, nil, nil, nil
 	}
 
-	// 1. 获取当前 Z 层级下，屏幕 1 个像素代表的实际物理宽度 (米/像素)
-	// (在同一次请求中，x, y 的值不影响分辨率的大小，所以传 0 即可)
 	bounds := utils.CalcTileBounds3857(z, 0, 0)
 	resTile := bounds.Res
 
-	// 2. 极速查询数据库，获取这批影像的物理幅宽 (Width_Meters)
-	sql := config.Global.GetWidthMeterSql
-	rows, err := db.Pool.Query(ctx, sql, sceneIDs)
-	if err != nil {
-		return "", nil, fmt.Errorf("查询影像幅宽失败: %v", err)
-	}
-	defer rows.Close()
-
-	// 将查询结果存入 Map，方便后续 O(1) 匹配
+	// 1. 并发向 ScyllaDB 极速点查 width_meters
+	// ScyllaDB 不怕并发，只怕你不并发。我们直接用 Goroutine 池瞬间拉齐所有元数据。
 	widthMap := make(map[string]float64)
-	for rows.Next() {
-		var id string
-		var w float64
-		if err := rows.Scan(&id, &w); err == nil {
-			widthMap[id] = w
-		}
-	}
+	var mu sync.Mutex
+	var wg sync.WaitGroup
 
-	// 3. 核心裁决循环
+	for _, id := range sceneIDs {
+		wg.Add(1)
+		go func(sceneID string) {
+			defer wg.Done()
+			var w float64
+			// 利用 gocql Session 执行预配置的 O(1) 点查 CQL
+			err := db.Session.Query(config.Global.GetSceneStaticCql, sceneID).WithContext(ctx).Scan(&w)
+			if err == nil {
+				mu.Lock()
+				widthMap[sceneID] = w
+				mu.Unlock()
+			}
+		}(id)
+	}
+	wg.Wait()
+
+	// 2. 核心裁决与亚像素过滤循环
 	useTiTiler := false
-	var filteredTiTilerIDs []string
+	var filteredIDs []string
 
 	for _, id := range sceneIDs {
 		w, exists := widthMap[id]
 		if !exists {
-			// 防坑设计：如果数据库里查不到幅宽 (可能 Python 入库了但 WebP 预处理还没跑完)
-			// 保守起见，假定它是一张大图，强制触发 TiTiler 保底渲染，并保留它的 ID。
+			// 防坑设计：查不到幅宽，保守起见强制触发 TiTiler 保底
 			useTiTiler = true
-			filteredTiTilerIDs = append(filteredTiTilerIDs, id)
+			filteredIDs = append(filteredIDs, id)
 			continue
 		}
 
 		// 计算该影像在当前层级下的“理想占据像素”
 		idealPixels := w / resTile
-
-		// 计算失真度 DF
 		df := idealPixels / 256.0
 
-		// 一票否决制：只要有一张图的 DF 超过阈值，整张瓦片必须走 TiTiler
-		if df > ThresholdDF {
+		// 一票否决制：只要有一张图会严重失真，整张瓦片必须走 TiTiler
+		if df > config.Global.ThresholdDF {
 			useTiTiler = true
 		}
 
-		// 【绝杀技：亚像素剔除】
-		// 如果这幅图在屏幕上连 2 个像素都占不到，送给 TiTiler 纯属浪费 I/O。
-		// 所以，我们只把 IdealPixels >= 2.0 的“有效可视影像”塞进备选列表中。
-		if idealPixels >= 2.0 {
-			filteredTiTilerIDs = append(filteredTiTilerIDs, id)
+		// 【重大修复：全局亚像素剔除】
+		// 如果这幅图在屏幕上连 1 个像素都占不到，直接扔掉！
+		// 无论是走 TiTiler 还是 WebP 引擎，都不需要画这张图。
+		if idealPixels >= 1.0 {
+			filteredIDs = append(filteredIDs, id)
 		}
 	}
 
-	// 4. 返回最终裁决结果
+	// 3. 返回最终裁决结果
 	if useTiTiler {
-		// 路由给 TiTiler，但交出的是经过“亚像素过滤”后的精简列表！
-		return EngineTiTiler, filteredTiTilerIDs, nil
+		// 路由给 TiTiler，宽度字典不需要传，TiTiler 自己会处理
+		return EngineTiTiler, filteredIDs, nil, nil
 	}
 
-	// 全是小图或远景图，原封不动交给 Go 的 WebP 引擎进行毫秒级贴图
-	return EngineWebP, sceneIDs, nil
+	// 【精妙设计】：将 widthMap 透传给 Go 渲染引擎。
+	// 这样 renderer.go 在算 LOD 时就不需要再去数据库查一遍幅宽了！
+	return EngineWebP, filteredIDs, widthMap, nil
 }

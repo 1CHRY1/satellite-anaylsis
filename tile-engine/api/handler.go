@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"tile-engine/config"
 	"tile-engine/services"
 	"tile-engine/utils"
 
@@ -31,7 +32,7 @@ func TileHandler(c *gin.Context) {
 	if origin == "" {
 		// 容错机制：如果是通过浏览器地址栏直接访问瓦片，浏览器不会发 Origin
 		// 我们强制塞一个在 Java 白名单里的合法源，确保能拿到数据
-		origin = "http://223.2.34.8:30573"
+		origin = config.Global.FallbackOrigin
 	}
 
 	// 【超级特性】：获取请求的 Context
@@ -62,7 +63,7 @@ func TileHandler(c *gin.Context) {
 	}
 
 	// 5. 最强大脑出动：智能分流仲裁
-	engineType, filteredIDs, err := services.DecideRouting(ctx, z, sceneIDs)
+	engineType, filteredIDs, widthMap, err := services.DecideRouting(ctx, z, sceneIDs)
 	if err != nil {
 		if ctx.Err() == context.Canceled {
 			c.AbortWithStatus(499)
@@ -81,8 +82,8 @@ func TileHandler(c *gin.Context) {
 		// 【关键修改 1】：把 sensorName 传给了 ProxyToTiTiler
 		imgBytes, err = services.ProxyToTiTiler(ctx, z, x, y, sensorName, filteredIDs, auth, cookie)
 	} else {
-		// 走 Go 极速 WebP 贴图引擎渲染碎图
-		imgBytes, err = services.RenderWebPTile(ctx, z, x, y, filteredIDs)
+		// 走 Go 极速 WebP 贴图引擎渲染碎图 (把 widthMap 透传过去)
+		imgBytes, err = services.RenderWebPTile(ctx, z, x, y, filteredIDs, widthMap)
 	}
 
 	// 【关键修改 2】：优雅拦截 context.Canceled 断连错误
@@ -104,3 +105,80 @@ func TileHandler(c *gin.Context) {
 	// c.Header("Cache-Control", "public, max-age=604800")
 	c.Data(http.StatusOK, "image/png", imgBytes)
 }
+
+//  加 Time 耗时信息
+// func TileHandler(c *gin.Context) {
+// 	// 记录请求总开始时间
+// 	startTotal := time.Now()
+
+// 	sensorName := c.Param("sensorName")
+// 	z, _ := strconv.Atoi(c.Param("z"))
+// 	x, _ := strconv.Atoi(c.Param("x"))
+// 	yStr := strings.TrimSuffix(c.Param("y"), ".png")
+// 	y, _ := strconv.Atoi(yStr)
+
+// 	auth := c.GetHeader("Authorization")
+// 	cookie := c.GetHeader("Cookie")
+// 	origin := c.GetHeader("Origin")
+// 	if origin == "" {
+// 		origin = "http://223.2.34.8:30573"
+// 	}
+// 	ctx := c.Request.Context()
+// 	points := utils.CalcTileBBox4326(z, x, y)
+
+// 	// --- 1. 探针：获取 Java Meta 配置耗时 ---
+// 	t1 := time.Now()
+// 	metaResp, err := services.FetchSceneConfig(ctx, sensorName, points, auth, cookie, origin)
+// 	if err != nil {
+// 		if ctx.Err() == context.Canceled {
+// 			c.AbortWithStatus(499)
+// 			return
+// 		}
+// 		c.AbortWithStatus(http.StatusInternalServerError)
+// 		return
+// 	}
+// 	var sceneIDs []string
+// 	if metaResp != nil && len(metaResp.ScenesConfig) > 0 {
+// 		for _, scene := range metaResp.ScenesConfig {
+// 			sceneIDs = append(sceneIDs, scene.SceneID)
+// 		}
+// 	}
+// 	log.Printf("[耗时探针] Z:%d 阶段1: Java API返回 %d 个场景, 耗时: %v", z, len(sceneIDs), time.Since(t1))
+
+// 	// --- 2. 探针：智能仲裁耗时 ---
+// 	t2 := time.Now()
+// 	engineType, filteredIDs, widthMap, err := services.DecideRouting(ctx, z, sceneIDs)
+// 	if err != nil {
+// 		if ctx.Err() == context.Canceled {
+// 			c.AbortWithStatus(499)
+// 			return
+// 		}
+// 		c.AbortWithStatus(http.StatusInternalServerError)
+// 		return
+// 	}
+// 	log.Printf("[耗时探针] Z:%d 阶段2: 仲裁完成, 过滤后剩余 %d 个场景, 耗时: %v", z, len(filteredIDs), time.Since(t2))
+
+// 	var imgBytes []byte
+
+// 	// --- 3. 探针：核心渲染耗时 ---
+// 	t3 := time.Now()
+// 	if engineType == services.EngineTiTiler {
+// 		imgBytes, err = services.ProxyToTiTiler(ctx, z, x, y, sensorName, filteredIDs, auth, cookie)
+// 		log.Printf("[耗时探针] Z:%d 阶段3: TiTiler 代理渲染耗时: %v", z, time.Since(t3))
+// 	} else {
+// 		imgBytes, err = services.RenderWebPTile(ctx, z, x, y, filteredIDs, widthMap)
+// 		log.Printf("[耗时探针] Z:%d 阶段3: Go原生 WebP 渲染耗时: %v", z, time.Since(t3))
+// 	}
+
+// 	if err != nil {
+// 		if ctx.Err() == context.Canceled || err == context.Canceled {
+// 			c.AbortWithStatus(499)
+// 			return
+// 		}
+// 		c.AbortWithStatus(http.StatusInternalServerError)
+// 		return
+// 	}
+
+// 	log.Printf("✅ [成功响应] Z:%d X:%d Y:%d 总耗时: %v\n", z, x, y, time.Since(startTotal))
+// 	c.Data(http.StatusOK, "image/png", imgBytes)
+// }
