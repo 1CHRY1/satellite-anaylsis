@@ -15,6 +15,7 @@
 
     "intranet_mvt_url": "/mvtbasemap/{z}/{x}/{y}",
     "intranet_img_url": "/basemap/{z}/{x}/{y}",
+    "statictiles": "/statictiles",
     "intranet_vec_url": "/proxymap/vec_w_2000/{z}/{x}/{y}.png",
     "intranet_cva_url": "/proxymap/cva_w_2000/{z}/{x}/{y}.png",
     "dem_tiles_url": "/demtiles/{z}/{x}/{y}.png",

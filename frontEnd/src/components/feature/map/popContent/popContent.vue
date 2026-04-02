@@ -58,6 +58,19 @@
                     </button>
                 </div>
 
+                <!-- 预置选项 -->
+                <div v-show="showBandSelector && activeMethod === 'rgb'" class="tab-content">
+                    <div class="band-selection">
+                        <label for="r-band-select">渲染方式:</label>
+                        <select id="r-band-select" v-model="selectedRenderOpt" class="band-select">
+                            <option disabled value="">请选择</option>
+                            <option v-for="opt in renderOpts" :key="opt" :value="opt">
+                                {{ opt }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
                 <!-- 波段增强Tab -->
                 <div v-show="showBandSelector && activeMethod === 'rgb'" class="tab-content">
                     <div class="band-selection">
@@ -547,6 +560,8 @@ const { // ------------------------------ 1. 分辨率选项 -------------------
     selectedSensor, sensors, handleSensorChange,
     // ------------------------------ 3. 波段选项 ------------------------------//
     selectedBand, selectedRBand, selectedGBand, selectedBBand, bands,
+    // ------------------------------ 3.5 预置选项 ------------------------------//
+    renderOpts, selectedRenderOpt,
     // ------------------------------ 4. 拉伸增强选项 ------------------------------//
     handleScaleMouseDown, handleScaleMouseUp, scaleRateFormatter, onAfterScaleRateChange, scaleRate, enableDraggable, stretchMethods, selectedStretchMethod, handleStretchMethodChange,
     // ------------------------------ 5. 立方体可视化 ------------------------------//

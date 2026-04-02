@@ -5,16 +5,16 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"strings"
-	"time"
 
 	"tile-engine/config"
 )
 
 // 专门给内部 TiTiler 准备的 HTTP 客户端
-var proxyClient = &http.Client{
-	Timeout: 5 * time.Minute,
-}
+//
+//	var proxyClient = &http.Client{
+//		Timeout: 5 * time.Minute,
+//	}
+var proxyClient = &http.Client{}
 
 // ProxyToTiTiler 负责将请求透传给内网的 TiTiler 服务
 func ProxyToTiTiler(ctx context.Context, z, x, y int, sensorName string, sceneIDs []string, auth, cookie string) ([]byte, error) {
@@ -24,8 +24,10 @@ func ProxyToTiTiler(ctx context.Context, z, x, y int, sensorName string, sceneID
 
 	// 1. 组装内网 TiTiler 的请求 URL
 	// 【关键修改】：带上 sensorName，同时也必须带上 Go 过滤后的 scenes 列表！
-	targetURL := fmt.Sprintf("%s/%d/%d/%d.png?sensorName=%s&scenes=%s",
-		config.Global.TiTilerBaseURL, z, x, y, sensorName, strings.Join(sceneIDs, ","))
+	// targetURL := fmt.Sprintf("%s/%d/%d/%d.png?sensorName=%s&scenes=%s",
+	// 	config.Global.TiTilerBaseURL, z, x, y, sensorName, strings.Join(sceneIDs, ","))
+	targetURL := fmt.Sprintf("%s/%d/%d/%d.png?sensorName=%s",
+		config.Global.TiTilerBaseURL, z, x, y, sensorName)
 
 	// 2. 创建带有 Context 的 HTTP 请求 (这是级联取消的核心！)
 	// 如果 ctx 被外部取消，这个 req 也会瞬间中止，底层主动断开与 TiTiler 的 TCP 连接

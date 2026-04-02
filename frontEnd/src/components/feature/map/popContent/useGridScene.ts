@@ -85,38 +85,96 @@ export const useGridScene = () => {
     }
 
     /**
+     * 预置选项
+     */
+    const renderOpts = [
+        '真彩色',
+        '假彩色',
+    ]
+    const selectedRenderOpt = ref(renderOpts[0])
+
+    /**
      * 波段选项
      */
     const bands = computed(() => {
         let result: string[] = []
-
+        // 用于保存当前传感器的波段映射表
+        let currentBandMapper: Record<string, string | number> | null = null
+    
         if (selectedSensor.value != '' && gridData.value.sceneRes?.dataset) {
             for (const category of gridData.value.sceneRes.category) {
                 for (const scene of gridData.value.sceneRes.dataset[category].dataList) {
                     if (selectedSensor.value && scene.sensorName === selectedSensor.value) {
+                        
+                        // 获取并保存 bandMapper (假设同一个传感器的 mapper 是一致的，取第一个即可)
+                        if (!currentBandMapper && scene.bandMapper) {
+                            currentBandMapper = scene.bandMapper
+                        }
+    
                         scene.images.forEach((bandImg) => {
-                            if (!result.includes(bandImg.band.toString())) {
-                                result.push(bandImg.band.toString())
+                            const bandStr = bandImg.band.toString()
+                            if (!result.includes(bandStr)) {
+                                result.push(bandStr)
                             }
                         })
                     }
                 }
             }
         }
-
+    
+        // 默认按波段数值大小升序排序
         result.sort((a, b) => {
             return parseInt(a, 10) - parseInt(b, 10)
         })
-
+    
         if (result.length > 0) {
             selectedBand.value = result[0]
         }
+    
         if (result.length > 2) {
-            selectedBBand.value = result[0]
-            selectedGBand.value = result[1]
-            selectedRBand.value = result[2]
-        }
+            let rBand = ''
+            let gBand = ''
+            let bBand = ''
+            let isValidMode = false
+    
+            // 获取渲染选项，假设值为 '真彩色' 或 '假彩色'
+            const mode = selectedRenderOpt?.value 
+    
+            // 如果存在映射表且选择了模式，则尝试匹配波段
+            if (currentBandMapper && mode) {
+                const getBandStr = (key: string) => currentBandMapper![key]?.toString()
+    
+                if (mode === '真彩色') {
+                    rBand = getBandStr('Red')
+                    gBand = getBandStr('Green')
+                    bBand = getBandStr('Blue')
+                } else if (mode === '假彩色') {
+                    // 常见假彩色 (标准植被假彩色)：R使用近红外(NIR)，G使用红光(Red)，B使用绿光(Green)
+                    rBand = getBandStr('NIR')
+                    gBand = getBandStr('Red')
+                    bBand = getBandStr('Green')
+                }
 
+                // 校验：确保读取到了波段，并且这些波段在当前 scene 实际解析出来的 result 数组中存在
+                isValidMode = !!(rBand && gBand && bBand && 
+                                 result.includes(rBand) && 
+                                 result.includes(gBand) && 
+                                 result.includes(bBand))
+            }
+    
+            // 如果模式匹配成功且波段齐全，则应用映射；否则按默认排序赋值
+            if (isValidMode) {
+                selectedRBand.value = rBand
+                selectedGBand.value = gBand
+                selectedBBand.value = bBand
+            } else {
+                // 默认兜底方式
+                selectedBBand.value = result[0]
+                selectedGBand.value = result[1]
+                selectedRBand.value = result[2]
+            }
+        }
+    
         return result
     })
 
@@ -358,6 +416,8 @@ export const useGridScene = () => {
         selectedGBand,
         selectedBBand,
         bands,
+        renderOpts,
+        selectedRenderOpt,
         stretchMethods,
         selectedStretchMethod,
         handleStretchMethodChange,
