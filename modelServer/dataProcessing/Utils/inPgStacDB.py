@@ -3,6 +3,7 @@ from pypgstac.load import Loader, Methods
 from datetime import datetime, timezone
 
 from dataProcessing.config import current_config as CONFIG
+# pip install pypgstac==0.9.9 psycopg psycopg_pool
 
 
 def ingest_to_pgstac(task_id, upload_results):
@@ -17,7 +18,7 @@ def ingest_to_pgstac(task_id, upload_results):
 
     # 1. 准备数据库连接
     # 建议从你的 CONFIG 类中读取
-    db_uri = f"postgresql://postgres:123456@223.2.36.63:5432/mosaic"
+    db_uri = f"postgresql://postgres:123456@223.2.36.63:5433/mosaic"
 
     try:
         db = PgstacDB(dsn=db_uri)

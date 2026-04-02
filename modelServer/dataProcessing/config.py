@@ -90,6 +90,13 @@ class DevK8SConfig(BaseConfig):
     MYSQL_USER                                      =       "root"
     MYSQL_PWD                                       =       "123456"
 
+    # pgstac Config
+    PGSTAC_HOST                                     =       "223.2.36.63"
+    PGSTAC_PORT                                     =       5433
+    PGSTAC_DB                                       =       "mosaic"
+    PGSTAC_USER                                     =       "postgres"
+    PGSTAC_PWD                                      =       "123456"
+
     # Backend Config
     BACK_URL_PREFIX                                 =       "http://223.2.34.8:31584/api/"
     LOW_LEVEL_IMAGE_VISUALIZATION                   =       "v3/modeling/example/scenes/visualization"
@@ -147,6 +154,13 @@ class VmodConfig(BaseConfig):
     MYSQL_USER                                      =       "root"
     MYSQL_PWD                                       =       "ogms250410"
 
+    # pgstac Config
+    PGSTAC_HOST                                     =       "172.31.13.21"
+    PGSTAC_PORT                                     =       5433
+    PGSTAC_DB                                       =       "mosaic"
+    PGSTAC_USER                                     =       "postgres"
+    PGSTAC_PWD                                      =       "123456"
+
     # Titiler Config
     TITILER_BASE_URL                                =       "http://172.31.13.21:5050"
     MOSAIC_CREATE_URL                               =       TITILER_BASE_URL + "/mosaic/create"
@@ -196,29 +210,36 @@ class hxfConfig(BaseConfig):
     MINIO_USER_BASE_PATH                            =       "user-files"
 
     # MySQL Config
-    MYSQL_HOST                                      =       "223.2.43.238"
-    MYSQL_TILE_PORT                                 =       3306
+    MYSQL_HOST                                      =       "223.2.34.8"
+    MYSQL_TILE_PORT                                 =       30779
     MYSQL_TILE_DB                                   =       "tile"
-    MYSQL_RESOURCE_PORT                             =       3306
+    MYSQL_RESOURCE_PORT                             =       31036
     MYSQL_RESOURCE_DB                               =       "resource"
     MYSQL_USER                                      =       "root"
     MYSQL_PWD                                       =       "123456"
 
+    # pgstac Config
+    PGSTAC_HOST                                     =       "223.2.36.63"
+    PGSTAC_PORT                                     =       5433
+    PGSTAC_DB                                       =       "mosaic"
+    PGSTAC_USER                                     =       "postgres"
+    PGSTAC_PWD                                      =       "123456"
+
     # Backend Config
-    BACK_URL_PREFIX                                 =       "http://223.2.43.238:8999/api/"
+    BACK_URL_PREFIX                                 =       "http://223.2.36.63:8999/api/"
     LOW_LEVEL_IMAGE_VISUALIZATION                   =       "v3/modeling/example/scenes/visualization"
 
     # Titiler Config
-    TITILER_BASE_URL                                =       "http://223.2.43.238:8000"
+    TITILER_BASE_URL                                =       "http://223.2.36.63:8000"
     MOSAIC_CREATE_URL                               =       TITILER_BASE_URL + "/mosaic/create"
 
     TEMP_OUTPUT_DIR                                 =       r"D:/code/test"
 
     # Limitation for Ray
-    RAY_MEMORY                                      =       10 * 1024**3
-    RAY_MEMORY_PER_TASK                             =       5 * 1024**3
+    RAY_MEMORY                                      =       8 * 1024**3
+    RAY_MEMORY_PER_TASK                             =       1 * 1024**3
     RAY_OBJECT_STORE_MEMORY                         =       RAY_MEMORY * 0.3
-    RAY_NUM_CPUS                                    =       8
+    RAY_NUM_CPUS                                    =       4
     RAY_CPUS_PER_TASK                               =       1                 # 每个 Ray 任务请求的 CPU 数 (最大化并行度)
     RAY_SYSTEM_RESERVED_CPU                         =       0.5
     RAY_SYSTEM_RESERVED_MEMORY                      =       2 * 1024**3
@@ -259,6 +280,13 @@ class zzwConfig(BaseConfig):
     MYSQL_RESOURCE_DB                               =       "satllite"
     MYSQL_USER                                      =       "root"
     MYSQL_PWD                                       =       "123456"
+
+    # pgstac Config
+    PGSTAC_HOST                                     =       "223.2.36.63"
+    PGSTAC_PORT                                     =       5433
+    PGSTAC_DB                                       =       "mosaic"
+    PGSTAC_USER                                     =       "postgres"
+    PGSTAC_PWD                                      =       "123456"
 
     # Backend Config
     BACK_URL_PREFIX                                 =       "http://localhost:8999/api/"
@@ -315,6 +343,13 @@ class slkConfig(BaseConfig):
     MYSQL_RESOURCE_DB                               =       "satllite"
     MYSQL_USER                                      =       "root"
     MYSQL_PWD                                       =       "123456"
+
+    # pgstac Config
+    PGSTAC_HOST                                     =       "223.2.36.63"
+    PGSTAC_PORT                                     =       5433
+    PGSTAC_DB                                       =       "mosaic"
+    PGSTAC_USER                                     =       "postgres"
+    PGSTAC_PWD                                      =       "123456"
 
     # Backend Config
     BACK_URL_PREFIX                                 =       "http://localhost:8999/api/"
@@ -434,7 +469,7 @@ def get_current_config():
     """获取当前环境的配置类"""
     return get_config(CURRENT_PROFILE)
 
-os.environ['APP_PROFILE'] = 'tripleLinux'  # 设置当前环境变量 - 这行代码可以放在入口文件中，或者通过外部环境变量设置覆盖
+os.environ['APP_PROFILE'] = 'hxf'  # 设置当前环境变量 - 这行代码可以放在入口文件中，或者通过外部环境变量设置覆盖
 # 获取当前环境配置 - 类似Spring Boot的 spring.profiles.active
 CURRENT_PROFILE = os.getenv('APP_PROFILE', 'k8s')  # 默认使用k8s
 
