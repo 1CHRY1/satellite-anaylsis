@@ -55,3 +55,7 @@ window.build/
 window.dist/
 
 temp/
+
+.claude/
+.codex"local-agent.zip" 
+"satellite-agent-env.tar.gz" 

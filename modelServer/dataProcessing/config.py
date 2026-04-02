@@ -12,7 +12,7 @@ class BaseConfig:
     API_TIF_MERGE                                   =       API_VERSION + '/tif/merge'
     API_TIF_MERGE_V2                                =       API_VERSION + '/tif/merge_v2'
     API_TIF_calc_no_cloud                           =       API_VERSION + '/tif/calc_no_cloud'
-    API_TIF_calc_no_cloud_grid                      =       API_VERSION + '/tif/calc_no_cloud_grid'
+    API_TIF_calc_no_cloud_grid                      =       API_VERSION + '/tif/calc_no_cloud_grid'  # 弃用
     API_TIF_calc_no_cloud_complex                   =       API_VERSION + '/tif/calc_no_cloud_complex'
     API_TIF_calc_eo_cube                            =       API_VERSION + '/tif/calc_eo_cube'
     API_TIF_calc_NDVI                               =       API_VERSION + '/tif/calc_NDVI'
@@ -349,6 +349,65 @@ class slkConfig(BaseConfig):
     # ESRGAN Model Url
     ESRGAN_MODEL_URL                                =       "http://223.2.39.234:8001/process"
 
+
+class TripleLinuxConfig(BaseConfig):
+    # MinIO Config
+    MINIO_PORT                                      =       9000
+    MINIO_IP                                        =       "172.20.5.46"
+    MINIO_ACCESS_KEY                                =       "OGMS"
+    MINIO_SECRET_KEY                                =       "ogms250410"
+    MINIO_SECURE                                    =       False
+    MINIO_IMAGES_BUCKET                             =       "images"
+    MINIO_TILES_BUCKET                              =       "tiles"
+    MINIO_GRID_BUCKET                               =       "tiles"
+    MINIO_SR_BUCKET                                 =       "temp-files/temp-superResolution"  # Super resolution
+    MINIO_TEMP_FILES_BUCKET                         =       "temp-files"
+    MINIO_USER_BUCKET                               =       "user"
+    MINIO_USER_BASE_PATH                            =       "user-files"
+
+    # MySQL Config
+    MYSQL_HOST                                      =       "172.20.5.45"
+    MYSQL_TILE_PORT                                 =       3306
+    MYSQL_TILE_DB                                   =       "tile"
+    MYSQL_RESOURCE_PORT                             =       3306
+    MYSQL_RESOURCE_DB                               =       "ard_satellite"
+    MYSQL_USER                                      =       "root"
+    MYSQL_PWD                                       =       "ogms250410"
+
+    # Titiler Config
+    TITILER_BASE_URL                                =       "http://172.20.5.46:5050"
+    MOSAIC_CREATE_URL                               =       TITILER_BASE_URL + "/mosaic/create"
+
+    # Backend Config
+    BACK_URL_PREFIX                                 =       "http://172.20.5.44:8999/api/"
+    LOW_LEVEL_IMAGE_VISUALIZATION                   =       "v3/modeling/example/scenes/visualization"
+
+    TEMP_OUTPUT_DIR                                 =       r"/usr/resource/temp"
+
+    # Limitation for Ray
+    RAY_MEMORY                                      =       70 * 1024**3      # 94GB Node RAM - 4GB System
+    RAY_MEMORY_PER_TASK                             =       2 * 1024**3       # Peak task memory ~2.5GB
+    RAY_OBJECT_STORE_MEMORY                         =       20 * 1024**3      # Shared memory for objects
+    RAY_NUM_CPUS                                    =       48                # 40 Cores per node
+    RAY_CPUS_PER_TASK                               =       1                 # 1 Core per task
+    RAY_SYSTEM_RESERVED_CPU                         =       1                 # Reserve 1 Core
+    RAY_SYSTEM_RESERVED_MEMORY                      =       4 * 1024**3       # Reserve 4GB RAM
+
+
+    # MethLib Config
+    METHOD_WD                                       =       r"/usr/resource/method_library/method_wd"
+    METHOD_PD                                       =       r"/usr/resource/method_library/method_pd"
+
+    # VRT Cache
+    CACHE_ROOT                                      =       "/dev/shm/tiles_cache"
+    # Min Free Bytes Left for /dev/shm
+    MIN_FREE_BYTES                                  =       3 * 1024 * 1024 * 1024
+
+    # SR Model Url
+    SR_MODEL_URL                                    =       "http://172.31.10.86:8000/process"
+    # ESRGAN Model Url
+    ESRGAN_MODEL_URL                                =       "http://172.31.10.86:8001/process"
+
 # --------------- class ProdConfig(BaseConfig): ---------------
 
 # 配置映射字典 - 类似Spring Boot的profile机制
@@ -357,7 +416,8 @@ config = {
     'vmod':VmodConfig,
     'hxf':hxfConfig,
     'zzw':zzwConfig,
-    'slk':slkConfig
+    'slk':slkConfig,
+    'tripleLinux':TripleLinuxConfig,
 }
 
 def get_config(profile=None):
@@ -374,7 +434,7 @@ def get_current_config():
     """获取当前环境的配置类"""
     return get_config(CURRENT_PROFILE)
 
-os.environ['APP_PROFILE'] = 'hxf'
+os.environ['APP_PROFILE'] = 'tripleLinux'  # 设置当前环境变量 - 这行代码可以放在入口文件中，或者通过外部环境变量设置覆盖
 # 获取当前环境配置 - 类似Spring Boot的 spring.profiles.active
 CURRENT_PROFILE = os.getenv('APP_PROFILE', 'k8s')  # 默认使用k8s
 

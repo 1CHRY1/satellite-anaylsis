@@ -47,6 +47,13 @@
                                         <CloudIcon :size="18" />
                                     </div>
                                     <h2 class="section-title">无云数据合成</h2>
+                                    <a-segmented v-model:value="noCloudExecutionMode" :options="[
+                                        { label: '集群', value: 'cluster' },
+                                        { label: '本地', value: 'local' },
+                                    ]" size="small" style="margin-left: 8px;" />
+                                    <span v-if="noCloudExecutionMode === 'local'" style="font-size: 11px; margin-left: 4px; display: flex; align-items: center;">
+                                        <span :style="{ color: noCloudAgentOnline ? '#52c41a' : '#ff4d4f' }">&#9679; {{ noCloudAgentOnline ? '已连接' : '未连接' }}</span>
+                                    </span>
                                     <div class="absolute right-2 cursor-pointer">
                                         <ChevronDown v-if="isComplexExpand" :size="22"
                                             @click="isComplexExpand = false" />
@@ -718,7 +725,8 @@
 
 <script setup lang="ts">
 import MapComp from '@/components/feature/map/mapComp.vue'
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, watch, onBeforeUnmount } from 'vue'
+import { getAgentStatus } from '@/api/http/analysis'
 import { BorderBox12 as DvBorderBox12 } from '@kjgl77/datav-vue3'
 import noCloudHistory from '@/components/dataCenter/noCloud/noCloudHistory.vue'
 import { formatTime } from '@/util/common'
@@ -780,7 +788,9 @@ import {
     selectnation,
     selectinternation,
     selectsar,
-    exploreData
+    exploreData,
+    noCloudExecutionMode,
+    noCloudAgentOnline,
 } from './composables/shared'
 
 import { useDataPreparation } from './composables/useDataPreparation'
@@ -864,6 +874,34 @@ const handleAdd2mDemoticImages = () => add2mDemoticImages(renderGrids, clearGrid
 const handleAddAbroadImages = () => addAbroadImages(renderGrids, clearGridRenderingByType)
 const handleAddRadarImages = () => addRadarImages(renderGrids, clearGridRenderingByType)
 const handleDataReconstructionChangeWrapper = (index: number) => handleDataReconstructionChange(index, reRenderAllGrids, clearGridRenderingByType)
+
+// Agent status polling for local execution mode
+let noCloudAgentPollTimer: ReturnType<typeof setInterval> | null = null
+const pollNoCloudAgentStatus = async () => {
+    try {
+        const userId = localStorage.getItem('userId')
+        if (userId) {
+            const status = await getAgentStatus(userId)
+            noCloudAgentOnline.value = status?.online === true
+        }
+    } catch {
+        noCloudAgentOnline.value = false
+    }
+}
+watch(noCloudExecutionMode, (mode) => {
+    if (mode === 'local') {
+        pollNoCloudAgentStatus()
+        noCloudAgentPollTimer = setInterval(pollNoCloudAgentStatus, 10000)
+    } else if (noCloudAgentPollTimer) {
+        clearInterval(noCloudAgentPollTimer)
+        noCloudAgentPollTimer = null
+    }
+})
+onBeforeUnmount(() => {
+    if (noCloudAgentPollTimer) {
+        clearInterval(noCloudAgentPollTimer)
+    }
+})
 
 onMounted(async () => {
     try {

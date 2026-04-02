@@ -25,5 +25,6 @@ public class NoCloudFetchDTO {
     private List<String> sceneIds;
     private String dataSet;
     private List<String> bandList;
+    private String executionMode; // null or "cluster" = cluster, "local" = local agent
 
 }

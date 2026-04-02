@@ -3,7 +3,7 @@ import { message } from 'ant-design-vue'
 import { getNoCloud } from '@/api/http/satellite-data'
 import { getNoCloudUrl4MosaicJson } from '@/api/http/satellite-data/visualize.api'
 import * as MapOperation from '@/util/map/operation'
-import { exploreData, taskStore, setCurrentPanel, noCloudLoading, calTask, additionalData, dataReconstruction, progress, showProgress, selectnation, selectinternation, selectsar } from './shared'
+import { exploreData, taskStore, setCurrentPanel, noCloudLoading, calTask, additionalData, dataReconstruction, progress, showProgress, selectnation, selectinternation, selectsar, noCloudExecutionMode } from './shared'
 import {demotic1mImages,demotic2mImages,internationalImages,radarImages} from './useDataPreparation'
 import { bandList } from './useComplexSynthesis'
 
@@ -150,7 +150,8 @@ export const useNoCloudCalculation = (allScenes: any) => {
             resolution: exploreData.gridResolution,
             sceneIds: addedImages.map((image) => image.sceneId),
             dataSet: dataSet,
-            bandList: ['Red', 'Green', 'Blue']
+            bandList: ['Red', 'Green', 'Blue'],
+            executionMode: noCloudExecutionMode.value,
         }
 
         // 发送请求

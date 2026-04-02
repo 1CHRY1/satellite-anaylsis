@@ -29,6 +29,10 @@ export const isPicking = ref(false)
 // 无云一版图加载状态
 export const noCloudLoading = ref(false)
 
+// Execution mode: 'cluster' or 'local'
+export const noCloudExecutionMode = ref<'cluster' | 'local'>('cluster')
+export const noCloudAgentOnline = ref(false)
+
 // 计算任务
 export const calTask = ref({
     calState: 'start',
