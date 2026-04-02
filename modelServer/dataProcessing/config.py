@@ -12,7 +12,7 @@ class BaseConfig:
     API_TIF_MERGE                                   =       API_VERSION + '/tif/merge'
     API_TIF_MERGE_V2                                =       API_VERSION + '/tif/merge_v2'
     API_TIF_calc_no_cloud                           =       API_VERSION + '/tif/calc_no_cloud'
-    API_TIF_calc_no_cloud_grid                      =       API_VERSION + '/tif/calc_no_cloud_grid'
+    API_TIF_calc_no_cloud_grid                      =       API_VERSION + '/tif/calc_no_cloud_grid'  # 弃用
     API_TIF_calc_no_cloud_complex                   =       API_VERSION + '/tif/calc_no_cloud_complex'
     API_TIF_calc_eo_cube                            =       API_VERSION + '/tif/calc_eo_cube'
     API_TIF_calc_NDVI                               =       API_VERSION + '/tif/calc_NDVI'
