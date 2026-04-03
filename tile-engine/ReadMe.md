@@ -17,3 +17,11 @@ go get github.com/gin-contrib/cors
 
 # 调试工具
 go install github.com/go-delve/delve/cmd/dlv@latest
+
+# ScyllaDB
+go get github.com/gocql/gocql
+
+# 打包命令
+```
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-w -s" -o tile-engine-arm64 main.go
+```

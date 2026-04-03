@@ -1,71 +1,111 @@
 package config
 
 import (
+	"encoding/json"
 	"log"
 	"os"
 )
 
-// AppConfig 定义了全局配置的数据结构
-type AppConfig struct {
-	Env                    string // 当前环境: dev, k8s, vmod
-	Port                   string // Go 服务监听端口
-	GetWebpSql             string // 获取 webp data 的sql
-	GetWidthMeterSql       string // 获取 物理幅宽 的sql
-	DBUrl                  string // PostgreSQL 连接串
-	CreateNoCloudConfigURL string // Python 后端 API 地址
-	TiTilerBaseURL         string // 内部 TiTiler 的基础转发地址 (用于大图代理)
+// RawConfig 用于解析 JSON 的原始嵌套结构
+type RawConfig struct {
+	ActiveEnv      string               `json:"active_env"`
+	Environments   map[string]EnvConfig `json:"environments"`
+	GlobalSettings GlobalSettings       `json:"global_settings"`
 }
 
-// Global 声明一个全局配置指针，供全项目极速读取
+type EnvConfig struct {
+	Port                   string `json:"port"`
+	ScyllaHosts            string `json:"scylla_hosts"`
+	ScyllaKeyspace         string `json:"scylla_keyspace"`
+	CreateNoCloudConfigURL string `json:"create_no_cloud_config_url"`
+	TiTilerBaseURL         string `json:"titiler_base_url"`
+}
+
+type GlobalSettings struct {
+	MetaAPITimeoutSec      int     `json:"meta_api_timeout_sec"`
+	TiTilerProxyTimeoutSec int     `json:"titiler_proxy_timeout_sec"`
+	ServerReadTimeoutSec   int     `json:"server_read_timeout_sec"`
+	ServerWriteTimeoutSec  int     `json:"server_write_timeout_sec"`
+	ServerIdleTimeoutSec   int     `json:"server_idle_timeout_sec"`
+	ThresholdDF            float64 `json:"threshold_df"`
+	FallbackOrigin         string  `json:"fallback_origin"`
+}
+
+// AppConfig 是全局变量 Global 的结构，拍扁后方便各模块直接调用
+type AppConfig struct {
+	Env                    string
+	Port                   string
+	ScyllaHosts            string
+	ScyllaKeyspace         string
+	CreateNoCloudConfigURL string
+	TiTilerBaseURL         string
+
+	MetaAPITimeoutSec      int
+	TiTilerProxyTimeoutSec int
+	ServerReadTimeoutSec   int
+	ServerWriteTimeoutSec  int
+	ServerIdleTimeoutSec   int
+	ThresholdDF            float64
+	FallbackOrigin         string
+
+	// 核心 CQL，安全起见写死在代码里
+	GetPyramidCql     string
+	GetSceneStaticCql string
+}
+
 var Global *AppConfig
 
-// InitConfig 初始化全局配置，根据环境变量动态切换
 func InitConfig() {
-	// 获取系统环境变量 ENV，默认走 dev 环境
-	env := os.Getenv("ENV")
-	if env == "" {
-		env = "k8s"
+	// 1. 读取外部 JSON
+	fileBytes, err := os.ReadFile("config.json")
+	if err != nil {
+		log.Fatalf("💥 读取配置文件 config.json 失败: %v", err)
 	}
 
+	var raw RawConfig
+	if err := json.Unmarshal(fileBytes, &raw); err != nil {
+		log.Fatalf("💥 解析 config.json 失败: %v", err)
+	}
+
+	// 2. 确定当前环境 (优先使用操作系统的 ENV 环境变量，如果没有则使用 JSON 中的 active_env)
+	activeEnv := raw.ActiveEnv
+	if envOverride := os.Getenv("ENV"); envOverride != "" {
+		activeEnv = envOverride
+	}
+
+	// 3. 取出对应的环境配置
+	envCfg, exists := raw.Environments[activeEnv]
+	if !exists {
+		log.Fatalf("💥 未知的环境名 [%s]，请检查 config.json", activeEnv)
+	}
+
+	// 4. 组装全局配置
 	Global = &AppConfig{
-		Env:  env,
-		Port: "8080", // 默认监听 8080，也可从环境变量读取
-		GetWebpSql: `
-			SELECT p.webp_data, i.x_min, i.y_min, i.x_max, i.y_max
-			FROM ard_satellite.vis_spatial_index i
-			JOIN ard_satellite.vis_webp_pyramid p ON i.scene_id = p.scene_id
-			WHERE i.scene_id = ANY($1)
-			AND i.geom_3857 && ST_MakeEnvelope($2, $3, $4, $5, 3857)
-			AND p.lod_size = (
-				SELECT lod_size FROM (VALUES (256),(128),(64),(32),(16),(8),(4),(2),(1)) AS v(lod_size)
-				ORDER BY ABS(v.lod_size - (i.width_meters / $6)) LIMIT 1
-			)
-			ORDER BY i.scene_time DESC LIMIT 10000;
-		`,
-		GetWidthMeterSql: `SELECT scene_id, width_meters FROM ard_satellite.vis_spatial_index WHERE scene_id = ANY($1)`,
+		Env:                    activeEnv,
+		Port:                   envCfg.Port,
+		ScyllaHosts:            envCfg.ScyllaHosts,
+		ScyllaKeyspace:         envCfg.ScyllaKeyspace,
+		CreateNoCloudConfigURL: envCfg.CreateNoCloudConfigURL,
+		TiTilerBaseURL:         envCfg.TiTilerBaseURL,
+
+		MetaAPITimeoutSec:      raw.GlobalSettings.MetaAPITimeoutSec,
+		TiTilerProxyTimeoutSec: raw.GlobalSettings.TiTilerProxyTimeoutSec,
+		ServerReadTimeoutSec:   raw.GlobalSettings.ServerReadTimeoutSec,
+		ServerWriteTimeoutSec:  raw.GlobalSettings.ServerWriteTimeoutSec,
+		ServerIdleTimeoutSec:   raw.GlobalSettings.ServerIdleTimeoutSec,
+		ThresholdDF:            raw.GlobalSettings.ThresholdDF,
+		FallbackOrigin:         raw.GlobalSettings.FallbackOrigin,
 	}
 
-	// 针对不同环境进行路由分发 (完美复刻你的 Python 逻辑)
-	switch env {
-	case "dev":
-		Global.DBUrl = "postgres://postgres:123456@223.2.34.8:31543/ard_satellite?pool_max_conns=50"
-		Global.CreateNoCloudConfigURL = "http://localhost:8999/api/v3/modeling/example/scenes/visualization"
-		Global.TiTilerBaseURL = "http://localhost:8000/image_visualization" // 假设你的 dev TiTiler 地址
+	// 5. 绑定 CQL
+	Global.GetPyramidCql = `
+		SELECT width_meters, x_min, y_min, x_max, y_max, is_raw, raw_color, webp_data 
+		FROM vis_scene_pyramid 
+		WHERE scene_id = ? AND lod_size = ?
+	`
+	Global.GetSceneStaticCql = `
+		SELECT width_meters FROM vis_scene_pyramid WHERE scene_id = ? LIMIT 1
+	`
 
-	case "k8s":
-		// K8s 环境下通常使用集群内的 DNS 名称
-		Global.DBUrl = "postgres://postgres:123456@223.2.34.8:31543/ard_satellite?pool_max_conns=50"
-		Global.CreateNoCloudConfigURL = "http://223.2.34.8:31584/api/v3/modeling/example/scenes/visualization"
-		Global.TiTilerBaseURL = "http://223.2.34.8:31800/image_visualization"
-
-	case "vmod":
-		Global.DBUrl = "postgres://postgres:ogms250410@172.31.13.21:5432/ard_satellite?pool_max_conns=100"
-		Global.CreateNoCloudConfigURL = "http://172.31.13.21:8999/api/v3/modeling/example/scenes/visualization"
-		Global.TiTilerBaseURL = "http://172.31.13.21:8000/image_visualization"
-
-	default:
-		log.Fatalf("💥 未知的环境变量 ENV: %s，仅支持 dev, k8s, vmod", env)
-	}
-
-	log.Printf("⚙️  配置加载完成: 当前环境 [%s]", Global.Env)
+	log.Printf("⚙️  配置加载成功! 环境: [%s], ScyllaDB: [%s]", Global.Env, Global.ScyllaHosts)
 }

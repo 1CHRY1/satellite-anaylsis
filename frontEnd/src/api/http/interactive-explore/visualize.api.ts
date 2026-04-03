@@ -2,6 +2,7 @@
  * Visualize API: 获取可视化服务URL
  */
 import { ezStore } from '@/store'
+import type { AnySourceData } from 'mapbox-gl';
 import type {
     LargeScaleSceneParam,
     OneBandColorLayerParam,
@@ -21,6 +22,7 @@ const titilerProxyEndPoint = ezStore.get('conf')['titiler']
 const minioEndPoint = ezStore.get('conf')['minioIpAndPort']
 const backProxyEndPoint = ezStore.get('conf')['back_app']
 const modelServerEndPoint = ezStore.get('conf')['modelServer']
+const staticTilesEndPoint = ezStore.get('conf')['statictiles']
 
 /**
  * 0. 公共函数
@@ -94,7 +96,7 @@ export const getVectorUrl = (vectorUrlParam: VectorUrlParam) => {
     const types = qs ? '?' + qs : ''
     let baseUrl = ''
     // types = ''
-    const origin = window.location.origin;
+    const origin = window.location.origin
     switch (spatialFilterMethod) {
         case 'region':
             baseUrl = `${origin}${backProxyEndPoint}/data/vector/region/${landId}/${source_layer}/${field}/{z}/{x}/{y}${types}`
@@ -185,7 +187,6 @@ export const getOneBandUrl = async (themeName: string, gridsBoundary: any) => {
  * 红绿立体影像Url
  */
 export const get3DUrl = async (themeName: string, gridsBoundary: any) => {
-    
     // setTimeout(() => {
     //     stopLoading()
     // }, 5000)
@@ -235,7 +236,12 @@ export const getGridSceneUrl = (grid: GridData, param: RGBCompositeParams) => {
 /**
  * 格网矢量Url
  */
-export const getGridVectorUrl = (grid: GridData, source_layer: string, field: string = 'type', type?: any[]) => {
+export const getGridVectorUrl = (
+    grid: GridData,
+    source_layer: string,
+    field: string = 'type',
+    type?: any[],
+) => {
     const requestParams = new URLSearchParams()
     if (type && type.length) {
         for (const t of type) {
@@ -244,7 +250,7 @@ export const getGridVectorUrl = (grid: GridData, source_layer: string, field: st
     }
     const qs = requestParams.toString()
     const types = qs ? '?' + qs : ''
-    const origin = window.location.origin;
+    const origin = window.location.origin
     return `${origin}${backProxyEndPoint}/data/vector/grid/${grid.columnId}/${grid.rowId}/${grid.resolution}/${source_layer}/${field}/{z}/{x}/{y}${types}`
 }
 
@@ -368,4 +374,23 @@ export const getGridESRGANUrl = (caseId: string, grid: GridData) => {
     const requestParams = new URLSearchParams()
     requestParams.append('bbox', bbox.join(','))
     return baseUrl + '?' + requestParams.toString()
+}
+
+/**
+ * 3. 底图Url
+ */
+
+/**
+ * 获取指定年份的 WMS Source 配置
+ * @param {number} year 年份 2013-2025
+ */
+export const getStaticTilesUrl = (year: string): AnySourceData => {
+    // 故意写一个假的、带有 {z}/{x}/{y} 的 URL，让拦截器去抓它！
+    const customUrl = `https://fake-wms-4326.com/${year}/{z}/{x}/{y}`;
+
+    return {
+        type: 'raster',
+        tiles: [customUrl],
+        tileSize: 256,
+    } as const;
 }

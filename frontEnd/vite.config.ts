@@ -94,6 +94,13 @@ const createProxyConfig = () => {
             changeOrigin: true,
             rewrite: (path: string) => path.replace(/^\/mvtbasemap/, ''),
         },
+        // 新增静态 WMS 瓦片代理
+        '/statictiles': {
+            target: 'https://172.17.5.132:8083', // WMS服务器真实地址
+            changeOrigin: true,
+            secure: false, // 如果目标是 https 但证书不受信任，最好设置为 false
+            rewrite: (path: string) => path.replace(/^\/wms-api/, '') // 抹去 /wms-api 前缀
+        },
         '/proxymap': {
             target: currentEnv.proxymap,
             changeOrigin: true,

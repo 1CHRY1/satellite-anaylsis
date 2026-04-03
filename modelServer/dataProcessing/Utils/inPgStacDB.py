@@ -1,7 +1,8 @@
 from pypgstac.db import PgstacDB
 from pypgstac.load import Loader, Methods
 from datetime import datetime, timezone
-
+# pip install pypgstac==0.9.9
+# pip install psycopg
 from dataProcessing.config import current_config as CONFIG
 # pip install pypgstac==0.9.9 psycopg psycopg_pool
 

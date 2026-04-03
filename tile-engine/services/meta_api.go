@@ -47,8 +47,14 @@ type MetaRequest struct {
 	Points     []float64 `json:"points"`
 }
 
-// HTTP 客户端，设置全局 10 秒超时，防止 后端 后端卡死拖垮 Go 引擎
-var httpClient = &http.Client{Timeout: 10 * time.Second}
+// HTTP 客户端，设置全局 60 秒超时，防止 后端 后端卡死拖垮 Go 引擎
+// var httpClient = &http.Client{Timeout: 60 * time.Second}
+var httpClient = &http.Client{}
+
+func InitClients() {
+	httpClient.Timeout = time.Duration(config.Global.MetaAPITimeoutSec) * time.Second
+	proxyClient.Timeout = time.Duration(config.Global.TiTilerProxyTimeoutSec) * time.Second
+}
 
 // FetchSceneConfig 向外部 后端 API 获取影像配置列表
 func FetchSceneConfig(ctx context.Context, sensorName string, points []float64, auth, cookie string, origin string) (*MetaResponse, error) {
