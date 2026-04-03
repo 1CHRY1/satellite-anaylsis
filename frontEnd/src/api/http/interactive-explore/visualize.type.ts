@@ -36,6 +36,16 @@ export type OneBandColorLayerParam = {
     normalize_level?: number
 }
 
+export interface DynamicNDVIParams {
+    redPath: string
+    nirPath: string
+    min: number
+    max: number
+    normalize_level?: number
+    nodata?: number
+    cloudPath?: string
+}
+
 export type LargeScaleSceneParam = {
     startTime: string
     endTime: string

@@ -22,6 +22,7 @@ export namespace Grid {
             Red: number,
             Green: number,
             Blue: number,
+            NIR: number,
         },
         boundingBox: any,
         cloudPath?: string,  // 云掩膜路径

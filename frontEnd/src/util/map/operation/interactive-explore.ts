@@ -443,7 +443,7 @@ export function map_addRasterLayer(url: string) {
             type: 'raster',
             tiles: [url],
             tileSize: 256,
-            minzoom: 1,
+            minzoom: 4,
             maxzoom: 22,
         })
 

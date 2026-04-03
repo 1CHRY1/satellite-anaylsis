@@ -39,7 +39,7 @@ def createApp():
     from fastapi import FastAPI
     from titiler.core.factory import TilerFactory
     from starlette.middleware.cors import CORSMiddleware
-    from router import rgb, terrain, oneband, mosaic, no_cloud, no_cloud_with_sensorname, image_visualization, on_the_fly_exploration_mosaic, mosaic_single, edge_image_visualization, image_visualization_backup_0801, for_deployment, deployment_with_nodata_question_backup, image_visualization_without_national_scale,image_visualization_without_national_scale_v2, mosaicjson_visualization, gif
+    from router import rgb, ndvi, terrain, oneband, mosaic, no_cloud, no_cloud_with_sensorname, image_visualization, on_the_fly_exploration_mosaic, mosaic_single, edge_image_visualization, image_visualization_backup_0801, for_deployment, deployment_with_nodata_question_backup, image_visualization_without_national_scale,image_visualization_without_national_scale_v2, mosaicjson_visualization, gif
 
 
 
@@ -61,6 +61,7 @@ def createApp():
     # Register all the COG endpoints automatically
     app.include_router(cog.router, tags=["Cloud Optimized GeoTIFF"])
     app.include_router(rgb.router, tags=["RGB Composite Tiler"], prefix="/rgb")
+    app.include_router(ndvi.router, tags=["ndvi Composite Tiler"], prefix="/ndvi")
     app.include_router(terrain.router, tags=["Terrain RGB Tiler"], prefix="/terrain")
     app.include_router(oneband.router, tags=["One Colorful Band Tiler"], prefix="/oneband")
     app.include_router(mosaic.router, tags=["Mosaic Tiler"], prefix="/mosaic")

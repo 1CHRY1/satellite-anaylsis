@@ -103,7 +103,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch, reactive, type ComputedRef, nextTick, onUnmounted } from 'vue'
 import { ChevronLeftIcon, ChevronRightIcon, FilmIcon, LoaderIcon } from 'lucide-vue-next'
-import { getGrid2DDEMUrl, getGrid3DUrl, getGridDEMUrl, getGridNDVIOrSVRUrl, getGridOneBandUrl, getGridSceneUrl, getImgStats, getMinIOUrl } from '@/api/http/interactive-explore/visualize.api'
+import { getGrid2DDEMUrl, getGrid3DUrl, getGridDEMUrl, getGridDynamicNDVIUrl, getGridNDVIOrSVRUrl, getGridOneBandUrl, getGridSceneUrl, getImgStats, getMinIOUrl } from '@/api/http/interactive-explore/visualize.api'
 import { grid2bbox } from '@/util/map/gridMaker'
 import bus from '@/store/bus'
 import { ezStore } from '@/store'
@@ -141,7 +141,7 @@ const scaleRate = ref(1.00)
 const stretchMethod = ref<'linear' | 'gamma' | 'standard' | ''>('gamma')
 const grid = ref<GridData>({ rowId: 0, columnId: 0, resolution: 0, opacity: 0, normalize_level: 0, sceneRes: { total: 0, category: [] }, vectors: [], themeRes: { total: 0, category: [] } })
 const activeIndex = ref(-1)
-const visualMode = ref<'rgb' | 'product'>('rgb')
+const visualMode = ref<'rgb' | 'product' | 'ndvi'>('rgb')
 const timelineTrack = ref<HTMLElement | null>(null)
 
 // GIF生成相关状态
@@ -274,8 +274,9 @@ const setDateRange = () => {
 /**
  * 筛选后的图像数据
  */
-const showingImages = computed(() => {
-    if (visualMode.value === 'rgb') {
+ const showingImages = computed(() => {
+    // 【修改】兼容 ndvi 模式
+    if (visualMode.value === 'rgb' || visualMode.value === 'ndvi') {
         return multiImages.value
     } else {
         return productImages.value
@@ -283,7 +284,7 @@ const showingImages = computed(() => {
 })
 const filteredImages = computed(() => {
     let images
-    if (visualMode.value === 'rgb') {
+    if (visualMode.value === 'rgb' || visualMode.value === 'ndvi') {
         images = multiImages.value as MultiImageInfoType[]
     } else {
         images = productImages.value as MultiImageInfoType[]
@@ -537,6 +538,39 @@ const handleClick = async (index: number) => {
             )
             console.log('nodata',img.nodata,img)
         }
+    } else if (visualMode.value === 'ndvi') {
+        // 【新增】处理动态 NDVI 计算与渲染分支
+        const img = currentImage as MultiImageInfoType
+
+        // 提取我们在上一阶段骤中约定好的路径 (Red 存在 redPath，NIR 存在 greenPath)
+        const redPath = img.redPath
+        const nirPath = img.greenPath
+        
+        console.log('Dynamic NDVI params:', 'Red:', redPath, 'NIR:', nirPath)
+
+        // 默认启用去云功能（如果有云掩膜且传感器支持）
+        let cloudPath: string | undefined = undefined
+        if (img.cloudPath && CLOUD_SUPPORT_SENSORS.includes(img.sensorName)) {
+            cloudPath = img.cloudPath
+        }
+
+        // 组装新接口的参数，NDVI 标准范围值域通常为 -1 到 1
+        // 这里需要你配合在 visualize.api.ts 中创建一个 getGridDynamicNDVIUrl 函数
+        const url = getGridDynamicNDVIUrl(grid.value, {
+            redPath: redPath,
+            nirPath: nirPath,
+            min: -1, 
+            max: 1,  
+            normalize_level: scaleRate.value,
+            nodata: img.nodata,
+            cloudPath: cloudPath
+        })
+        
+        // 这里需要你配合在 grid-explore.ts 中创建一个 map_addGridDynamicNDVILayer 函数
+        GridExploreMapOps.map_addGridDynamicNDVILayer(
+            grid.value,
+            url,
+        )
     }
 }
 
@@ -933,7 +967,7 @@ const updateHandler = (
     _grid: GridData,
     _strechMethod: 'linear' | 'gamma' | 'standard' | '',
     _scaleRate: number,
-    mode: 'rgb' | 'product',
+    mode: 'rgb' | 'product' | 'ndvi',
 
 ) => {
 
@@ -941,7 +975,7 @@ const updateHandler = (
     grid.value = _grid
     visualMode.value = mode
 
-    if (mode === 'rgb') {
+    if (mode === 'rgb' || mode === 'ndvi') {
         multiImages.value = _data as MultiImageInfoType[]
     } else {
         productImages.value = _data as MultiImageInfoType[]

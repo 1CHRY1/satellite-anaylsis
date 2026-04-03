@@ -397,6 +397,92 @@ export function map_destroyGridOneBandLayer(gridInfo: GridData) {
     })
 }
 
+export function map_addGridDynamicNDVILayer(gridInfo: GridData, url: string) {
+    const prefix = gridInfo.rowId + '_' + gridInfo.columnId
+    // 加入 'ndvi' 标识以在调试时更好区分图层类型
+    const id = prefix + '_ndvi_' + uid() 
+    const srcId = id + '-source'
+
+    if (!ezStore.get('grid-image-layer-map')) {
+        ezStore.set('grid-image-layer-map', new window.Map())
+    }
+
+    mapManager.withMap((m) => {
+        const gridImageLayerMap = ezStore.get('grid-image-layer-map')
+
+        m.addSource(srcId, {
+            type: 'raster',
+            tiles: [url],
+        })
+        
+        m.addLayer({
+            id: id,
+            type: 'raster',
+            source: srcId,
+            metadata: {
+                // 标注为 NDVI 图层
+                'user-label': prefix + '号格网NDVI影像图层',
+            },
+            paint: {
+                'raster-opacity': (100 - (gridInfo.opacity || 0)) * 0.01,
+            },
+        })
+
+        gridImageLayerMap.set(id, {
+            id: id,
+            source: srcId,
+        })
+
+        const layersInThisGrid: string[] = []
+        for (const key of gridImageLayerMap.keys()) {
+            // 继续使用 startsWith(prefix) 匹配，这样真彩色和 NDVI 图层会共享 2 个图层的上限，避免切换模式时图层无限叠加
+            if (key.startsWith(prefix)) {
+                layersInThisGrid.push(key)
+            }
+        }
+
+        // 如果当前格网的图层数量超过2个，从最早的开始删
+        while (layersInThisGrid.length > 2) {
+            const oldestKey = layersInThisGrid.shift()
+
+            if (oldestKey) {
+                const oldLayerInfo = gridImageLayerMap.get(oldestKey)
+                if (oldLayerInfo) {
+                    if (m.getLayer(oldLayerInfo.id)) m.removeLayer(oldLayerInfo.id)
+                    if (m.getSource(oldLayerInfo.source)) m.removeSource(oldLayerInfo.source)
+
+                    gridImageLayerMap.delete(oldestKey)
+                }
+            }
+        }
+    })
+}
+
+export function map_destroyGridDynamicNDVILayer(gridInfo: GridData) {
+    const prefix = gridInfo.rowId + '_' + gridInfo.columnId
+    // 【关键点】加上我们添加图层时特有的标识，精准定位 NDVI 图层
+    const ndviPrefix = prefix + '_ndvi_' 
+    const gridImageLayerMap = ezStore.get('grid-image-layer-map')
+
+    if (!gridImageLayerMap) return
+
+    mapManager.withMap((m) => {
+        for (let key of gridImageLayerMap.keys()) {
+            // 匹配包含当前格网且属于 ndvi 的图层
+            if (key.startsWith(ndviPrefix)) {
+                const oldId = key
+                const oldSrcId = oldId + '-source'
+                if (m.getLayer(oldId) && m.getSource(oldSrcId)) {
+                    m.removeLayer(oldId)
+                    m.removeSource(oldSrcId)
+                }
+                // 建议：顺手把 store 里的记录也清理掉，防止内存泄漏或幽灵图层
+                gridImageLayerMap.delete(key) 
+            }
+        }
+    })
+}
+
 function getPaintColorExpression(
     mode: 'discrete' | 'continuous',
     field: string,
