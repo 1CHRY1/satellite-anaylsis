@@ -13,6 +13,7 @@ from rio_cogeo.profiles import cog_profiles
 from rio_cogeo.cogeo import cog_translate, cog_info
 import ray
 import gc
+from dataProcessing.Utils.inPgStacDB import ingest_to_pgstac
 from dataProcessing.Utils.osUtils import uploadLocalFile, uploadMemFile
 from dataProcessing.Utils.gridUtil import GridHelper
 from dataProcessing.model.task import Task
@@ -151,23 +152,53 @@ class calc_no_cloud_complex(Task):
         upload_results = [r for r in results if r is not None]  # 过滤掉 None (执行失败的任务)
         upload_results.sort(key=lambda x: x["gridLabel"])  # 按 grid_label 排序
 
-        ## Step 5 : Generate MosaicJSON as result #######################
+        ## Step 5 : Generate MosaicJSON as result (strict) #######################
         print([CONFIG.MINIO_TEMP_FILES_BUCKET + '/' + item["tifPath"] for item in upload_results], flush=True)
-        response = requests.post(CONFIG.MOSAIC_CREATE_URL, json={
-            "files": [f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}/{item['bucket']}/{item['tifPath']}" for item in upload_results],
-            "minzoom": 7,
-            "maxzoom": 20,
-            "max_threads": 20
-        }, headers={"Content-Type": "application/json"})
+        if not upload_results:
+            raise RuntimeError("[NoCloudComplex] No upload results generated from grids.")
 
-        # 打印请求的 URL、状态码和响应内容
+        try:
+            response = requests.post(
+                CONFIG.MOSAIC_CREATE_URL,
+                json={
+                    "files": [
+                        f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}/{item['bucket']}/{item['tifPath']}"
+                        for item in upload_results
+                    ],
+                    "minzoom": 7,
+                    "maxzoom": 20,
+                    "max_threads": 20
+                },
+                headers={"Content-Type": "application/json"},
+                timeout=60,
+            )
+        except Exception as e:
+            raise RuntimeError(f"[NoCloudComplex] Mosaic create request failed: {e}") from e
+
+        response_text_preview = (response.text or "")[:500]
         print("Request URL:", CONFIG.MOSAIC_CREATE_URL, flush=True)
         print("Status Code:", response.status_code, flush=True)
         print("Response Headers:", response.headers, flush=True)
-        print("Response Text:", response.text, flush=True)
+        print("Response Text:", response_text_preview, flush=True)
+
+        if response.status_code >= 400:
+            raise RuntimeError(
+                f"[NoCloudComplex] Mosaic create bad status={response.status_code}, body={response_text_preview}"
+            )
+
+        try:
+            result_data = response.json()
+        except Exception as e:
+            raise RuntimeError(
+                f"[NoCloudComplex] Mosaic create non-JSON response, status={response.status_code}, body={response_text_preview}, err={e}"
+            ) from e
+
+        result_data["task_id"] = self.task_id
+        ingest_to_pgstac(self.task_id, upload_results)
+
         print('=============No Cloud Complex Task Has Finally Finished=================', flush=True)
         print('end time ', time.time())
-        return response.json()
+        return result_data
 
 
 @ray.remote(num_cpus=1, memory=CONFIG.RAY_MEMORY_PER_TASK, scheduling_strategy="SPREAD")
@@ -192,6 +223,7 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, band_list, ban
         need_fill_mask = None
         first_shape_set = False
         filled_ratio = 0.0
+        minx, miny, maxx, maxy = grid_bbox
 
         print('-' * 50, flush=True)
         print(f" start {grid_label}", flush=True)
@@ -398,7 +430,18 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, band_list, ban
             return {
                 "gridLabel": grid_label,
                 "bucket": CONFIG.MINIO_TEMP_FILES_BUCKET,
-                "tifPath": minio_key
+                "tifPath": minio_key,
+                "bbox": [minx, miny, maxx, maxy],
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[
+                        [minx, miny],
+                        [maxx, miny],
+                        [maxx, maxy],
+                        [minx, maxy],
+                        [minx, miny],
+                    ]],
+                },
             }
 
     except Exception as e:

@@ -60,3 +60,5 @@ temp/
 .codex"local-agent.zip" 
 "satellite-agent-env.tar.gz" 
 .codex
+
+local-agent

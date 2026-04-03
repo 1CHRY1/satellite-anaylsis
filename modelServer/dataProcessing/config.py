@@ -66,6 +66,13 @@ class BaseConfig:
     MOSAIC_DEFAULT_REGION_ID                        =       "100000"
     MOSAIC_DEFAULT_SENSOR_NAME                      =       "GF-1_PMS"
 
+    # pgSTAC Config (可按 profile 覆盖)
+    PGSTAC_HOST                                     =       "223.2.36.63"
+    PGSTAC_PORT                                     =       5433
+    PGSTAC_DB                                       =       "mosaic"
+    PGSTAC_USER                                     =       "postgres"
+    PGSTAC_PWD                                      =       "123456"
+
 class DevK8SConfig(BaseConfig):
     # MinIO Config
     MINIO_PORT                                      =       30900
@@ -434,7 +441,8 @@ def get_current_config():
     """获取当前环境的配置类"""
     return get_config(CURRENT_PROFILE)
 
-os.environ['APP_PROFILE'] = 'tripleLinux'  # 设置当前环境变量 - 这行代码可以放在入口文件中，或者通过外部环境变量设置覆盖
+# 仅在外部未设置时提供默认值，避免强制覆盖本地调试配置
+os.environ.setdefault('APP_PROFILE', 'k8s')
 # 获取当前环境配置 - 类似Spring Boot的 spring.profiles.active
 CURRENT_PROFILE = os.getenv('APP_PROFILE', 'k8s')  # 默认使用k8s
 
