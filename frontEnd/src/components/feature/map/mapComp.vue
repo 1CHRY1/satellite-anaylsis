@@ -20,7 +20,16 @@
                     <DownOutlined style="font-size: 12px; margin-left: 4px;" />
                 </button>
                 <template #overlay>
-                    <a-menu @click="localStaticImgPerYear($event.key)">
+                    <a-menu @click="switchStaticTilesWmsYear($event.key)">
+                        <a-menu-item key="2013">2013年</a-menu-item>
+                        <a-menu-item key="2014">2014年</a-menu-item>
+                        <a-menu-item key="2015">2015年</a-menu-item>
+                        <a-menu-item key="2016">2016年</a-menu-item>
+                        <a-menu-item key="2017">2017年</a-menu-item>
+                        <a-menu-item key="2018">2018年</a-menu-item>
+                        <a-menu-item key="2019">2019年</a-menu-item>
+                        <a-menu-item key="2020">2020年</a-menu-item>
+                        <a-menu-item key="2021">2021年</a-menu-item>
                         <a-menu-item key="2022">2022年</a-menu-item>
                         <a-menu-item key="2023">2023年</a-menu-item>
                         <a-menu-item key="2024">2024年</a-menu-item>
@@ -49,6 +58,7 @@ import { useMapStore } from '@/store/mapStore'
 import LayerManagerComp from './layerManagerComp.vue';
 import { layerManager } from '@/util/map/layerManager';
 import { DownOutlined } from '@ant-design/icons-vue'
+import { switchStaticTilesWmsYear } from '@/util/map/operation/interactive-explore'
 
 const { t } = useI18n()
 

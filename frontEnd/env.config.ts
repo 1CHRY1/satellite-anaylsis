@@ -18,6 +18,7 @@ export interface FixedConfig {
     basemap: string
     demtiles: string,
     mvtbasemap: string,
+    statictiles: string,
 }
 
 export const ENV_CONFIG: Record<string, EnvConfig> = {
@@ -45,13 +46,13 @@ export const ENV_CONFIG: Record<string, EnvConfig> = {
     },
     // HXF开发环境
     hxf: {
-        api: 'http://223.2.43.238:8999',
-        realtime: 'http://223.2.43.238:5001',
-        websocket: 'http://223.2.43.238:9888/model/websocket',
-        tiler: 'http://223.2.43.238:8000',
+        api: 'http://223.2.36.63:8999',
+        realtime: 'http://223.2.36.63:5001',
+        websocket: 'http://223.2.36.63:9888/model/websocket',
+        tiler: 'http://223.2.34.8:31800',
         proxymap: 'http://localhost:5003',
         minio: 'http://223.2.34.8:30900',
-        modelServer: 'http://223.2.34.8:31500',
+        modelServer: 'http://223.2.36.63:5000',
         gotiles: 'http://localhost:8080'
     },
     slk: {
@@ -91,4 +92,5 @@ export const FIXED_CONFIG: FixedConfig = {
     basemap: 'http://172.31.13.21:5001/tiles', // 北京影像底图
     mvtbasemap: 'http://172.31.13.21:5002/tiles', // 北京矢量底图
     demtiles: 'http://223.2.34.8:30504/tiles', // 北京内网5004端口
+    statictiles: 'http://172.17.5.132:8083/Onemap2021_2m/wms?SRS=WGS84&'
 }

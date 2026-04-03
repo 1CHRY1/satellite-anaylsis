@@ -9,7 +9,7 @@ import { ENV_CONFIG, FIXED_CONFIG } from './env.config'
 
 
 
-const ENV_TARGET = 'zzw' // 一键切换配置环境，使用集群则改为cluster，使用本地则改为local
+const ENV_TARGET = 'cluster' // 一键切换配置环境，使用集群则改为cluster，使用本地则改为local
 
 
 // 获取当前环境配置
@@ -98,6 +98,13 @@ const createProxyConfig = () => {
             target: FIXED_CONFIG.mvtbasemap,
             changeOrigin: true,
             rewrite: (path: string) => path.replace(/^\/mvtbasemap/, ''),
+        },
+        // 新增静态 WMS 瓦片代理
+        '/statictiles': {
+            target: 'https://172.17.5.132:8083', // WMS服务器真实地址
+            changeOrigin: true,
+            secure: false, // 如果目标是 https 但证书不受信任，最好设置为 false
+            rewrite: (path: string) => path.replace(/^\/wms-api/, '') // 抹去 /wms-api 前缀
         },
         '/proxymap': {
             target: currentEnv.proxymap,

@@ -11,6 +11,21 @@ import { CN_Bounds } from './constant'
 import { message } from 'ant-design-vue'
 import { amapStyle } from './amapStyle'
 
+function tile2boundingBox(x: number, y: number, z: number) {
+    const tile2lon = (x: number, z: number) => (x / Math.pow(2, z)) * 360 - 180;
+    const tile2lat = (y: number, z: number) => {
+        const n = Math.PI - (2 * Math.PI * y) / Math.pow(2, z);
+        return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+    };
+    
+    const minLon = tile2lon(x, z);
+    const maxLon = tile2lon(x + 1, z);
+    const minLat = tile2lat(y + 1, z); // y+1 是南方
+    const maxLat = tile2lat(y, z);     // y 是北方
+    
+    return `${minLon},${minLat},${maxLon},${maxLat}`;
+}
+
 class MapManager {
     private static instance: MapManager | null
     private map: mapboxgl.Map | null = null
@@ -57,7 +72,29 @@ class MapManager {
                 // style: 'mapbox://styles/mapbox/satellite-streets-v12',
                 // 高德配置
                 style: amapStyle as any,
-                transformRequest: (url) => {
+                transformRequest: (url, resourceType) => {
+                    // 如果发现是以我们自定义的假前缀开头的瓦片请求，就进行拦截替换
+                    if (resourceType === 'Tile' && url.startsWith('https://fake-wms-4326.com/')) {
+                        // 解析出 年份 和 z, x, y (例如 URL 是 https://fake-wms-4326.com/2021/4/12/5)
+                        const parts = url.replace('https://fake-wms-4326.com/', '').split('/');
+                        const year = parts[0];
+                        const z = parseInt(parts[1]);
+                        const x = parseInt(parts[2]);
+                        const y = parseInt(parts[3]);
+
+                        // 计算出真实的 4326 BBOX
+                        const bbox = tile2boundingBox(x, y, z);
+                        
+                        // 组装真实的内网 WMS 请求地址
+                        // 注意：这里使用你的代理路由前缀，比如 '/gotiles' 或 staticTilesEndPoint 变量
+                        const realUrl = `/statictiles/Onemap${year}_2m/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&BBOX=${bbox}&SRS=EPSG:4326&WIDTH=256&HEIGHT=256&LAYERS=WGS84&STYLES=&FORMAT=image/jpeg&DPI=96&MAP_RESOLUTION=96&FORMAT_OPTIONS=dpi:96`;
+
+                        // 把真实的 URL 交还给 Mapbox 去加载
+                        return {
+                            url: realUrl
+                        };
+                    }
+
                     // if (url.indexOf(conf['back_app']) > -1) {
                     //     const token = localStorage.getItem('token')
                     //     return {

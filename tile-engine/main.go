@@ -12,30 +12,42 @@ import (
 	"tile-engine/api"
 	"tile-engine/config"
 	"tile-engine/db"
+	"tile-engine/services"
 )
 
 func main() {
 	// 1. 初始化多环境配置 (对应你 Python 里的 COMMON_CONFIG 等)
 	config.InitConfig()
 
-	// 2. 初始化 PostgreSQL 高并发连接池
-	if err := db.InitPGXPool(config.Global.DBUrl); err != nil {
-		log.Fatalf("💥 数据库初始化失败: %v", err)
+	// 把刚才读到的配置“注入”给 HTTP 客户端！
+	services.InitClients()
+
+	// 2. 初始化 ScyllaDB 高并发连接池
+	if err := db.InitScyllaSession(config.Global.ScyllaHosts, config.Global.ScyllaKeyspace); err != nil {
+		log.Fatalf("💥 ScyllaDB 初始化失败: %v", err)
 	}
-	// 程序退出时释放数据库连接池
-	defer db.ClosePool()
+	// 程序退出时释放连接池
+	defer db.CloseSession()
 
 	// 3. 初始化 HTTP 路由 (Gin 框架与跨域配置)
 	router := api.SetupRouter()
 
 	// 4. 配置生产级 HTTP Server
 	// 设置严格的超时时间，防止恶意客户端发起的慢连接攻击耗尽服务器 Goroutine
+	// srv := &http.Server{
+	// 	Addr:         ":" + config.Global.Port,
+	// 	Handler:      router,
+	// 	ReadTimeout:  2 * time.Minute,  // 读取请求头的最大时间
+	// 	WriteTimeout: 6 * time.Minute,  // 响应渲染结果的最大时间
+	// 	IdleTimeout:  12 * time.Minute, // 保持 Keep-Alive 的最大空闲时间
+	// }
+
 	srv := &http.Server{
 		Addr:         ":" + config.Global.Port,
 		Handler:      router,
-		ReadTimeout:  2 * time.Minute,  // 读取请求头的最大时间
-		WriteTimeout: 6 * time.Minute,  // 响应渲染结果的最大时间
-		IdleTimeout:  12 * time.Minute, // 保持 Keep-Alive 的最大空闲时间
+		ReadTimeout:  time.Duration(config.Global.ServerReadTimeoutSec) * time.Second,
+		WriteTimeout: time.Duration(config.Global.ServerWriteTimeoutSec) * time.Second,
+		IdleTimeout:  time.Duration(config.Global.ServerIdleTimeoutSec) * time.Second,
 	}
 
 	// 5. 启动服务 (在独立的 Goroutine 中运行，不阻塞主线程)
