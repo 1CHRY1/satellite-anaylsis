@@ -18,7 +18,7 @@ def ingest_to_pgstac(task_id, upload_results):
 
     # 1. 准备数据库连接
     # 建议从你的 CONFIG 类中读取
-    db_uri = f"postgresql://postgres:123456@223.2.36.63:5433/mosaic"
+    db_uri = f"postgresql://{CONFIG.PGSTAC_USER}:{CONFIG.PGSTAC_PWD}@{CONFIG.PGSTAC_HOST}:{CONFIG.PGSTAC_PORT}/{CONFIG.PGSTAC_DB}"
 
     try:
         db = PgstacDB(dsn=db_uri)
