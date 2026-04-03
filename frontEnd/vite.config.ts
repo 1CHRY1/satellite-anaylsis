@@ -9,7 +9,7 @@ import { ENV_CONFIG, FIXED_CONFIG } from './env.config'
 
 
 
-const ENV_TARGET = 'hxf' // 一键切换配置环境，使用集群则改为cluster，使用本地则改为local
+const ENV_TARGET = 'cluster' // 一键切换配置环境，使用集群则改为cluster，使用本地则改为local
 
 
 // 获取当前环境配置
@@ -60,6 +60,11 @@ const createProxyConfig = () => {
             changeOrigin: true,
             secure: false,
             rewrite: (path: string) => path.replace(/^\/tiler/, ''),
+        },
+        '/pgstac': {
+            target: 'http://223.2.36.63:8010',
+            changeOrigin: true,
+            rewrite: (path: string) => path.replace(/^\/pgstac/, ''),
         },
         // Go Tiles
         '/gotiles': {

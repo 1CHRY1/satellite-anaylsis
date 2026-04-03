@@ -17,6 +17,43 @@ import { useAnalysisStore } from '@/store'
 import dayjs from 'dayjs'
 
 const dbValue = useAnalysisStore()
+const NEW_NO_CLOUD_SWITCH_TIME = dayjs('2026-04-03 00:00:00')
+
+const buildNoCloudPgstacTileUrl = (taskId: string): string => {
+    const base = '/pgstac'
+    const safeTaskId = encodeURIComponent(taskId)
+    return `${base}/collections/${safeTaskId}/tiles/WebMercatorQuad/{z}/{x}/{y}.png?assets=visual`
+}
+
+const buildNoCloudPgstacInfoUrl = (taskId: string): string => {
+    const base = '/pgstac'
+    const safeTaskId = encodeURIComponent(taskId)
+    return `${base}/collections/${safeTaskId}/info`
+}
+
+const checkNoCloudPgstacCollectionExists = async (taskId: string): Promise<boolean> => {
+    try {
+        // TiTiler-PgSTAC exposes collection metadata at `/collections/{id}/info`.
+        // `/collections/{id}` is not a valid route on the current service and will always 404.
+        const response = await fetch(buildNoCloudPgstacInfoUrl(taskId), {
+            method: 'GET',
+        })
+        return response.ok
+    } catch (error) {
+        console.warn('[NoCloud] pgSTAC collection check failed:', error)
+        return false
+    }
+}
+
+const isNewNoCloudResult = (data: any): boolean => {
+    const createdAt = dayjs(data?.createTime)
+    if (!createdAt.isValid()) return false
+    return !createdAt.isBefore(NEW_NO_CLOUD_SWITCH_TIME)
+}
+
+const getTaskIdFromCaseData = (data: any): string | undefined => {
+    return data?.caseId || data?.taskId || data?.task_id
+}
 type HistoryValueTab = 'RUNNING' | 'COMPLETE'
 type HistoryTab = {
     label: string
@@ -296,7 +333,23 @@ export function useViewHistoryModule() {
         MapOperation.map_removeNocloudGridPreviewLayer()
         MapOperation.map_destroyNoCloudLayer()
 
-        // -------- 新版无云一版图（MosaicJson）展示逻辑 --------------------------
+        // -------- 新版无云一版图（pgSTAC）展示逻辑 --------------------------
+        if (isNewNoCloudResult(data)) {
+            const taskId = getTaskIdFromCaseData(data)
+            if (taskId) {
+                const hasPgstacCollection = await checkNoCloudPgstacCollectionExists(taskId)
+                if (hasPgstacCollection) {
+                    const url4Pgstac = buildNoCloudPgstacTileUrl(taskId)
+                    MapOperation.map_addNoCloudLayer(url4Pgstac)
+                    return
+                }
+                message.warning('当前任务未找到 pgSTAC 数据，已自动回退到 MosaicJSON 可视化')
+            } else {
+                message.warning('新格式任务缺少 task_id，已回退到 MosaicJSON 可视化')
+            }
+        }
+
+        // -------- 旧版无云一版图（MosaicJson）展示逻辑 --------------------------
         const mosaicJsonPath = data.result.bucket + '/' + data.result.object_path
         const url4MosaicJson = getNoCloudUrl4MosaicJson({
             mosaicJsonPath: mosaicJsonPath,
