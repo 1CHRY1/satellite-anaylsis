@@ -4,6 +4,7 @@
 import { ezStore } from '@/store'
 import type { AnySourceData } from 'mapbox-gl';
 import type {
+    DynamicNDVIParams,
     LargeScaleSceneParam,
     OneBandColorLayerParam,
     RGBCompositeParams,
@@ -350,6 +351,39 @@ export function getGridOneBandUrl(grid: GridData, param: OneBandColorLayerParam)
     }
     if (grid.normalize_level)
         requestParams.append('normalize_level', grid.normalize_level.toString())
+
+    return baseUrl + '?' + requestParams.toString()
+}
+
+/**
+ * 格网实时NDVI url
+ */
+export function getGridDynamicNDVIUrl(grid: GridData, param: DynamicNDVIParams) {
+    // 假设后端 titiler 提供的动态 NDVI 瓦片端点格式如下
+    // 根据你实际的后端路由（例如 /ndvi/box 或 /math/box），可自行微调 baseUrl
+    let baseUrl = `${titilerProxyEndPoint}/ndvi/box/{z}/{x}/{y}.png`
+
+    const bbox = grid2bbox(grid.columnId, grid.rowId, grid.resolution)
+
+    const requestParams = new URLSearchParams()
+    requestParams.append('bbox', bbox.join(','))
+    
+    // 注意：这里键名 'url_red' 和 'url_nir' 需要和你后端实际接收的入参名对应
+    requestParams.append('url_red', getMinIOUrl(param.redPath))
+    requestParams.append('url_nir', getMinIOUrl(param.nirPath))
+    
+    requestParams.append('min', param.min.toString())
+    requestParams.append('max', param.max.toString())
+
+    if (param.normalize_level) {
+        requestParams.append('normalize_level', param.normalize_level.toString())
+    }
+    if (param.nodata !== undefined && param.nodata !== null) {
+        requestParams.append('nodata', param.nodata.toString())
+    }
+    if (param.cloudPath) {
+        requestParams.append('cloud_mask_url', getMinIOUrl(param.cloudPath))
+    }
 
     return baseUrl + '?' + requestParams.toString()
 }

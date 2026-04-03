@@ -90,6 +90,7 @@ export const useGridScene = () => {
     const renderOpts = [
         '真彩色',
         '假彩色',
+        'NDVI'
     ]
     const selectedRenderOpt = ref(renderOpts[0])
 
@@ -316,6 +317,10 @@ export const useGridScene = () => {
             // 针对具体传感器、具体波段组合
             const rgbImageData: MultiImageInfoType[] = []
             const filteredScene: Grid.SceneDetail[] = []
+
+            // 【新增】判断当前是否为 NDVI 模式
+            const isNDVIMode = selectedRenderOpt?.value === 'NDVI'
+
             for (const category of gridData.value.sceneRes.category) {
                 for (const scene of gridData.value.sceneRes.dataset[category].dataList) {
                     // 分辨率全选，传感器全选和分辨率指定、传感器全选在上面
@@ -349,19 +354,36 @@ export const useGridScene = () => {
                 let greenPath = ''
                 let bluePath = ''
 
-                // 这里用用户选的
-                scene.images.forEach((bandImg) => {
-                    console.log(bandImg, 'bandImg')
-                    if (bandImg.band == Number(selectedRBand.value)) {
-                        redPath = bandImg.bucket + '/' + bandImg.tifPath
-                    }
-                    if (bandImg.band == Number(selectedGBand.value)) {
-                        greenPath = bandImg.bucket + '/' + bandImg.tifPath
-                    }
-                    if (bandImg.band == Number(selectedBBand.value)) {
-                        bluePath = bandImg.bucket + '/' + bandImg.tifPath
-                    }
-                })
+                // 【新增】判断：如果是NDVI计算，自动拉取所需的特定波段
+                if (isNDVIMode) {
+                    // NDVI 需要近红外 (NIR) 和红光 (Red) 波段参与计算
+                    const nirBand = scene.bandMapper?.NIR
+                    const redBand = scene.bandMapper?.Red
+
+                    scene.images.forEach((bandImg) => {
+                        // 这里约定：将 Red 放入 redPath，将 NIR 放入 greenPath 以传递给下级进行运算
+                        if (bandImg.band == redBand || bandImg.band == Number(redBand)) {
+                            redPath = bandImg.bucket + '/' + bandImg.tifPath
+                        }
+                        if (bandImg.band == nirBand || bandImg.band == Number(nirBand)) {
+                            greenPath = bandImg.bucket + '/' + bandImg.tifPath
+                        }
+                    })
+                } else {
+                    // 这里用用户选的
+                    scene.images.forEach((bandImg) => {
+                        console.log(bandImg, 'bandImg')
+                        if (bandImg.band == Number(selectedRBand.value)) {
+                            redPath = bandImg.bucket + '/' + bandImg.tifPath
+                        }
+                        if (bandImg.band == Number(selectedGBand.value)) {
+                            greenPath = bandImg.bucket + '/' + bandImg.tifPath
+                        }
+                        if (bandImg.band == Number(selectedBBand.value)) {
+                            bluePath = bandImg.bucket + '/' + bandImg.tifPath
+                        }
+                    })
+                }
 
                 rgbImageData.push({
                     sceneId: scene.sceneId,
@@ -382,14 +404,14 @@ export const useGridScene = () => {
                 })
             }
             console.log('rgbImageData', rgbImageData)
-
+            const emitMode = isNDVIMode ? 'ndvi' : 'rgb'
             bus.emit(
                 'cubeVisualize',
                 rgbImageData,
                 gridInfo,
                 selectedStretchMethod.value,
                 scaleRate.value,
-                'rgb',
+                emitMode,
             )
         }
 

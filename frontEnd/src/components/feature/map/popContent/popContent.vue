@@ -72,7 +72,7 @@
                 </div>
 
                 <!-- 波段增强Tab -->
-                <div v-show="showBandSelector && activeMethod === 'rgb'" class="tab-content">
+                <div v-show="showBandSelector && activeMethod === 'rgb' && (selectedRenderOpt === '真彩色' || selectedRenderOpt === '假彩色')" class="tab-content">
                     <div class="band-selection">
                         <label for="r-band-select">R波段:</label>
                         <select id="r-band-select" v-model="selectedRBand" class="band-select">
@@ -459,6 +459,7 @@ const handleRemove = () => {
     GridExploreMapOps.map_destroyGrid3DLayer(gridData.value)
     GridExploreMapOps.map_destroyGridNDVIOrSVRLayer(gridData.value)
     GridExploreMapOps.map_destroyGridOneBandLayer(gridData.value)
+    GridExploreMapOps.map_destroyGridDynamicNDVILayer(gridData.value)
     // 清除超分状态，确保不会重新加载
     if (isSuperRes.value) {
         isSuperRes.value = false
