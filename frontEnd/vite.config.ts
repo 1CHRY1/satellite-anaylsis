@@ -61,6 +61,11 @@ const createProxyConfig = () => {
             secure: false,
             rewrite: (path: string) => path.replace(/^\/tiler/, ''),
         },
+        '/pgstac': {
+            target: 'http://223.2.36.63:8010',
+            changeOrigin: true,
+            rewrite: (path: string) => path.replace(/^\/pgstac/, ''),
+        },
         // Go Tiles
         '/gotiles': {
             target: currentEnv?.gotiles,

@@ -1,33 +1,42 @@
-from pypgstac.db import PgstacDB
-from pypgstac.load import Loader, Methods
 from datetime import datetime, timezone
-# pip install pypgstac==0.9.9
-# pip install psycopg
+
 from dataProcessing.config import current_config as CONFIG
-# pip install pypgstac==0.9.9 psycopg psycopg_pool
+
+
+def _build_db_uri() -> str:
+    host = getattr(CONFIG, "PGSTAC_HOST", "223.2.36.63")
+    port = getattr(CONFIG, "PGSTAC_PORT", 5433)
+    db = getattr(CONFIG, "PGSTAC_DB", "mosaic")
+    user = getattr(CONFIG, "PGSTAC_USER", "postgres")
+    pwd = getattr(CONFIG, "PGSTAC_PWD", "123456")
+    return f"postgresql://{user}:{pwd}@{host}:{port}/{db}"
 
 
 def ingest_to_pgstac(task_id, upload_results):
     """
-    将处理结果批量注入 pgSTAC 数据库
-    :param task_id: 任务ID，将作为 Collection ID
-    :param upload_results: process_grid 返回的结果列表
+    将处理结果批量注入 pgSTAC 数据库。
     """
     if not upload_results:
         print("No results to ingest.", flush=True)
         return {"status": "skipped", "message": "No results"}
 
-    # 1. 准备数据库连接
-    # 建议从你的 CONFIG 类中读取
-    db_uri = f"postgresql://postgres:123456@223.2.36.63:5433/mosaic"
+    try:
+        # lazy import：避免未安装依赖时在模块导入阶段直接崩溃
+        from pypgstac.db import PgstacDB
+        from pypgstac.load import Loader, Methods
+    except Exception as e:
+        print(f"Skip pgSTAC ingest, dependency not ready: {e}", flush=True)
+        return {"status": "skipped", "message": str(e)}
+
+    db_uri = _build_db_uri()
+    now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
     try:
         db = PgstacDB(dsn=db_uri)
         loader = Loader(db)
         collection_id = str(task_id)
 
-        # 2. 计算整个 Collection 的 Extent (根据所有 item 的 bbox 取并集)
-        all_bboxes = [r['bbox'] for r in upload_results if 'bbox' in r]
+        all_bboxes = [r["bbox"] for r in upload_results if "bbox" in r]
         if all_bboxes:
             min_x = min(b[0] for b in all_bboxes)
             min_y = min(b[1] for b in all_bboxes)
@@ -37,7 +46,6 @@ def ingest_to_pgstac(task_id, upload_results):
         else:
             overall_bbox = [-180, -90, 180, 90]
 
-        # 3. 创建或更新 Collection
         collection_json = {
             "id": collection_id,
             "type": "Collection",
@@ -46,44 +54,43 @@ def ingest_to_pgstac(task_id, upload_results):
             "license": "proprietary",
             "extent": {
                 "spatial": {"bbox": [overall_bbox]},
-                "temporal": {"interval": [[datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"), None]]}
+                "temporal": {"interval": [[now_iso, None]]},
             },
-            "links": []
+            "links": [],
         }
         loader.load_collections([collection_json], insert_mode=Methods.insert)
 
-        # 4. 构造 STAC Items
         stac_items = []
         for res in upload_results:
-            # 每一个分块就是一个 Item
             item_id = f"{collection_id}_{res['gridLabel']}"
             item_json = {
                 "id": item_id,
                 "type": "Feature",
                 "stac_version": "0.9.9",
                 "collection": collection_id,
-                "geometry": res['geometry'],
-                "bbox": res['bbox'],
+                "geometry": res["geometry"],
+                "bbox": res["bbox"],
                 "properties": {
-                    "datetime": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                    "datetime": now_iso,
                     "task_id": task_id,
-                    "grid_label": res['gridLabel']
+                    "grid_label": res["gridLabel"],
                 },
                 "assets": {
                     "visual": {
                         "href": f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}/{res['bucket']}/{res['tifPath']}",
                         "type": "image/tiff; application=geotiff; profile=cloud-optimized",
                         "roles": ["visual", "data"],
-                        "title": "Cloud-free Composite"
+                        "title": "Cloud-free Composite",
                     }
-                }
+                },
             }
             stac_items.append(item_json)
 
-        # 5. 执行批量入库 (使用 upsert 模式，防止重复执行报错)
         loader.load_items(stac_items, insert_mode=Methods.insert)
-
-        print(f"Successfully ingested {len(stac_items)} items into pgSTAC Collection: {collection_id}", flush=True)
+        print(
+            f"Successfully ingested {len(stac_items)} items into pgSTAC Collection: {collection_id}",
+            flush=True,
+        )
         return {"status": "success", "collection": collection_id, "count": len(stac_items)}
 
     except Exception as e:

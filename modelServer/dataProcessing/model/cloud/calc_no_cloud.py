@@ -119,20 +119,51 @@ class calc_no_cloud(Task):
         upload_results = [r for r in results if r is not None]
         upload_results.sort(key=lambda x: x["gridLabel"])
 
-        ## Step 4 : Generate MosaicJSON
-        response = requests.post(CONFIG.MOSAIC_CREATE_URL, json={
-            "files": [f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}/{item['bucket']}/{item['tifPath']}" for item in upload_results],
-            "minzoom": 7,
-            "maxzoom": 20,
-            "max_threads": 20
-        }, headers={"Content-Type": "application/json"})
+        ## Step 4 : Generate MosaicJSON (strict)
+        if not upload_results:
+            raise RuntimeError("[NoCloud] No upload results generated from grids.")
 
-        pg_status = ingest_to_pgstac(self.task_id, upload_results)
+        try:
+            response = requests.post(
+                CONFIG.MOSAIC_CREATE_URL,
+                json={
+                    "files": [
+                        f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}/{item['bucket']}/{item['tifPath']}"
+                        for item in upload_results
+                    ],
+                    "minzoom": 7,
+                    "maxzoom": 20,
+                    "max_threads": 20
+                },
+                headers={"Content-Type": "application/json"},
+                timeout=60,
+            )
+        except Exception as e:
+            raise RuntimeError(f"[NoCloud] Mosaic create request failed: {e}") from e
+
+        response_text_preview = (response.text or "")[:500]
+        print(
+            f"[NoCloud] Mosaic create status={response.status_code}, content-type={response.headers.get('Content-Type')}",
+            flush=True,
+        )
+
+        if response.status_code >= 400:
+            raise RuntimeError(
+                f"[NoCloud] Mosaic create bad status={response.status_code}, body={response_text_preview}"
+            )
+
+        try:
+            result_data = response.json()
+        except Exception as e:
+            raise RuntimeError(
+                f"[NoCloud] Mosaic create non-JSON response, status={response.status_code}, body={response_text_preview}, err={e}"
+            ) from e
+
+        result_data["task_id"] = self.task_id
+        ingest_to_pgstac(self.task_id, upload_results)
 
         print('=============No Cloud Task Has Finally Finished=================', flush=True)
         print('end time ', time.time())
-        result_data = response.json()
-        result_data["task_id"] = self.task_id
         return result_data
 
 
@@ -173,7 +204,7 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, minio_endpoint
         preferred_list, fallback_list = split_by_preferred_sensor(sorted_scenes, preferred_sensor)
 
         # Step 5: Initialize canvas
-        canvas_dtype = "uint16"
+        canvas_dtype = np.uint8
         canvas = np.zeros((target_bands, target_height, target_width), dtype=canvas_dtype)
         is_filled = np.zeros((target_height, target_width), dtype=bool)
         total_used = 0
@@ -217,8 +248,8 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, minio_endpoint
                 transform=out_transform,
                 BIGTIFF="YES",
                 NUM_THREADS="1",
-                BLOCKSIZE=256,
-                COMPRESS="LZW",
+                BLOCKSIZE=512,
+                COMPRESS="ZSTD",
                 OVERVIEWS="AUTO",
                 OVERVIEW_RESAMPLING="NEAREST",
             ) as dst:
@@ -232,17 +263,17 @@ def process_grid(grid_bbox, grid_label, scenes, scene_band_paths, minio_endpoint
                 "gridLabel": grid_label,
                 "bucket": CONFIG.MINIO_TEMP_FILES_BUCKET,
                 "tifPath": minio_key,
-                "bbox": [minx, miny, maxx, maxy],  # 新增：入库必备
-                "geometry": {  # 新增：入库必备
+                "bbox": [minx, miny, maxx, maxy],
+                "geometry": {
                     "type": "Polygon",
                     "coordinates": [[
                         [minx, miny],
                         [maxx, miny],
                         [maxx, maxy],
                         [minx, maxy],
-                        [minx, miny]
-                    ]]
-                }
+                        [minx, miny],
+                    ]],
+                },
             }
 
     except Exception as e:
@@ -373,7 +404,7 @@ def build_valid_mask(cloud_mask, cloud_erosion_pixels=3, edge_erosion_pixels=5,
 # =============================================================================
 
 def read_band(band_path, scene_bucket, grid_bbox, target_H, target_W):
-    """Read a single band from MinIO COG with bilinear resampling."""
+    """Read a single band from MinIO COG with bilinear resampling, convert to uint8."""
     full_path = f"http://{CONFIG.MINIO_IP}:{CONFIG.MINIO_PORT}/{scene_bucket}/{band_path}"
     with COGReader(full_path, options={"nodata": 0}) as reader:
         data_part = reader.part(
@@ -381,7 +412,30 @@ def read_band(band_path, scene_bucket, grid_bbox, target_H, target_W):
             height=target_H, width=target_W,
             resampling_method="bilinear",
         )
-        return data_part.data[0]
+        arr = data_part.data[0]
+        dtype = arr.dtype
+
+        if dtype == np.uint8:
+            return arr
+        if dtype == np.uint16:
+            f_arr = arr.astype(np.float32)
+            np.multiply(f_arr, 0.00389099, out=f_arr)  # 255/65535
+            return f_arr.astype(np.uint8)
+        if np.issubdtype(dtype, np.floating):
+            d_min, d_max = np.min(arr), np.max(arr)
+            if d_min >= 0 and d_max <= 255:
+                return arr.astype(np.uint8)
+            if d_min >= 0 and d_max <= 65535:
+                np.multiply(arr, 0.00389099, out=arr)
+                return arr.astype(np.uint8)
+            if d_max > d_min:
+                scale = 255.0 / (d_max - d_min)
+                np.subtract(arr, d_min, out=arr)
+                np.multiply(arr, scale, out=arr)
+                return arr.astype(np.uint8)
+            return np.zeros_like(arr, dtype=np.uint8)
+
+        return arr.astype(np.uint8)
 
 
 # =============================================================================
@@ -406,31 +460,54 @@ def greedy_fill(canvas, is_filled, scene_list, scene_band_paths, grid_bbox,
             continue
 
         cloud_band_path = scene.get("cloudPath")
-        if not cloud_band_path:
-            continue
-
         paths = scene_band_paths.get(scene_id)
         if not paths:
             continue
 
         nodata = scene.get('noData', 0)
+        binary_mask = None
 
-        # Step 1: Read cloud mask FIRST
-        cloud_full_path = f"{minio_endpoint}/{scene['bucket']}/{cloud_band_path}"
-        try:
-            with COGReader(cloud_full_path, options={"nodata": int(nodata)}) as reader:
-                cloud_part = reader.part(
-                    bbox=grid_bbox, indexes=[1],
-                    height=target_H, width=target_W,
-                    resampling_method="nearest",
+        # Step 1: Prefer cloud mask; fallback to nodata mask when unavailable
+        if cloud_band_path:
+            cloud_full_path = f"{minio_endpoint}/{scene['bucket']}/{cloud_band_path}"
+            try:
+                with COGReader(cloud_full_path, options={"nodata": int(nodata)}) as reader:
+                    cloud_part = reader.part(
+                        bbox=grid_bbox, indexes=[1],
+                        height=target_H, width=target_W,
+                        resampling_method="nearest",
+                    )
+                    cloud_data = cloud_part.data[0]
+                    nodata_mask = cloud_part.mask
+                binary_mask = normalize_cloud_mask(cloud_data, sensor_name, nodata_mask)
+            except Exception as e:
+                print(
+                    f"[NoCloud] Failed to read cloud mask for {scene_id}: {e}; fallback to nodata mask.",
+                    flush=True,
                 )
-                cloud_data = cloud_part.data[0]
-                nodata_mask = cloud_part.mask
-        except Exception as e:
-            print(f"[NoCloud] Failed to read cloud mask for {scene_id}: {e}", flush=True)
-            continue
+        else:
+            print(f"[NoCloud] Scene {scene_id} has no cloudPath; fallback to nodata mask.", flush=True)
 
-        binary_mask = normalize_cloud_mask(cloud_data, sensor_name, nodata_mask)
+        if binary_mask is None:
+            fallback_band_path = next((p for p in paths.values() if p), None)
+            if not fallback_band_path:
+                print(f"[NoCloud] No fallback band for {scene_id}.", flush=True)
+                continue
+            fallback_full_path = f"{minio_endpoint}/{scene['bucket']}/{fallback_band_path}"
+            try:
+                with COGReader(fallback_full_path, options={"nodata": int(nodata)}) as reader:
+                    fallback_part = reader.part(
+                        bbox=grid_bbox, indexes=[1],
+                        height=target_H, width=target_W,
+                        resampling_method="nearest",
+                    )
+                    fallback_data = fallback_part.data[0]
+                    fallback_mask = fallback_part.mask.astype(np.bool_, copy=False)
+                np.not_equal(fallback_data, 0, out=fallback_mask, where=fallback_mask)
+                binary_mask = fallback_mask.astype(np.uint8, copy=False)
+            except Exception as e:
+                print(f"[NoCloud] Failed fallback mask read for {scene_id}: {e}", flush=True)
+                continue
 
         if not np.any(binary_mask == 1):
             continue

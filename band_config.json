@@ -53,6 +53,12 @@
     "Blue": "2",
     "NIR": "5"
   },
+  "Landsat8-9_OLI": {
+    "Red": "4",
+    "Green": "3",
+    "Blue": "2",
+    "NIR": "5"
+  },
 
 
 
