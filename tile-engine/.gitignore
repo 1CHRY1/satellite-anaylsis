@@ -9,3 +9,6 @@
 # 日志临时文件
 *.log
 tmp/
+
+tile-engine-amd64
+tile-engine-arm64
