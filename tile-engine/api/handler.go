@@ -15,9 +15,7 @@ import (
 )
 
 // TileHandler 处理每一次的前端瓦片请求
-// func TileHandler(c *gin.Context) {
-// 	// 1. 提取 URL 参数
-// 	sensorName := c.Param("sensorName")
+// func TileHandl
 // 	z, _ := strconv.Atoi(c.Param("z"))
 // 	x, _ := strconv.Atoi(c.Param("x"))
 
@@ -57,7 +55,9 @@ import (
 // 	// 从后端响应中提取所有的 sceneId
 // 	var sceneIDs []string
 // 	if metaResp != nil && len(metaResp.ScenesConfig) > 0 {
-// 		for _, scene := range metaResp.ScenesConfig {
+// 		for _, scene := range metaResp.ScenesConfig {er(c *gin.Context) {
+// 	// 1. 提取 URL 参数
+// 	sensorName := c.Param("sensorName")
 // 			sceneIDs = append(sceneIDs, scene.SceneID)
 // 		}
 // 	}

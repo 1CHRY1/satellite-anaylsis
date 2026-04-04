@@ -18,10 +18,10 @@ from functools import wraps
 
 # ================= 配置区域 =================
 PG_CONN_STR = "dbname=ard_satellite user=postgres password=123456 host=223.2.34.8 port=31543"
-SCYLLA_HOSTS = ['127.0.0.1'] 
+SCYLLA_HOSTS = ['223.2.34.8'] 
 MINIO_BASE_URL = "http://223.2.34.8:30900"
 BAND_CONFIG_PATH = "band_config.json"
-TARGET_SENSOR_NAME = "Landsat8-9_OLI"
+# TARGET_SENSOR_NAME = "Landsat8-9_OLI"
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(processName)s - %(levelname)s - %(message)s')
 
@@ -247,8 +247,7 @@ def main():
         SELECT s.scene_id, s.no_data, st.sensor_name
         FROM ard_satellite.scene_table s
         JOIN ard_satellite.sensor_table st ON s.sensor_id = st.sensor_id
-        WHERE st.sensor_name = %s
-    """, (TARGET_SENSOR_NAME,))
+    """)
     scenes = pg_cursor.fetchall()
     
     pg_cursor.close()
