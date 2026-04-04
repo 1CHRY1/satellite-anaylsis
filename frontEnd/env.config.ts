@@ -42,7 +42,7 @@ export const ENV_CONFIG: Record<string, EnvConfig> = {
         proxymap: 'http://localhost:5003',
         minio: 'http://223.2.34.8:30900',
         modelServer: 'http://223.2.34.8:30500',
-        gotiles: 'http://localhost:8080'
+        gotiles: 'http://223.2.34.8:30808'
     },
     // HXF开发环境
     hxf: {
@@ -53,7 +53,7 @@ export const ENV_CONFIG: Record<string, EnvConfig> = {
         proxymap: 'http://localhost:5003',
         minio: 'http://223.2.34.8:30900',
         modelServer: 'http://223.2.36.63:5000',
-        gotiles: 'http://localhost:8080'
+        gotiles: 'http://223.2.34.8:30808'
     },
     slk: {
         api: 'http://localhost:8999',
@@ -63,7 +63,7 @@ export const ENV_CONFIG: Record<string, EnvConfig> = {
         proxymap: 'http://localhost:5003',
         minio: 'http://223.2.34.8:30900',
         modelServer: 'http://localhost:5001',
-        gotiles: 'http://localhost:8080'
+        gotiles: 'http://223.2.34.8:30808'
     },
     zzw: {
         api: 'http://localhost:8999',
@@ -73,7 +73,7 @@ export const ENV_CONFIG: Record<string, EnvConfig> = {
         proxymap: 'http://localhost:5003',
         minio: 'http://223.2.34.8:30900',
         modelServer: 'http://127.0.0.1:5000',
-        gotiles: 'http://localhost:8080'
+        gotiles: 'http://223.2.34.8:30808'
     },
     xzy: {
         api: 'http://10.30.229.37:31584', // 或本地 http://localhost:8999
@@ -83,7 +83,7 @@ export const ENV_CONFIG: Record<string, EnvConfig> = {
         proxymap: 'http://localhost:5003',
         minio: 'http://10.30.229.37:30900',
         modelServer: 'http://10.30.229.37:31500',
-        gotiles: 'http://localhost:8080'
+        gotiles: 'http://223.2.34.8:30808'
     },
 }
 
