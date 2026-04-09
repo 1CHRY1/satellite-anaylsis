@@ -123,6 +123,8 @@ class calc_no_cloud(Task):
         if not upload_results:
             raise RuntimeError("[NoCloud] No upload results generated from grids.")
 
+        result_data = {}
+
         try:
             response = requests.post(
                 CONFIG.MOSAIC_CREATE_URL,
@@ -138,28 +140,22 @@ class calc_no_cloud(Task):
                 headers={"Content-Type": "application/json"},
                 timeout=60,
             )
-        except Exception as e:
-            raise RuntimeError(f"[NoCloud] Mosaic create request failed: {e}") from e
-
-        response_text_preview = (response.text or "")[:500]
-        print(
-            f"[NoCloud] Mosaic create status={response.status_code}, content-type={response.headers.get('Content-Type')}",
-            flush=True,
-        )
-
-        if response.status_code >= 400:
-            raise RuntimeError(
-                f"[NoCloud] Mosaic create bad status={response.status_code}, body={response_text_preview}"
+            
+            response_text_preview = (response.text or "")[:500]
+            print(
+                f"[NoCloud] Mosaic create status={response.status_code}, content-type={response.headers.get('Content-Type')}",
+                flush=True,
             )
 
-        try:
-            result_data = response.json()
-        except Exception as e:
-            raise RuntimeError(
-                f"[NoCloud] Mosaic create non-JSON response, status={response.status_code}, body={response_text_preview}, err={e}"
-            ) from e
+            if response.status_code >= 400:
+                print(f"[Warning] Mosaic create bad status={response.status_code}, body={response_text_preview}")
+            else:
+                result_data = response.json()
+                result_data["task_id"] = self.task_id
 
-        result_data["task_id"] = self.task_id
+        except Exception as e:
+            print(f"[Warning] Mosaic creation process failed or was skipped due to an error: {e}")
+        
         ingest_to_pgstac(self.task_id, upload_results)
 
         print('=============No Cloud Task Has Finally Finished=================', flush=True)
